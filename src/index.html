@@ -61,8 +61,8 @@ header{
   background:rgba(255,251,245,.88); -webkit-backdrop-filter:saturate(1.4) blur(14px); backdrop-filter:saturate(1.4) blur(14px);
   display:flex; align-items:center; gap:12px;
 }
-header .logo{width:46px;height:46px;flex:none;border-radius:50%;background:var(--peche);display:flex;align-items:center;justify-content:center}
-header .logo svg{width:34px;height:34px}
+header .logo{width:48px;height:48px;flex:none;border-radius:14px;overflow:hidden;box-shadow:var(--ombre);display:block}
+header .logo svg{width:100%;height:100%;display:block}
 header h1{margin:0;font-family:var(--titre);font-size:26px;font-weight:800;line-height:1;letter-spacing:.3px;color:var(--encre)}
 header h1 span{color:var(--tomate)}
 header .sous-titre{font-size:13px;color:var(--gris);font-weight:700;margin-top:2px}
@@ -4078,7 +4078,9 @@ document.addEventListener("keydown", e => {
 // Hauteur réelle de l'en-tête (pour coller la recherche du stock juste en dessous)
 const majEntete = () => document.documentElement.style.setProperty("--entete", document.querySelector("header").offsetHeight + "px");
 addEventListener("resize", majEntete);
-$("#logo").innerHTML = DESSINS.toque;
+/** Logo CHEEFME « le frigo potager » (même dessin que l'icône de l'écran d'accueil). */
+const LOGO_SVG = `<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#DCEFC8"/><circle cx="256" cy="300" r="196" fill="#C9E6AE"/><g stroke="#FFC857" stroke-width="15" stroke-linecap="round"><path d="M372 92l-20 24M398 146h-30M334 70l-6 28"/></g><path d="M256 128v-36" stroke="#377F36" stroke-width="14" stroke-linecap="round"/><path d="M256 98c-30-34-70-30-86-16 22 30 58 36 86 16z" fill="#4CAF50"/><path d="M256 86c24-40 66-44 84-34-16 34-52 46-84 34z" fill="#377F36"/><rect x="140" y="126" width="232" height="320" rx="44" fill="#fff"/><rect x="140" y="228" width="232" height="12" fill="#DCEFC8"/><!-- poignées carottes --><path d="M338 160l-6 44" stroke="#F28C28" stroke-width="16" stroke-linecap="round"/><path d="M338 160l-10-14M338 160l10-12" stroke="#4CAF50" stroke-width="6" stroke-linecap="round"/><path d="M338 270l-6 80" stroke="#F28C28" stroke-width="16" stroke-linecap="round"/><path d="M338 270l-10-14M338 270l10-12" stroke="#4CAF50" stroke-width="6" stroke-linecap="round"/><!-- aimants fruits --><circle cx="186" cy="176" r="20" fill="#E0482A"/><path d="M180 156l6 6 8-8" stroke="#377F36" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M196 290c-14-14-34 4-18 20l18 16 18-16c16-16-4-34-18-20z" fill="#FFD8C2"/><circle cx="230" cy="372" r="18" fill="#FFC857"/><circle cx="188" cy="384" r="12" fill="#9C6ADE" opacity=".7"/><rect x="166" y="446" width="36" height="20" rx="8" fill="#3A2A20" opacity=".7"/><rect x="310" y="446" width="36" height="20" rx="8" fill="#3A2A20" opacity=".7"/></svg>`;
+$("#logo").innerHTML = LOGO_SVG;
 $("#deco").innerHTML = DESSINS.tomate + DESSINS.carotte + DESSINS.fouet;
 $("#fab").addEventListener("click", () => ouvrirProduit(null));
 chargerBase();
