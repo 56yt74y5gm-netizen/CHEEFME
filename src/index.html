@@ -2450,7 +2450,7 @@ function dicteeClavier() {
    Les changements sont détectés à chaque sauver() en comparant la liste à ce qui a été vu
    (partage.vu) : aucune fonction de la liste de courses n'a besoin de savoir que le partage existe. */
 const CLE_PARTAGE = "cheefme_partage_v1";
-const CHAMPS_ARTICLE = ["nom", "ingId", "quantite", "unite", "rayon", "coche"];
+const CHAMPS_ARTICLE = ["nom", "ingId", "quantite", "unite", "rayon", "coche", "menu"]; // menu : article ajouté par le menu de la semaine
 const DUREE_TOMBE = 30 * 864e5;
 let partage = chargerPartage();      // { url, foyer, vu: {id: {h, maj} | {suppr, maj}}, attente: {id: article|null} }
 let fluxPartage = null, envoiEnCours = false, relance = null;
