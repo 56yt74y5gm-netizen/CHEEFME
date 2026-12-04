@@ -283,7 +283,7 @@ mark{background:var(--orange-clair);color:inherit;border-radius:4px;padding:0 1p
    Tout est stocké localement (localStorage) sur le téléphone.
    ========================================================= */
 
-const VERSION_APPLI = "2.4.0";
+const VERSION_APPLI = "2.5.0";
 const CLE_DONNEES = "cheefme_donnees_v1";   // inventaire, courses, réglages
 const CLE_RECETTES = "cheefme_recettes_v1"; // dernière base de recettes téléchargée
 
@@ -1183,7 +1183,7 @@ function remplirExemple() {
 }
 
 /* ================== ONGLET IDÉES ================== */
-function carteRecette(a) {
+function carteRecette(a, ligneEnPlus) {
   const r = a.r;
   const meta = [`<span class="badge">⏱️ ${tempsTotal(r)} min</span>`, prixHTML(r.prix)];
   if (r.categorie && OBJECTIFS[r.categorie]) meta.push(`<span class="badge vert">${OBJECTIFS[r.categorie].libelle}</span>`);
@@ -1195,7 +1195,51 @@ function carteRecette(a) {
     <div style="flex:1;min-width:0"><div class="titre">${esc(r.nom)}</div><div class="meta">${meta.join("")}</div>
     ${a.aPerimer.length ? `<div class="utilise">♻️ Utilise vite : ${a.aPerimer.map(p => esc(p.nom)).join(", ")}</div>` : ""}
     ${a.manquants.length ? `<div class="manque">🛒 À acheter : ${a.manquants.map(m => esc(nomIng(m.ri))).join(", ")}</div>` : ""}
+    ${ligneEnPlus || ""}
     </div></div>`;
+}
+
+/* ---------- « Pour finir ta journée » : plats adaptés à ce qu'il reste à manger ---------- */
+const TOLERANCE_RESTE = 0.15; // ± 15 % autour des kcal restantes
+/** Ce qu'il reste à consommer aujourd'hui pour chaque personne à table. */
+function restesDuJour() {
+  const d = dateISO(new Date());
+  return etat.profils.filter(p => p.actif).map(p => {
+    const o = objectifsJour(p), t = totauxJour(p.id, d);
+    return { p, kcal: o.kcal - t.kcal, proteines: Math.max(0, o.proteines - t.proteines), objectif: o.kcal, mange: t.kcal };
+  });
+}
+/** Note d'adéquation d'un plat (0 = parfait) : écart aux kcal restantes, bonus protéines, stock. */
+function adequation(a, restes) {
+  const n = nutritionPortion(a.r);
+  if (typeof n.kcal !== "number") return null;
+  let ecart = 0; const details = [];
+  for (const x of restes) {
+    const coef = Number(x.p.coef) || 1, kcal = n.kcal * coef, prot = typeof n.proteines === "number" ? n.proteines * coef : 0;
+    const rel = (kcal - x.kcal) / x.kcal;
+    // Dépasser est plus pénalisant que rester un peu en dessous
+    ecart += Math.abs(rel) * (rel > 0 ? 1.4 : 1);
+    if (x.proteines > 5) ecart += 0.25 * Math.max(0, (x.proteines - prot) / x.proteines);
+    details.push({ x, kcal, prot, dansCible: Math.abs(rel) <= TOLERANCE_RESTE });
+  }
+  ecart = ecart / restes.length + (a.niveau === "ok" ? 0 : a.niveau === "presque" ? 0.08 * a.manquants.length : 0.6);
+  return { ecart, details, toutDansCible: details.every(d => d.dansCible) };
+}
+function sectionFinJournee(analyses) {
+  const restes = restesDuJour();
+  if (!restes.length) return "";
+  const enCours = restes.filter(x => x.mange > 0);
+  const resume = restes.map(x => `<b>${esc(x.p.emoji)} ${esc(x.p.nom || "")}</b> : ${x.kcal > 0 ? `il reste <b>${Math.round(x.kcal)} kcal</b>${x.proteines > 5 ? ` et ${Math.round(x.proteines)} g de protéines` : ""}` : "objectif atteint 🎉"}`).join("<br>");
+  let h = `<div class="section-niveau niv-presque">🌙 Pour finir ta journée</div>
+    <div class="carte" style="padding:10px 12px"><div style="font-size:14px">${resume}</div>
+    ${enCours.length ? "" : `<div class="petit" style="margin-top:4px">Rien de noté aujourd'hui : note tes repas avec « J'ai cuisiné » ou dans 📈 Consos pour des propositions plus justes.</div>`}</div>`;
+  const aNourrir = restes.filter(x => x.kcal > 150);
+  if (!aNourrir.length) return h + `<p class="petit">Tout le monde a atteint son objectif du jour. Si tu as encore faim, vise un plat 🥗 léger.</p>`;
+  const notes = analyses.map(a => ({ a, ad: adequation(a, aNourrir) })).filter(x => x.ad)
+    .sort((u, v) => v.ad.toutDansCible - u.ad.toutDansCible || u.ad.ecart - v.ad.ecart).slice(0, 4);
+  if (!notes.length) return h;
+  return h + notes.map(({ a, ad }) => carteRecette(a, `<div class="utilise">🎯 ${ad.details.map(d => `${esc(d.x.p.nom || d.x.p.emoji)} : ${Math.round(d.kcal)} kcal${d.prot ? ", " + Math.round(d.prot) + " g prot." : ""} ${d.dansCible ? "✓" : d.kcal > d.x.kcal ? "(un peu plus)" : "(un peu moins)"}`).join(" · ")}</div>`)).join("")
+    + `<p class="petit">Portions ajustées à chaque personne. Plats classés selon ce qu'il vous reste (à ±15 %), les protéines manquantes et ce que tu as en stock.</p>`;
 }
 /** Illustration du plat (emoji dessiné). */
 function visuel(r) {
@@ -1258,6 +1302,7 @@ function vueIdees() {
     .slice(0, 10);
 
   if (!analyses.length) return h + `<div class="carte vide">Aucune recette ne correspond à tes réglages.<br>Essaie le mode week-end ou ajoute de l'équipement dans ⚙️ Réglages.</div>`;
+  h += sectionFinJournee(analyses);
   h += `<div class="section-niveau niv-ok">✅ Tout de suite (${ok.length})</div>`;
   h += ok.length ? ok.map(carteRecette).join("") : `<div class="petit" style="margin-bottom:10px">Rien de complet avec ton stock pour l'instant.${etat.inventaire.length ? "" : " Commence par remplir 🧺 Stock."}</div>`;
   h += `<div class="section-niveau niv-presque">🟡 Avec 1 à 3 achats (${presque.length})</div>`;
