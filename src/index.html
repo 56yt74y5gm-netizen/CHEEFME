@@ -210,6 +210,16 @@ table.nut td.nd{color:var(--gris);font-style:italic;font-size:12px}
 .choix-ajout .btn span{font-size:28px}
 .liste-choix{max-height:46vh;overflow:auto;border:2px solid var(--encre);border-radius:14px;background:#fff;padding:2px 10px}
 
+/* ---------- Recherche ---------- */
+.recherche-fixe{position:sticky;top:var(--entete, calc(var(--safe-t) + 70px));z-index:15;background:var(--creme);margin:0 -14px;padding:8px 14px 2px;border-bottom:2px dashed #eadbc8}
+.champ-recherche{position:relative}
+.champ-recherche input{padding-left:40px;padding-right:40px;-webkit-appearance:none;appearance:none}
+.champ-recherche .loupe{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:18px;pointer-events:none}
+.champ-recherche .effacer{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:var(--encre);color:#fff;width:26px;height:26px;border-radius:50%;font-size:13px;font-weight:900}
+.champ-recherche input::-webkit-search-cancel-button,.champ-recherche input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.resultats{font-size:12px;color:var(--gris);font-weight:700;margin:4px 2px 0}
+mark{background:var(--orange-clair);color:inherit;border-radius:4px;padding:0 1px}
+
 /* ---------- Courses ---------- */
 .article{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:2px dashed #eadbc8}
 .article:last-child{border-bottom:0}
@@ -273,7 +283,7 @@ table.nut td.nd{color:var(--gris);font-style:italic;font-size:12px}
    Tout est stocké localement (localStorage) sur le téléphone.
    ========================================================= */
 
-const VERSION_APPLI = "2.3.0";
+const VERSION_APPLI = "2.4.0";
 const CLE_DONNEES = "cheefme_donnees_v1";   // inventaire, courses, réglages
 const CLE_RECETTES = "cheefme_recettes_v1"; // dernière base de recettes téléchargée
 
@@ -353,6 +363,50 @@ function memeAliment(a, b) {
   if (A === B) return true;
   return (" " + A + " ").includes(" " + B + " ") || (" " + B + " ").includes(" " + A + " ");
 }
+/** Distance d'édition (nombre de lettres à changer) entre deux mots courts. */
+function distance(a, b) {
+  if (a === b) return 0;
+  const l = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let prec = l[0]; l[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = l[j];
+      l[j] = Math.min(l[j] + 1, l[j - 1] + 1, prec + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prec = tmp;
+    }
+  }
+  return l[b.length];
+}
+/** Recherche tolérante : sans accents, sans majuscules, mots dans n'importe quel ordre,
+    début de mot suffisant (« fro » trouve « fromage ») et 1 à 2 fautes de frappe acceptées. */
+function correspond(requete, texte) {
+  const q = normNom(requete).split(" ").filter(Boolean);
+  if (!q.length) return true;
+  const mots = normNom(texte).split(" ").filter(Boolean), t = " " + mots.join(" ");
+  return q.every(m => {
+    if (t.includes(" " + m) || (m.length >= 3 && t.includes(m))) return true;
+    const tol = m.length >= 7 ? 2 : m.length >= 4 ? 1 : 0;
+    if (!tol) return false;
+    return mots.some(w => [m.length - 1, m.length, m.length + 1].some(n => n > 0 && w.length >= n - 1 && distance(m, w.slice(0, n)) <= tol));
+  });
+}
+/** Champ de recherche réutilisable (data-input = recherche du stock, data-filtre-liste = liste d'une fenêtre). */
+function champRecherche(attr, valeur, texteAide) {
+  return `<div class="champ-recherche"><span class="loupe">🔍</span>
+    <input class="champ" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${esc(texteAide)}" value="${esc(valeur || "")}" ${attr}>
+    ${valeur ? `<button class="effacer" data-action="effacer-recherche" aria-label="Effacer">✕</button>` : ""}</div>`;
+}
+/** Filtre en direct les éléments d'une liste (fenêtres « depuis le stock », « plat de l'appli »…). */
+function filtrerListe(input) {
+  const liste = input.closest(".modale").querySelector(".liste-choix");
+  if (!liste) return;
+  let n = 0;
+  liste.querySelectorAll("[data-texte]").forEach(el => { const ok = correspond(input.value, el.dataset.texte); el.hidden = !ok; if (ok) n++; });
+  const info = input.closest(".modale").querySelector(".resultats");
+  if (info) info.textContent = input.value ? n + " résultat" + (n > 1 ? "s" : "") : "";
+  const vide = liste.querySelector(".aucun"); if (vide) vide.hidden = n > 0;
+}
+
 function aujourdhui() { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
 function dateISO(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 /** Nombre de jours avant la date de péremption (négatif si dépassée, null si pas de date). */
@@ -635,9 +689,9 @@ function badgePeremption(p) {
 function vueStock() {
   const ja = etat.reglages.joursAlerte;
   const urgents = etat.inventaire.filter(p => { const j = joursRestants(p.peremption); return j !== null && j <= ja; });
-  const f = norm(filtres.recherche);
+  const f = filtres.recherche.trim();
   const liste = etat.inventaire
-    .filter(p => !f || norm(p.nom).includes(f))
+    .filter(p => !f || correspond(f, [p.nom, p.marque, CATEGORIES[p.categorie], LIEUX[p.lieu], p.codeBarres].join(" ")))
     .filter(p => !filtres.categorie || p.categorie === filtres.categorie)
     .filter(p => !filtres.lieu || p.lieu === filtres.lieu)
     .sort((a, b) => (joursRestants(a.peremption) ?? 9999) - (joursRestants(b.peremption) ?? 9999) || a.nom.localeCompare(b.nom));
@@ -646,9 +700,11 @@ function vueStock() {
     <button class="btn mini jaune" style="margin-left:auto" data-action="scanner-direct">📷 Scanner</button></h2>`;
   if (urgents.length) h += `<div class="alerte">⏰ ${urgents.length} produit${urgents.length > 1 ? "s" : ""} à utiliser vite : ${urgents.slice(0, 4).map(p => esc(p.nom)).join(", ")}${urgents.length > 4 ? "…" : ""}
     <div style="margin-top:6px"><button class="btn mini jaune" data-action="aller" data-cible="idees">Voir les idées de plats</button></div></div>`;
-  h += `<input class="champ" type="search" placeholder="🔍 Rechercher un produit" value="${esc(filtres.recherche)}" data-input="recherche">
+  const filtreActif = f || filtres.categorie || filtres.lieu;
+  h += `<div class="recherche-fixe">${champRecherche('data-input="recherche"', filtres.recherche, "Rechercher dans mon stock (nom, marque, rayon…)")}
     <div class="puces" style="margin-top:8px">${puce("lieu", "", "Partout")}${Object.entries(LIEUX).map(([k, v]) => puce("lieu", k, v)).join("")}</div>
-    <div class="puces">${puce("categorie", "", "Tout")}${Object.entries(CATEGORIES).map(([k, v]) => puce("categorie", k, v)).join("")}</div>`;
+    <div class="puces" style="padding-bottom:4px">${puce("categorie", "", "Tout")}${Object.entries(CATEGORIES).map(([k, v]) => puce("categorie", k, v)).join("")}</div>
+    ${filtreActif && etat.inventaire.length ? `<div class="resultats" style="margin-bottom:6px">${liste.length} produit${liste.length > 1 ? "s" : ""} trouvé${liste.length > 1 ? "s" : ""} sur ${etat.inventaire.length}</div>` : ""}</div>`;
   if (!etat.inventaire.length) {
     return h + `<div class="carte vide">${DESSINS.poele}<b>Ton stock est vide</b><br>Ajoute tes produits avec le bouton <b>+</b>.<br><br>
       <button class="btn jaune" data-action="exemple">✨ Remplir avec un exemple</button></div>`;
@@ -1718,9 +1774,10 @@ function validerConso() {
 function consoDepuisStock() {
   const avecNut = etat.inventaire.map(pr => ({ pr, n: pr.nutrition_100g || (ING(pr.ingId) || {}).nutrition_100g || null }));
   ouvrirModale(`<div class="entete"><h2>🧺 Depuis mon stock</h2><button class="croix" data-action="fermer">✕</button></div>
-    ${avecNut.length ? `<div class="liste-choix">${avecNut.map(({ pr, n }) => `<div class="produit" data-action="conso-choix-stock" data-id="${pr.id}">
+    ${avecNut.length ? `${champRecherche("data-filtre-liste", "", "Rechercher dans mon stock")}<div class="resultats"></div>
+      <div class="liste-choix" style="margin-top:6px">${avecNut.map(({ pr, n }) => `<div class="produit" data-action="conso-choix-stock" data-id="${pr.id}" data-texte="${esc([pr.nom, pr.marque, CATEGORIES[pr.categorie], LIEUX[pr.lieu]].join(" "))}">
       <div class="emo">${(CATEGORIES[pr.categorie] || "📦").split(" ")[0]}</div><div class="info"><div class="nom">${esc(pr.nom)}</div>
-      <div class="petit">${esc(fmtQte(pr.quantite, pr.unite))}${n && typeof n.kcal === "number" ? " · " + Math.round(n.kcal) + " kcal/100 g" : " · nutrition inconnue"}</div></div></div>`).join("")}</div>`
+      <div class="petit">${esc(fmtQte(pr.quantite, pr.unite))}${n && typeof n.kcal === "number" ? " · " + Math.round(n.kcal) + " kcal/100 g" : " · nutrition inconnue"}</div></div></div>`).join("")}<div class="vide aucun" hidden>Aucun produit trouvé.</div></div>`
       : `<div class="vide">Ton stock est vide.</div>`}`);
 }
 function consoChoixStock(idP) {
@@ -1734,8 +1791,9 @@ function consoChoixStock(idP) {
 function consoDepuisRecette() {
   const liste = [...BASE.recettes].sort((a, b) => a.nom.localeCompare(b.nom));
   ouvrirModale(`<div class="entete"><h2>🍽️ Un plat de l'appli</h2><button class="croix" data-action="fermer">✕</button></div>
-    <div class="liste-choix">${liste.map(r => `<div class="produit" data-action="conso-choix-recette" data-id="${esc(r.id)}"><div class="emo">${esc(r.emoji || "🍽️")}</div>
-      <div class="info"><div class="nom">${esc(r.nom)}</div><div class="petit">${(n => typeof n.kcal === "number" ? Math.round(n.kcal) + " kcal / portion" : "")(nutritionPortion(r))}</div></div></div>`).join("")}</div>`);
+    ${champRecherche("data-filtre-liste", "", "Rechercher un plat ou un ingrédient")}<div class="resultats"></div>
+    <div class="liste-choix" style="margin-top:6px">${liste.map(r => `<div class="produit" data-action="conso-choix-recette" data-id="${esc(r.id)}" data-texte="${esc([r.nom, ...(r.ingredients || []).map(nomIng)].join(" "))}"><div class="emo">${esc(r.emoji || "🍽️")}</div>
+      <div class="info"><div class="nom">${esc(r.nom)}</div><div class="petit">${(n => typeof n.kcal === "number" ? Math.round(n.kcal) + " kcal / portion" : "")(nutritionPortion(r))}</div></div></div>`).join("")}<div class="vide aucun" hidden>Aucun plat trouvé.</div></div>`);
 }
 function consoChoixRecette(idR) {
   const r = BASE.recettes.find(x => String(x.id) === String(idR)), p = etat.profils.find(x => x.id === vueC.profil);
@@ -2049,6 +2107,12 @@ document.addEventListener("click", async e => {
     case "equip": { const l = etat.reglages.equipement, v = el.dataset.valeur; etat.reglages.equipement = l.includes(v) ? l.filter(x => x !== v) : [...l, v]; sauver(); afficher(); break; }
     case "exporter": exporter(); break;
     case "chercher-code": chercherProduit($("#f-code").value); break;
+    case "effacer-recherche": {
+      const i = el.parentElement.querySelector("input");
+      if (i.hasAttribute("data-filtre-liste")) { i.value = ""; filtrerListe(i); el.remove(); }
+      else { filtres.recherche = ""; afficher(); }
+      break;
+    }
     case "scanner-direct": ouvrirScanner(); break;
     case "fermer-scanner": fermerScanner(); break;
     case "scan-reprendre": if (scan) { scan.pause = false; scan.vus = 0; scan.dernier = ""; $("#scan-bas").innerHTML = ""; $("#scanner .cadre").classList.remove("trouve"); } break;
@@ -2102,10 +2166,11 @@ document.addEventListener("click", async e => {
 document.addEventListener("input", e => {
   const el = e.target;
   if (el.id === "c-qte") { apercuConso(); return; }
+  if (el.hasAttribute("data-filtre-liste")) { filtrerListe(el); return; }
   if (el.dataset.input === "recherche") {
     filtres.recherche = el.value;
     const pos = el.selectionStart; afficher();
-    const n = document.querySelector('[data-input="recherche"]'); n.focus(); n.setSelectionRange(pos, pos);
+    const n = document.querySelector('[data-input="recherche"]'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { }
   }
 });
 document.addEventListener("change", e => {
@@ -2133,11 +2198,15 @@ document.addEventListener("keydown", e => {
 /* =========================================================
    DÉMARRAGE
    ========================================================= */
+// Hauteur réelle de l'en-tête (pour coller la recherche du stock juste en dessous)
+const majEntete = () => document.documentElement.style.setProperty("--entete", document.querySelector("header").offsetHeight + "px");
+addEventListener("resize", majEntete);
 $("#logo").innerHTML = DESSINS.toque;
 $("#deco").innerHTML = DESSINS.tomate + DESSINS.carotte + DESSINS.fouet;
 $("#fab").addEventListener("click", () => ouvrirProduit(null));
 chargerBase();
 afficher();
+majEntete();
 majRecettes(false); // nouvelles recettes si internet
 // Demande au navigateur de ne pas effacer les données
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });

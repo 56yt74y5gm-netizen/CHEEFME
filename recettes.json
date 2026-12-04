@@ -1,5 +1,11 @@
 {
- "version": "2026-12-04",
+ "version": "2026-12-04-v2",
+ "prix_seuils": {
+  "1": "< 2 €",
+  "2": "2 à 4 €",
+  "3": "> 4 €"
+ },
+ "prix_note": "Coût estimé par portion à partir de prix moyens en supermarché en France (fin 2026), hors basiques déjà au placard non comptés à part ; ordre de grandeur seulement. prix_kg_eur : € par kg (unité g), par litre (unité ml) ou par pièce (unité piece).",
  "avertissement": "Valeurs nutritionnelles estimées par portion, calculées à partir de la table de composition Ciqual 2025 de l'ANSES (aliments crus, sans tenir compte des pertes à la cuisson ni du sel de l'eau de cuisson des pâtes et du riz). Les valeurs « traces » ou sous le seuil de détection comptent pour 0. Une valeur absente de la table est indiquée « non disponible ».",
  "source": "ANSES, Table de composition nutritionnelle des aliments Ciqual 2025 (ciqual.anses.fr)",
  "ingredients": {
@@ -8,6 +14,7 @@
    "rayon": "boucherie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 13,
    "basique": false,
    "ciqual_code": "36017",
    "ciqual_nom": "Poulet, filet sans peau cru",
@@ -26,6 +33,7 @@
    "rayon": "boucherie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 10,
    "basique": false,
    "ciqual_code": "36019",
    "ciqual_nom": "Poulet, haut de cuisse, viande crue",
@@ -44,6 +52,7 @@
    "rayon": "boucherie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 14,
    "basique": false,
    "ciqual_code": "6250",
    "ciqual_nom": "Boeuf, steak haché 5% MG cru",
@@ -62,6 +71,7 @@
    "rayon": "boucherie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 11,
    "basique": false,
    "ciqual_code": "6254",
    "ciqual_nom": "Boeuf, steak haché 15% MG cru",
@@ -80,6 +90,7 @@
    "rayon": "boucherie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 13,
    "basique": false,
    "ciqual_code": "36304",
    "ciqual_nom": "Dinde, escalope crue",
@@ -98,6 +109,7 @@
    "rayon": "boucherie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 15,
    "basique": false,
    "ciqual_code": "28204",
    "ciqual_nom": "Porc, filet mignon cru",
@@ -116,6 +128,7 @@
    "rayon": "boucherie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 15,
    "basique": false,
    "ciqual_code": "28900",
    "ciqual_nom": "Jambon cuit, supérieur",
@@ -134,6 +147,7 @@
    "rayon": "boucherie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 11,
    "basique": false,
    "ciqual_code": "28502",
    "ciqual_nom": "Poitrine de porc en salaison, fumée, crue",
@@ -152,6 +166,7 @@
    "rayon": "poissonnerie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 25,
    "basique": false,
    "ciqual_code": "26036",
    "ciqual_nom": "Saumon, élevage, cru",
@@ -170,6 +185,7 @@
    "rayon": "poissonnerie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 25,
    "basique": false,
    "ciqual_code": "26043",
    "ciqual_nom": "Cabillaud, cru",
@@ -188,6 +204,7 @@
    "rayon": "surgeles",
    "stockage": "congelateur",
    "unite": "g",
+   "prix_kg_eur": 20,
    "basique": false,
    "ciqual_code": "10038",
    "ciqual_nom": "Crevette, surgelée, crue",
@@ -206,6 +223,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 15,
    "basique": false,
    "ciqual_code": "26039",
    "ciqual_nom": "Thon, au naturel, appertisé, égoutté",
@@ -225,6 +243,7 @@
    "stockage": "frigo",
    "unite": "piece",
    "g_par_piece": 50,
+   "prix_kg_eur": 0.3,
    "basique": false,
    "ciqual_code": "22000",
    "ciqual_nom": "Oeuf cru",
@@ -243,6 +262,7 @@
    "rayon": "cremerie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 3,
    "basique": false,
    "ciqual_code": "19644",
    "ciqual_nom": "Fromage blanc, nature, 0% MG",
@@ -261,6 +281,7 @@
    "rayon": "cremerie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 4.5,
    "basique": false,
    "ciqual_code": "19860",
    "ciqual_nom": "Yaourt à la grecque nature",
@@ -280,6 +301,7 @@
    "stockage": "frigo",
    "unite": "piece",
    "g_par_piece": 125,
+   "prix_kg_eur": 0.25,
    "basique": false,
    "ciqual_code": "19593",
    "ciqual_nom": "Yaourt ou lait fermenté, nature",
@@ -298,6 +320,7 @@
    "rayon": "cremerie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 13,
    "basique": false,
    "ciqual_code": "12060",
    "ciqual_nom": "Fromage type feta, au lait de vache 100%",
@@ -316,6 +339,7 @@
    "rayon": "cremerie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 9,
    "basique": false,
    "ciqual_code": "19590",
    "ciqual_nom": "Mozzarella au lait de vache",
@@ -334,6 +358,7 @@
    "rayon": "cremerie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 10,
    "basique": false,
    "ciqual_code": "12118",
    "ciqual_nom": "Emmental ou emmenthal, râpé",
@@ -352,6 +377,7 @@
    "rayon": "cremerie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 22,
    "basique": false,
    "ciqual_code": "12120",
    "ciqual_nom": "Parmesan",
@@ -371,6 +397,7 @@
    "stockage": "frigo",
    "unite": "ml",
    "densite": 1.03,
+   "prix_kg_eur": 1.1,
    "basique": false,
    "ciqual_code": "19033",
    "ciqual_nom": "Lait demi-écrémé (aliment moyen)",
@@ -390,6 +417,7 @@
    "stockage": "frigo",
    "unite": "ml",
    "densite": 1.0,
+   "prix_kg_eur": 4,
    "basique": false,
    "ciqual_code": "19436",
    "ciqual_nom": "Crème 12 à 20% MG, légère, fluide, rayon frais",
@@ -408,6 +436,7 @@
    "rayon": "cremerie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 10,
    "basique": false,
    "ciqual_code": "16400",
    "ciqual_nom": "Beurre à 80% MG minimum, doux",
@@ -426,6 +455,7 @@
    "rayon": "cremerie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 10,
    "basique": false,
    "ciqual_code": "20904",
    "ciqual_nom": "Tofu nature, préemballé",
@@ -444,6 +474,7 @@
    "rayon": "cremerie",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 5,
    "basique": false,
    "ciqual_code": "23414",
    "ciqual_nom": "Pâte brisée, pur beurre, préemballée, crue",
@@ -462,6 +493,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 3,
    "basique": false,
    "ciqual_code": "9119",
    "ciqual_nom": "Riz thaï ou basmati, cru",
@@ -480,6 +512,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 1.8,
    "basique": false,
    "ciqual_code": "9810",
    "ciqual_nom": "Pâtes sèches, standard, crues",
@@ -498,6 +531,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 7,
    "basique": false,
    "ciqual_code": "9340",
    "ciqual_nom": "Quinoa, cru",
@@ -516,6 +550,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 2,
    "basique": false,
    "ciqual_code": "9681",
    "ciqual_nom": "Graine de couscous (semoule de blé dur précuite), à cuire",
@@ -534,6 +569,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 6,
    "basique": false,
    "ciqual_code": "9900",
    "ciqual_nom": "Vermicelles de riz sèches, crues",
@@ -552,6 +588,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 4,
    "basique": false,
    "ciqual_code": "20535",
    "ciqual_nom": "Lentille corail, sèche",
@@ -570,6 +607,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 2.5,
    "basique": false,
    "ciqual_code": "20532",
    "ciqual_nom": "Pois chiche, appertisé, égoutté",
@@ -588,6 +626,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 2.5,
    "basique": false,
    "ciqual_code": "20524",
    "ciqual_nom": "Haricot rouge, appertisé, égoutté",
@@ -606,6 +645,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 4,
    "basique": false,
    "ciqual_code": "20066",
    "ciqual_nom": "Maïs doux, appertisé, égoutté",
@@ -624,6 +664,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 2,
    "basique": false,
    "ciqual_code": "20137",
    "ciqual_nom": "Tomate, pelée, appertisée, au jus, non égouttée",
@@ -642,6 +683,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 5,
    "basique": false,
    "ciqual_code": "20068",
    "ciqual_nom": "Tomate, concentré, appertisé",
@@ -661,6 +703,7 @@
    "stockage": "placard",
    "unite": "ml",
    "densite": 1.0,
+   "prix_kg_eur": 4,
    "basique": false,
    "ciqual_code": "18041",
    "ciqual_nom": "Lait de coco",
@@ -679,6 +722,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 2,
    "basique": false,
    "ciqual_code": "32140",
    "ciqual_nom": "Flocons d'avoine",
@@ -698,6 +742,7 @@
    "stockage": "placard",
    "unite": "piece",
    "g_par_piece": 40,
+   "prix_kg_eur": 0.25,
    "basique": false,
    "ciqual_code": "7815",
    "ciqual_nom": "Tortilla souple (à garnir), à base de blé",
@@ -716,6 +761,7 @@
    "rayon": "boulangerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 5,
    "basique": false,
    "ciqual_code": "7110",
    "ciqual_nom": "Pain complet ou intégral (à la farine T150)",
@@ -735,6 +781,7 @@
    "stockage": "placard",
    "unite": "piece",
    "g_par_piece": 60,
+   "prix_kg_eur": 0.4,
    "basique": false,
    "ciqual_code": "7259",
    "ciqual_nom": "Pain pour burger ou hot dog (bun), préemballé",
@@ -753,6 +800,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 4,
    "basique": false,
    "ciqual_code": "7500",
    "ciqual_nom": "Chapelure",
@@ -771,6 +819,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 9,
    "basique": false,
    "ciqual_code": "15202",
    "ciqual_nom": "Beurre de cacahuète ou pâte d'arachide",
@@ -789,6 +838,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 12,
    "basique": false,
    "ciqual_code": "31008",
    "ciqual_nom": "Miel",
@@ -807,6 +857,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 10,
    "basique": false,
    "ciqual_code": "31005",
    "ciqual_nom": "Chocolat noir 50 % de cacao environ, tablette",
@@ -825,6 +876,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 15,
    "basique": false,
    "ciqual_code": "11179",
    "ciqual_nom": "Sauce pesto, préemballée",
@@ -843,6 +895,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 4,
    "basique": false,
    "ciqual_code": "11013",
    "ciqual_nom": "Moutarde",
@@ -862,6 +915,7 @@
    "stockage": "placard",
    "unite": "ml",
    "densite": 1.1,
+   "prix_kg_eur": 8,
    "basique": false,
    "ciqual_code": "11104",
    "ciqual_nom": "Sauce soja, préemballée",
@@ -881,6 +935,7 @@
    "stockage": "placard",
    "unite": "piece",
    "g_par_piece": 10,
+   "prix_kg_eur": 0.15,
    "basique": false,
    "ciqual_code": "11174",
    "ciqual_nom": "Bouillon de volaille, déshydraté",
@@ -899,6 +954,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 10,
    "basique": true,
    "ciqual_code": "11046",
    "ciqual_nom": "Levure chimique ou poudre à lever",
@@ -917,6 +973,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 1,
    "basique": true,
    "ciqual_code": "9435",
    "ciqual_nom": "Farine de blé tendre ou froment T65",
@@ -935,6 +992,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 1.2,
    "basique": true,
    "ciqual_code": "31016",
    "ciqual_nom": "Sucre blanc",
@@ -954,6 +1012,7 @@
    "stockage": "placard",
    "unite": "ml",
    "densite": 0.92,
+   "prix_kg_eur": 10,
    "basique": true,
    "ciqual_code": "17270",
    "ciqual_nom": "Huile d'olive vierge extra",
@@ -972,6 +1031,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 0.5,
    "basique": true,
    "ciqual_code": "11058",
    "ciqual_nom": "Sel blanc alimentaire, iodé, non fluoré (marin, ignigène ou gemme)",
@@ -990,6 +1050,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 40,
    "basique": true,
    "ciqual_code": "11015",
    "ciqual_nom": "Poivre noir, poudre",
@@ -1008,6 +1069,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 30,
    "basique": true,
    "ciqual_code": "11005",
    "ciqual_nom": "Curry, poudre",
@@ -1026,6 +1088,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 40,
    "basique": true,
    "ciqual_code": "11042",
    "ciqual_nom": "Cumin, graine",
@@ -1044,6 +1107,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 30,
    "basique": true,
    "ciqual_code": "11049",
    "ciqual_nom": "Paprika, poudre",
@@ -1062,6 +1126,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 30,
    "basique": true,
    "ciqual_code": "11060",
    "ciqual_nom": "Herbes de Provence, séchées",
@@ -1080,6 +1145,7 @@
    "rayon": "epicerie",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 30,
    "basique": true,
    "ciqual_code": "11025",
    "ciqual_nom": "Cannelle, poudre",
@@ -1099,6 +1165,7 @@
    "stockage": "placard",
    "unite": "piece",
    "g_par_piece": 100,
+   "prix_kg_eur": 0.2,
    "basique": false,
    "ciqual_code": "20034",
    "ciqual_nom": "Oignon, cru",
@@ -1118,6 +1185,7 @@
    "stockage": "placard",
    "unite": "piece",
    "g_par_piece": 5,
+   "prix_kg_eur": 0.1,
    "basique": false,
    "ciqual_code": "11000",
    "ciqual_nom": "Ail, cru",
@@ -1136,6 +1204,7 @@
    "rayon": "fruits_legumes",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 8,
    "basique": false,
    "ciqual_code": "11074",
    "ciqual_nom": "Gingembre, racine fraîche",
@@ -1154,6 +1223,7 @@
    "rayon": "fruits_legumes",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 15,
    "basique": false,
    "ciqual_code": "11014",
    "ciqual_nom": "Persil, frais",
@@ -1173,6 +1243,7 @@
    "stockage": "frigo",
    "unite": "piece",
    "g_par_piece": 120,
+   "prix_kg_eur": 0.35,
    "basique": false,
    "ciqual_code": "20276",
    "ciqual_nom": "Tomate ronde, crue",
@@ -1192,6 +1263,7 @@
    "stockage": "frigo",
    "unite": "piece",
    "g_par_piece": 250,
+   "prix_kg_eur": 0.6,
    "basique": false,
    "ciqual_code": "20020",
    "ciqual_nom": "Courgette, chair et peau, crue",
@@ -1211,6 +1283,7 @@
    "stockage": "frigo",
    "unite": "piece",
    "g_par_piece": 150,
+   "prix_kg_eur": 0.7,
    "basique": false,
    "ciqual_code": "20041",
    "ciqual_nom": "Poivron, vert, jaune ou rouge, cru",
@@ -1230,6 +1303,7 @@
    "stockage": "frigo",
    "unite": "piece",
    "g_par_piece": 100,
+   "prix_kg_eur": 0.15,
    "basique": false,
    "ciqual_code": "20009",
    "ciqual_nom": "Carotte, crue",
@@ -1248,6 +1322,7 @@
    "rayon": "fruits_legumes",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 4,
    "basique": false,
    "ciqual_code": "20057",
    "ciqual_nom": "Brocoli, cru",
@@ -1266,6 +1341,7 @@
    "rayon": "fruits_legumes",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 5,
    "basique": false,
    "ciqual_code": "20056",
    "ciqual_nom": "Champignon de Paris ou champignon de couche, cru",
@@ -1284,6 +1360,7 @@
    "rayon": "fruits_legumes",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 3,
    "basique": false,
    "ciqual_code": "20039",
    "ciqual_nom": "Poireau, cru",
@@ -1302,6 +1379,7 @@
    "rayon": "fruits_legumes",
    "stockage": "frigo",
    "unite": "g",
+   "prix_kg_eur": 6,
    "basique": false,
    "ciqual_code": "20031",
    "ciqual_nom": "Laitue, crue",
@@ -1321,6 +1399,7 @@
    "stockage": "frigo",
    "unite": "piece",
    "g_par_piece": 300,
+   "prix_kg_eur": 0.9,
    "basique": false,
    "ciqual_code": "20019",
    "ciqual_nom": "Concombre, chair et peau, cru",
@@ -1340,6 +1419,7 @@
    "stockage": "placard",
    "unite": "piece",
    "g_par_piece": 150,
+   "prix_kg_eur": 1.0,
    "basique": false,
    "ciqual_code": "13004",
    "ciqual_nom": "Avocat, chair sans peau, sans noyau, cru",
@@ -1359,6 +1439,7 @@
    "stockage": "frigo",
    "unite": "piece",
    "g_par_piece": 40,
+   "prix_kg_eur": 0.4,
    "basique": false,
    "ciqual_code": "2007",
    "ciqual_nom": "Jus de citron, fait maison",
@@ -1377,6 +1458,7 @@
    "rayon": "fruits_legumes",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 1.5,
    "basique": false,
    "ciqual_code": "4008",
    "ciqual_nom": "Pomme de terre, sans peau, crue",
@@ -1395,6 +1477,7 @@
    "rayon": "fruits_legumes",
    "stockage": "placard",
    "unite": "g",
+   "prix_kg_eur": 3,
    "basique": false,
    "ciqual_code": "4101",
    "ciqual_nom": "Patate douce, crue",
@@ -1414,6 +1497,7 @@
    "stockage": "placard",
    "unite": "piece",
    "g_par_piece": 120,
+   "prix_kg_eur": 0.25,
    "basique": false,
    "ciqual_code": "13005",
    "ciqual_nom": "Banane, chair sans peau, crue",
@@ -1433,6 +1517,7 @@
    "stockage": "frigo",
    "unite": "piece",
    "g_par_piece": 150,
+   "prix_kg_eur": 0.4,
    "basique": false,
    "ciqual_code": "13039",
    "ciqual_nom": "Pomme, chair et peau, crue",
@@ -1451,6 +1536,7 @@
    "rayon": "surgeles",
    "stockage": "congelateur",
    "unite": "g",
+   "prix_kg_eur": 10,
    "basique": false,
    "ciqual_code": "13015",
    "ciqual_nom": "Framboise, crue",
@@ -1469,6 +1555,7 @@
    "rayon": "surgeles",
    "stockage": "congelateur",
    "unite": "g",
+   "prix_kg_eur": 3,
    "basique": false,
    "ciqual_code": "20083",
    "ciqual_nom": "Epinard, haché ou purée ou en branches, surgelé, cru",
@@ -1487,6 +1574,7 @@
    "rayon": "surgeles",
    "stockage": "congelateur",
    "unite": "g",
+   "prix_kg_eur": 3.5,
    "basique": false,
    "ciqual_code": "20070",
    "ciqual_nom": "Haricot vert, surgelé, cru",
@@ -1505,6 +1593,7 @@
    "rayon": "surgeles",
    "stockage": "congelateur",
    "unite": "g",
+   "prix_kg_eur": 3.5,
    "basique": false,
    "ciqual_code": "20084",
    "ciqual_nom": "Petits pois, surgelés, crus",
@@ -1619,7 +1708,16 @@
     "poulet",
     "riz",
     "épicé doux"
-   ]
+   ],
+   "cout_portion_eur": 3.73,
+   "prix": 2,
+   "image": {
+    "fichier": "images/recettes/poulet-curry-coco.jpg",
+    "auteur": "Katrin Gilger",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Asian_Chicken_Curry_(4652719000).jpg"
+   }
   },
   {
    "id": "pates-bolognaise",
@@ -1734,7 +1832,16 @@
     "bœuf",
     "pâtes",
     "classique"
-   ]
+   ],
+   "cout_portion_eur": 2.82,
+   "prix": 2,
+   "image": {
+    "fichier": "images/recettes/pates-bolognaise.jpg",
+    "auteur": "Triplec85",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Spaghetti_Bolognese_von_Unico_Tauberbischofsheim.jpg"
+   }
   },
   {
    "id": "chili-con-carne",
@@ -1848,7 +1955,16 @@
     "bœuf",
     "haricots rouges",
     "épicé"
-   ]
+   ],
+   "cout_portion_eur": 3.69,
+   "prix": 2,
+   "image": {
+    "fichier": "images/recettes/chili-con-carne.jpg",
+    "auteur": "JIP",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chili_con_carne_in_Helsinki.jpg"
+   }
   },
   {
    "id": "saumon-patate-douce-four",
@@ -1934,7 +2050,10 @@
    "tags": [
     "poisson",
     "oméga-3"
-   ]
+   ],
+   "cout_portion_eur": 5.33,
+   "prix": 3,
+   "image": null
   },
   {
    "id": "poulet-airfryer-pommes-de-terre",
@@ -2019,7 +2138,16 @@
    "tags": [
     "poulet",
     "croustillant"
-   ]
+   ],
+   "cout_portion_eur": 2.67,
+   "prix": 2,
+   "image": {
+    "fichier": "images/recettes/poulet-airfryer-pommes-de-terre.jpg",
+    "auteur": "Daderot",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chicken_breast_with_paprika_and_other_spices,_sauteed_broccoli,_and_sauteed,_sliced_potato_-_Massachusetts.jpg"
+   }
   },
   {
    "id": "omelette-jambon-fromage",
@@ -2096,7 +2224,16 @@
    "tags": [
     "œufs",
     "rapide"
-   ]
+   ],
+   "cout_portion_eur": 2.64,
+   "prix": 2,
+   "image": {
+    "fichier": "images/recettes/omelette-jambon-fromage.jpg",
+    "auteur": "John Freeman",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ham_%26_Cheddar_Omelet_(1)_(38273841901).jpg"
+   }
   },
   {
    "id": "pates-carbonara",
@@ -2168,7 +2305,16 @@
     "pâtes",
     "lardons",
     "calorique"
-   ]
+   ],
+   "cout_portion_eur": 2.04,
+   "prix": 2,
+   "image": {
+    "fichier": "images/recettes/pates-carbonara.jpg",
+    "auteur": "jeffreyw",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Spaghetti_Carbonara_2015.jpg"
+   }
   },
   {
    "id": "bowl-poulet-avocat",
@@ -2261,7 +2407,10 @@
     "poulet",
     "bowl",
     "frais"
-   ]
+   ],
+   "cout_portion_eur": 3.64,
+   "prix": 2,
+   "image": null
   },
   {
    "id": "wraps-poulet",
@@ -2367,7 +2516,16 @@
    "tags": [
     "poulet",
     "à emporter"
-   ]
+   ],
+   "cout_portion_eur": 3.35,
+   "prix": 2,
+   "image": {
+    "fichier": "images/recettes/wraps-poulet.jpg",
+    "auteur": "Viktorija N. Ivanov",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%80%D0%B0%D0%BF_%D1%81%D0%BE_%D0%BF%D0%B8%D0%BB%D0%B5%D1%88%D0%BA%D0%BE_%D0%B7%D0%B5%D0%BB%D0%B5%D1%87%D1%83%D0%BA_%D0%B8_%D0%BA%D0%B0%D1%98%D0%B3%D0%B0%D0%BD%D0%B0.jpg"
+   }
   },
   {
    "id": "gratin-pates-jambon",
@@ -2452,7 +2610,10 @@
    "tags": [
     "gratin",
     "réconfort"
-   ]
+   ],
+   "cout_portion_eur": 2.18,
+   "prix": 2,
+   "image": null
   },
   {
    "id": "hachis-parmentier",
@@ -2538,7 +2699,16 @@
    "tags": [
     "bœuf",
     "réconfort"
-   ]
+   ],
+   "cout_portion_eur": 3.01,
+   "prix": 2,
+   "image": {
+    "fichier": "images/recettes/hachis-parmentier.jpg",
+    "auteur": "Daderot",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hachis_Parmentier_-_Boston,_MA.jpg"
+   }
   },
   {
    "id": "porridge-proteine",
@@ -2616,6 +2786,15 @@
     "petit-déjeuner",
     "avoine"
    ],
+   "cout_portion_eur": 0.79,
+   "prix": 1,
+   "image": {
+    "fichier": "images/recettes/porridge-proteine.jpg",
+    "auteur": "Ella Olsson from Stockholm, Sweden",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Banana_Oatmeal_Breakfast_Bowl_(44302857265).jpg"
+   },
    "moment": "petit_dej"
   },
   {
@@ -2687,6 +2866,15 @@
     "petit-déjeuner",
     "brunch"
    ],
+   "cout_portion_eur": 1.6,
+   "prix": 1,
+   "image": {
+    "fichier": "images/recettes/oeufs-brouilles-avocat.jpg",
+    "auteur": "Rberchie",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Scrambled_eggs_with_avocado.jpg"
+   },
    "moment": "petit_dej"
   },
   {
@@ -2772,7 +2960,16 @@
    "tags": [
     "riz",
     "anti-gaspi"
-   ]
+   ],
+   "cout_portion_eur": 2.31,
+   "prix": 2,
+   "image": {
+    "fichier": "images/recettes/riz-cantonais.jpg",
+    "auteur": "Arnaud 25",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Riz_cantonais.jpg"
+   }
   },
   {
    "id": "quesadillas-poulet",
@@ -2864,7 +3061,16 @@
    "tags": [
     "poulet",
     "tex-mex"
-   ]
+   ],
+   "cout_portion_eur": 3.13,
+   "prix": 2,
+   "image": {
+    "fichier": "images/recettes/quesadillas-poulet.jpg",
+    "auteur": "Tomwsulcer",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chicken_Quesadilla_dish_at_Latin_Bistro_restaurant_Summit_NJ.JPG"
+   }
   },
   {
    "id": "dinde-creme-champignons",
@@ -2956,7 +3162,10 @@
    "tags": [
     "volaille",
     "crème"
-   ]
+   ],
+   "cout_portion_eur": 3.94,
+   "prix": 2,
+   "image": null
   },
   {
    "id": "filet-mignon-moutarde",
@@ -3041,7 +3250,10 @@
    "tags": [
     "porc",
     "dimanche"
-   ]
+   ],
+   "cout_portion_eur": 4.19,
+   "prix": 3,
+   "image": null
   },
   {
    "id": "shakshuka",
@@ -3155,7 +3367,16 @@
     "œufs",
     "végétarien",
     "épicé doux"
-   ]
+   ],
+   "cout_portion_eur": 2.2,
+   "prix": 2,
+   "image": {
+    "fichier": "images/recettes/shakshuka.jpg",
+    "auteur": "Junbinhuang",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Shakshuka_Dish.jpg"
+   }
   },
   {
    "id": "pates-thon-tomate",
@@ -3255,7 +3476,16 @@
     "poisson",
     "placard",
     "économique"
-   ]
+   ],
+   "cout_portion_eur": 2.55,
+   "prix": 2,
+   "image": {
+    "fichier": "images/recettes/pates-thon-tomate.jpg",
+    "auteur": "Miyuki Meinaka",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Spaghetti_with_skipjack_tuna_sauce.jpg"
+   }
   },
   {
    "id": "crevettes-ail-riz",
@@ -3347,7 +3577,16 @@
    "tags": [
     "fruits de mer",
     "rapide"
-   ]
+   ],
+   "cout_portion_eur": 4.01,
+   "prix": 3,
+   "image": {
+    "fichier": "images/recettes/crevettes-ail-riz.jpg",
+    "auteur": "Zheng Zhou",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Butter_Garlic_Shrimp_(with_rice),_Haleiwa,_Hawaii.jpg"
+   }
   },
   {
    "id": "pancakes-proteines",
@@ -3441,6 +3680,9 @@
     "petit-déjeuner",
     "sucré"
    ],
+   "cout_portion_eur": 0.89,
+   "prix": 1,
+   "image": null,
    "moment": "petit_dej"
   },
   {
@@ -3540,7 +3782,10 @@
    "tags": [
     "bœuf",
     "oriental"
-   ]
+   ],
+   "cout_portion_eur": 3.7,
+   "prix": 2,
+   "image": null
   },
   {
    "id": "dhal-lentilles-corail",
@@ -3646,7 +3891,10 @@
    "tags": [
     "végétarien",
     "épicé doux"
-   ]
+   ],
+   "cout_portion_eur": 1.39,
+   "prix": 1,
+   "image": null
   },
   {
    "id": "frittata-pommes-de-terre",
@@ -3732,7 +3980,16 @@
    "tags": [
     "œufs",
     "végétarien"
-   ]
+   ],
+   "cout_portion_eur": 1.82,
+   "prix": 1,
+   "image": {
+    "fichier": "images/recettes/frittata-pommes-de-terre.jpg",
+    "auteur": "Kolforn",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:-2019-10-27_Potato_%26_onion_frittata,_Cromer.JPG"
+   }
   },
   {
    "id": "burger-maison-frites-patate-douce",
@@ -3839,7 +4096,16 @@
     "bœuf",
     "calorique",
     "week-end"
-   ]
+   ],
+   "cout_portion_eur": 3.24,
+   "prix": 2,
+   "image": {
+    "fichier": "images/recettes/burger-maison-frites-patate-douce.jpg",
+    "auteur": "Orderinchaos",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Grilld_burger_and_sweet_potato_fries.jpg"
+   }
   },
   {
    "id": "tofu-saute-nouilles",
@@ -3938,7 +4204,16 @@
    "tags": [
     "végétarien",
     "asiatique"
-   ]
+   ],
+   "cout_portion_eur": 2.86,
+   "prix": 2,
+   "image": {
+    "fichier": "images/recettes/tofu-saute-nouilles.jpg",
+    "auteur": "Andy Li",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beef_Stir_Fried_Noodles_and_Tofu_Chilli_Don_-_Pompoko_2023-07-10.jpg"
+   }
   },
   {
    "id": "quiche-lorraine",
@@ -4030,7 +4305,16 @@
    "tags": [
     "lardons",
     "à préparer à l'avance"
-   ]
+   ],
+   "cout_portion_eur": 1.47,
+   "prix": 1,
+   "image": {
+    "fichier": "images/recettes/quiche-lorraine.jpg",
+    "auteur": "Arnaud 25",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Quiche_lorraine_04.jpg"
+   }
   },
   {
    "id": "pates-pesto-poulet",
@@ -4116,7 +4400,16 @@
     "poulet",
     "pâtes",
     "rapide"
-   ]
+   ],
+   "cout_portion_eur": 2.68,
+   "prix": 2,
+   "image": {
+    "fichier": "images/recettes/pates-pesto-poulet.jpg",
+    "auteur": "Kunokuno",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chicken_Pesto_Pasta.jpg"
+   }
   },
   {
    "id": "mug-cake-chocolat",
@@ -4193,7 +4486,16 @@
    "tags": [
     "dessert",
     "express"
-   ]
+   ],
+   "cout_portion_eur": 0.75,
+   "prix": 1,
+   "image": {
+    "fichier": "images/recettes/mug-cake-chocolat.jpg",
+    "auteur": "Mimschka",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tassenkuchen_.jpg"
+   }
   },
   {
    "id": "cabillaud-papillote",
@@ -4285,7 +4587,16 @@
    "tags": [
     "poisson",
     "léger"
-   ]
+   ],
+   "cout_portion_eur": 4.73,
+   "prix": 3,
+   "image": {
+    "fichier": "images/recettes/cabillaud-papillote.jpg",
+    "auteur": "stu_spivack",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cod_en_papillote.jpg"
+   }
   },
   {
    "id": "salade-poulet-crudites",
@@ -4384,7 +4695,16 @@
    "tags": [
     "poulet",
     "salade"
-   ]
+   ],
+   "cout_portion_eur": 2.95,
+   "prix": 2,
+   "image": {
+    "fichier": "images/recettes/salade-poulet-crudites.jpg",
+    "auteur": "BOSTON66",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Grilled_Chicken_Vegetable_Salad.jpg"
+   }
   },
   {
    "id": "soupe-poireaux-pommes-de-terre",
@@ -4464,7 +4784,10 @@
     "soupe",
     "végétarien",
     "hiver"
-   ]
+   ],
+   "cout_portion_eur": 1.07,
+   "prix": 1,
+   "image": null
   },
   {
    "id": "veloute-carottes-cumin",
@@ -4550,7 +4873,10 @@
    "tags": [
     "soupe",
     "végétarien"
-   ]
+   ],
+   "cout_portion_eur": 0.9,
+   "prix": 1,
+   "image": null
   },
   {
    "id": "poelee-crevettes-courgettes",
@@ -4642,7 +4968,10 @@
    "tags": [
     "fruits de mer",
     "léger"
-   ]
+   ],
+   "cout_portion_eur": 3.84,
+   "prix": 2,
+   "image": null
   },
   {
    "id": "salade-thon-pois-chiches",
@@ -4738,7 +5067,10 @@
    "tags": [
     "sans cuisson",
     "placard"
-   ]
+   ],
+   "cout_portion_eur": 2.3,
+   "prix": 2,
+   "image": null
   },
   {
    "id": "omelette-epinards-feta",
@@ -4808,7 +5140,10 @@
    "tags": [
     "œufs",
     "végétarien"
-   ]
+   ],
+   "cout_portion_eur": 1.57,
+   "prix": 1,
+   "image": null
   },
   {
    "id": "ratatouille-oeufs",
@@ -4907,7 +5242,10 @@
    "tags": [
     "légumes",
     "végétarien"
-   ]
+   ],
+   "cout_portion_eur": 2.31,
+   "prix": 2,
+   "image": null
   },
   {
    "id": "taboule-quinoa-feta",
@@ -4998,7 +5336,10 @@
    "tags": [
     "végétarien",
     "frais"
-   ]
+   ],
+   "cout_portion_eur": 1.87,
+   "prix": 1,
+   "image": null
   },
   {
    "id": "poulet-brocoli-soja",
@@ -5090,7 +5431,10 @@
    "tags": [
     "poulet",
     "asiatique"
-   ]
+   ],
+   "cout_portion_eur": 3.15,
+   "prix": 2,
+   "image": null
   },
   {
    "id": "saumon-micro-ondes",
@@ -5167,7 +5511,10 @@
    "tags": [
     "poisson",
     "express"
-   ]
+   ],
+   "cout_portion_eur": 3.97,
+   "prix": 2,
+   "image": null
   },
   {
    "id": "courgettes-farcies",
@@ -5253,7 +5600,10 @@
    "tags": [
     "bœuf",
     "légumes"
-   ]
+   ],
+   "cout_portion_eur": 2.9,
+   "prix": 2,
+   "image": null
   },
   {
    "id": "bowl-fromage-blanc-framboises",
@@ -5314,6 +5664,9 @@
     "petit-déjeuner",
     "sans cuisson"
    ],
+   "cout_portion_eur": 1.33,
+   "prix": 1,
+   "image": null,
    "moment": "petit_dej"
   },
   {
@@ -5413,7 +5766,10 @@
    "tags": [
     "poulet",
     "épicé doux"
-   ]
+   ],
+   "cout_portion_eur": 2.97,
+   "prix": 2,
+   "image": null
   },
   {
    "id": "dinde-citron-haricots-verts",
@@ -5498,7 +5854,10 @@
    "tags": [
     "volaille",
     "rapide"
-   ]
+   ],
+   "cout_portion_eur": 2.99,
+   "prix": 2,
+   "image": null
   },
   {
    "id": "soupe-lentilles-carottes",
@@ -5583,7 +5942,10 @@
    "tags": [
     "végétarien",
     "hiver"
-   ]
+   ],
+   "cout_portion_eur": 0.75,
+   "prix": 1,
+   "image": null
   },
   {
    "id": "pommes-cuites-cannelle",
@@ -5646,7 +6008,10 @@
    "tags": [
     "dessert",
     "fruit"
-   ]
+   ],
+   "cout_portion_eur": 0.62,
+   "prix": 1,
+   "image": null
   },
   {
    "id": "wrap-leger-dinde",
@@ -5744,7 +6109,10 @@
    "tags": [
     "volaille",
     "à emporter"
-   ]
+   ],
+   "cout_portion_eur": 2.19,
+   "prix": 2,
+   "image": null
   }
  ]
 }

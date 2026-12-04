@@ -6,6 +6,7 @@ V=$(date +%Y%m%d%H%M)
 mkdir -p docs/icons
 cp src/manifest.webmanifest docs/
 cp -r src/lib docs/
+[ -d images ] && cp -r images docs/
 cp recettes.json docs/recettes.json
 sed "s/__VERSION__/$V/" src/sw.js > docs/sw.js
 python3 - <<'PY'
