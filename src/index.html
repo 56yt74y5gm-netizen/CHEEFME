@@ -138,6 +138,22 @@ table.nut th,table.nut td{border-bottom:2px dashed #eadbc8;padding:6px 4px;text-
 table.nut th:first-child,table.nut td:first-child{text-align:left}
 table.nut td.nd{color:var(--gris);font-style:italic;font-size:12px}
 
+/* ---------- V2 : photos, prix, objectifs ---------- */
+.vignette{width:74px;height:74px;flex:none;object-fit:cover;border:2.5px solid var(--encre);border-radius:16px;background:var(--orange-clair)}
+.photo-plat{width:100%;aspect-ratio:4/3;object-fit:cover;border:2.5px solid var(--encre);border-radius:18px;box-shadow:3px 3px 0 var(--encre);background:var(--orange-clair);display:block}
+.credit{font-size:11px;color:var(--gris);margin:4px 0 8px}
+.credit a{color:var(--gris)}
+.prix b{color:var(--encre)} .prix i{font-style:normal;color:#d7c6b2}
+.jauge{height:12px;border:2px solid var(--encre);border-radius:8px;background:#fff;overflow:hidden;margin:3px 0 7px}
+.jauge span{display:block;height:100%;background:var(--vert)}
+.jauge span.trop{background:var(--tomate)}
+.objectif-jour{padding:10px 0;border-bottom:2px dashed #eadbc8}
+.objectif-jour:last-child{border-bottom:0}
+.ligne-jauge{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.micro{width:48px;height:48px;flex:none;border-radius:50%;padding:0;font-size:22px}
+.ecoute{font-size:60px;text-align:center;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+
 /* ---------- Courses ---------- */
 .article{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:2px dashed #eadbc8}
 .article:last-child{border-bottom:0}
@@ -158,7 +174,7 @@ table.nut td.nd{color:var(--gris);font-style:italic;font-size:12px}
   background:var(--encre);color:#fff;padding:10px 16px;border-radius:14px;font-weight:800;font-size:14px;
   max-width:90%;text-align:center;box-shadow:3px 3px 0 var(--tomate)}
 .install{background:var(--vert-clair)}
-.profil-ligne{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;
+.profil-ligne{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:start;
   padding:10px 0;border-bottom:2px dashed #eadbc8}
 .profil-ligne:last-child{border-bottom:0}
 .stepper{display:inline-flex;align-items:center;gap:8px}
@@ -200,7 +216,7 @@ table.nut td.nd{color:var(--gris);font-style:italic;font-size:12px}
    Tout est stocké localement (localStorage) sur le téléphone.
    ========================================================= */
 
-const VERSION_APPLI = "1.0.0";
+const VERSION_APPLI = "2.0.0";
 const CLE_DONNEES = "cheefme_donnees_v1";   // inventaire, courses, réglages
 const CLE_RECETTES = "cheefme_recettes_v1"; // dernière base de recettes téléchargée
 
@@ -234,10 +250,30 @@ const EQUIPEMENTS = {
   mixeur: "🥤 Mixeur", robot: "🤖 Robot cuiseur", autocuiseur: "🍲 Autocuiseur"
 };
 const OBJECTIFS = {
-  proteine: { libelle: "💪 Protéiné & copieux", coef: 1.3 },
-  equilibre: { libelle: "⚖️ Équilibré", coef: 1 },
-  leger: { libelle: "🥗 Léger", coef: 0.8 }
+  // kcal/jour, % des kcal en protéines et glucides, fibres en g/jour : valeurs de départ modifiables
+  proteine: { libelle: "💪 Protéiné & copieux", coef: 1.3, kcal: 2800, pctProt: 30, pctGluc: 45, fibres: 35 },
+  equilibre: { libelle: "⚖️ Équilibré", coef: 1, kcal: 2200, pctProt: 18, pctGluc: 50, fibres: 30 },
+  leger: { libelle: "🥗 Léger", coef: 0.8, kcal: 1700, pctProt: 25, pctGluc: 40, fibres: 30 }
 };
+/** Crée un profil avec les objectifs par défaut de son type. */
+function nouveauProfil(nom, emoji, objectif) {
+  const o = OBJECTIFS[objectif];
+  return { id: id(), nom, emoji, objectif, coef: o.coef, actif: true, kcal: o.kcal, pctProt: o.pctProt, pctGluc: o.pctGluc, fibres: o.fibres };
+}
+/** Complète un profil créé avec la V1 (sans objectifs chiffrés). */
+function completerProfil(p) {
+  const o = OBJECTIFS[p.objectif] || OBJECTIFS.equilibre;
+  for (const k of ["kcal", "pctProt", "pctGluc", "fibres"]) if (!isFinite(Number(p[k])) || p[k] === "" || p[k] === undefined) p[k] = o[k];
+  return p;
+}
+/** Objectifs du jour d'une personne, en grammes (4 kcal par g de protéines ou de glucides). */
+function objectifsJour(p, date) {
+  const j = (etat.journal[date || dateISO(new Date())] || {})[p.id] || {};
+  const kcal = Number(j.kcalObj) || Number(p.kcal);
+  return { kcal, proteines: kcal * p.pctProt / 100 / 4, glucides: kcal * p.pctGluc / 100 / 4, fibres: Number(p.fibres), ajuste: !!j.kcalObj };
+}
+const PRIX = { 1: "Petit prix", 2: "Prix moyen", 3: "Plus cher" };
+const prixHTML = n => n ? `<span class="badge prix" title="${PRIX[n]}"><b>${"€".repeat(n)}</b><i>${"€".repeat(3 - n)}</i></span>` : "";
 const NUTRIMENTS = [
   ["kcal", "Énergie", "kcal"], ["proteines", "Protéines", "g"], ["glucides", "Glucides", "g"],
   ["sucres", "dont sucres", "g"], ["lipides", "Lipides", "g"], ["fibres", "Fibres", "g"], ["sel", "Sel", "g"]
@@ -249,7 +285,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 /** Texte en minuscules sans accents ni ponctuation. */
-const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+const norm = s => String(s || "").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[̀-ͯ]/g, "")
   .replace(/[^a-z0-9]+/g, " ").trim();
 /** Comme norm(), et retire le pluriel simple ("tomates" -> "tomate"). */
 const normNom = s => norm(s).split(" ").map(m => m.length > 3 ? m.replace(/[sx]$/, "") : m).join(" ");
@@ -317,14 +353,14 @@ function depuisGrammes(g, unite, info) {
 function etatParDefaut() {
   return {
     version: 1,
-    profils: [{ id: "p1", nom: "Moi", emoji: "🧑‍🍳", objectif: "equilibre", coef: 1, actif: true }],
+    profils: [{ ...nouveauProfil("Moi", "🧑‍🍳", "equilibre"), id: "p1" }],
     invites: 0,
     reglages: {
       tempsSemaine: 30, tempsWeekend: 60, mode: "semaine",
       equipement: ["plaques", "four", "micro_ondes"],
       regime: "omnivore", exclus: [], allergies: [], joursAlerte: 3
     },
-    inventaire: [], courses: [], historique: [],
+    inventaire: [], courses: [], historique: [], journal: {},
     accueilVu: false, astuceInstallMasquee: false
   };
 }
@@ -334,7 +370,10 @@ function chargerEtat() {
     const brut = JSON.parse(localStorage.getItem(CLE_DONNEES));
     if (brut && brut.version) {
       const def = etatParDefaut();
-      return { ...def, ...brut, reglages: { ...def.reglages, ...(brut.reglages || {}) } };
+      const e = { ...def, ...brut, reglages: { ...def.reglages, ...(brut.reglages || {}) } };
+      e.profils.forEach(completerProfil);
+      e.journal = e.journal || {};
+      return e;
     }
   } catch (e) { console.warn("Données illisibles", e); }
   return etatParDefaut();
@@ -498,7 +537,7 @@ function fmtNut(v, coef, unite) {
    AFFICHAGE
    ========================================================= */
 let onglet = etat.accueilVu ? "idees" : "reglages";
-const filtres = { recherche: "", categorie: "", lieu: "", typeRecette: "" };
+const filtres = { recherche: "", categorie: "", lieu: "", typeRecette: "", prixMax: "" };
 
 function afficher() {
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("actif", b.dataset.tab === onglet));
@@ -642,17 +681,51 @@ function remplirExemple() {
 /* ================== ONGLET IDÉES ================== */
 function carteRecette(a) {
   const r = a.r;
-  const meta = [`<span class="badge">⏱️ ${tempsTotal(r)} min</span>`];
+  const meta = [`<span class="badge">⏱️ ${tempsTotal(r)} min</span>`, prixHTML(r.prix)];
   if (r.categorie && OBJECTIFS[r.categorie]) meta.push(`<span class="badge vert">${OBJECTIFS[r.categorie].libelle}</span>`);
   const n = nutritionPortion(r);
   if (typeof n.kcal === "number") meta.push(`<span class="badge">${Math.round(n.kcal)} kcal</span>`);
   if (typeof n.proteines === "number") meta.push(`<span class="badge">💪 ${Math.round(n.proteines)} g prot.</span>`);
   return `<div class="carte recette" data-action="recette" data-id="${esc(r.id)}">
-    <div class="emo">${esc(r.emoji || "🍽️")}</div>
+    ${visuel(r)}
     <div style="flex:1;min-width:0"><div class="titre">${esc(r.nom)}</div><div class="meta">${meta.join("")}</div>
     ${a.aPerimer.length ? `<div class="utilise">♻️ Utilise vite : ${a.aPerimer.map(p => esc(p.nom)).join(", ")}</div>` : ""}
     ${a.manquants.length ? `<div class="manque">🛒 À acheter : ${a.manquants.map(m => esc(nomIng(m.ri))).join(", ")}</div>` : ""}
     </div></div>`;
+}
+/** Photo du plat si elle existe, sinon l'emoji (aussi si la photo ne charge pas). */
+function visuel(r) {
+  const emo = `<div class="emo">${esc(r.emoji || "🍽️")}</div>`;
+  const f = r.image && r.image.fichier;
+  if (!f) return emo;
+  return `<img class="vignette" src="${esc(f)}" alt="${esc(r.nom)}" loading="lazy" onerror="this.outerHTML=this.dataset.repli" data-repli="${esc(emo)}">`;
+}
+/** Carte « Aujourd'hui » : objectifs kcal / protéines / glucides / fibres de chaque personne. */
+function carteJour() {
+  const aTable = etat.profils.filter(p => p.actif);
+  if (!aTable.length) return "";
+  const jour = etat.journal[dateISO(new Date())] || {};
+  const jauge = (lib, fait, but, unite) => {
+    const pct = but ? Math.min(100, fait / but * 100) : 0;
+    return `<div class="ligne-jauge"><span>${lib}</span><span>${Math.round(fait)} / ${Math.round(but)} ${unite}</span></div>
+      <div class="jauge"><span class="${fait > but * 1.05 ? "trop" : ""}" style="width:${pct}%"></span></div>`;
+  };
+  return `<div class="carte"><b>🎯 Aujourd'hui</b> <span class="petit">(se remplit quand tu touches « J'ai cuisiné »)</span>` +
+    aTable.map(p => {
+      const o = objectifsJour(p), c = jour[p.id] || {};
+      return `<div class="objectif-jour">
+        <div class="rangee" style="justify-content:space-between"><b>${esc(p.emoji)} ${esc(p.nom || "Sans nom")}</b>
+          <span class="stepper"><button class="btn mini" data-action="kcal-jour" data-id="${p.id}" data-delta="-100">−</button>
+          <b style="min-width:70px">${o.kcal} kcal</b><button class="btn mini" data-action="kcal-jour" data-id="${p.id}" data-delta="100">+</button></span></div>
+        ${o.ajuste ? `<div class="petit">Objectif ajusté pour aujourd'hui · <button class="croix" style="font-size:12px;text-decoration:underline;padding:0" data-action="kcal-jour-reset" data-id="${p.id}">revenir à ${p.kcal} kcal</button></div>` : ""}
+        <div style="margin-top:6px">
+        ${jauge("🔥 Énergie", c.kcal || 0, o.kcal, "kcal")}
+        ${jauge("💪 Protéines", c.proteines || 0, o.proteines, "g")}
+        ${jauge("🍞 Glucides", c.glucides || 0, o.glucides, "g")}
+        ${jauge("🌾 Fibres", c.fibres || 0, o.fibres, "g")}</div>
+        ${c.plats && c.plats.length ? `<div class="petit">Mangé : ${c.plats.map(esc).join(", ")} · <button class="croix" style="font-size:12px;text-decoration:underline;padding:0" data-action="jour-effacer" data-id="${p.id}">remettre à zéro</button></div>` : ""}
+      </div>`;
+    }).join("") + `</div>`;
 }
 function vueIdees() {
   const g = etat.reglages;
@@ -666,13 +739,15 @@ function vueIdees() {
         <button class="puce ${g.mode === "weekend" ? "on" : ""}" data-action="mode" data-valeur="weekend">🌞 Week-end (≤ ${libTemps(g.tempsWeekend)})</button>
       </div>
       <div class="puces">${puce("typeRecette", "", "Tous les plats")}${Object.entries(OBJECTIFS).map(([k, v]) => puce("typeRecette", k, v.libelle)).join("")}</div>
-    </div>`;
+      <div class="puces">${puce("prixMax", "", "💰 Tous les prix")}${puce("prixMax", "1", "€ seulement")}${puce("prixMax", "2", "€ et €€")}</div>
+    </div>` + carteJour();
   if (!BASE.recettes.length) return h + `<div class="carte vide">${DESSINS.fouet}Les recettes arrivent bientôt.<br>Vérifie ta connexion puis rouvre l'appli.</div>`;
 
   const objectifsATable = new Set(etat.profils.filter(p => p.actif).map(p => p.objectif));
   const analyses = BASE.recettes
     .filter(compatible)
     .filter(r => !filtres.typeRecette || r.categorie === filtres.typeRecette)
+    .filter(r => !filtres.prixMax || !r.prix || r.prix <= Number(filtres.prixMax))
     .map(analyser);
   const ok = analyses.filter(a => a.niveau === "ok").sort((a, b) => b.urgence - a.urgence || b.utilises.length - a.utilises.length);
   const presque = analyses.filter(a => a.niveau === "presque").sort((a, b) => b.urgence - a.urgence || a.manquants.length - b.manquants.length);
@@ -703,11 +778,15 @@ function ouvrirRecette(idR) {
   const colonnes = aTable.length ? aTable : [{ nom: "Portion", emoji: "🍽️", coef: 1 }];
   const tabNut = `<table class="nut"><tr><th>Par portion</th>${colonnes.map(p => `<th>${esc(p.emoji)} ${esc(p.nom)}<div class="petit">×${String(p.coef).replace(".", ",")}</div></th>`).join("")}</tr>
     ${NUTRIMENTS.map(([k, lib, u]) => `<tr><td>${lib}</td>${colonnes.map(p => { const v = fmtNut(n[k], Number(p.coef) || 1, u); return v ? `<td>${v}</td>` : `<td class="nd">non disponible</td>`; }).join("")}</tr>`).join("")}
+    ${aTable.length && typeof n.kcal === "number" ? `<tr><td><b>Part de l'objectif du jour</b></td>${aTable.map(p => `<td><b>${Math.round(n.kcal * (Number(p.coef) || 1) / objectifsJour(p).kcal * 100)} %</b></td>`).join("")}</tr>` : ""}
   </table><p class="petit">⚠️ Estimations calculées à partir de la table Ciqual (ANSES). Elles varient selon les produits et la cuisson.</p>`;
 
   ouvrirModale(`
     <div class="entete"><span style="font-size:40px">${esc(r.emoji || "🍽️")}</span><h2>${esc(r.nom)}</h2><button class="croix" data-action="fermer">✕</button></div>
-    <div class="rangee">
+    ${r.image && r.image.fichier ? `<img class="photo-plat" src="${esc(r.image.fichier)}" alt="${esc(r.nom)}" onerror="this.remove()">
+      <div class="credit">📷 ${esc(r.image.auteur || "Auteur inconnu")}${r.image.licence ? " · " + (r.image.licence_url ? `<a href="${esc(r.image.licence_url)}" target="_blank" rel="noopener">${esc(r.image.licence)}</a>` : esc(r.image.licence)) : ""}${r.image.source_url ? ` · <a href="${esc(r.image.source_url)}" target="_blank" rel="noopener">source</a>` : ""}</div>` : ""}
+    <div class="rangee">${prixHTML(r.prix)}${r.cout_portion_eur ? `<span class="badge">≈ ${String(Number(r.cout_portion_eur).toFixed(2)).replace(".", ",")} € / portion</span>` : ""}</div>
+    <div class="rangee" style="margin-top:6px">
       <span class="badge">🔪 ${Number(r.temps_preparation) || 0} min</span><span class="badge">🔥 ${Number(r.temps_cuisson) || 0} min</span>
       <span class="badge">🍽️ ${String(Math.round(portionsAServir() * 10) / 10).replace(".", ",")} portions</span>
       ${(r.equipement || []).map(e => `<span class="badge">${EQUIPEMENTS[normEquip(e)] || esc(e)}</span>`).join("")}
@@ -768,8 +847,83 @@ async function jaiCuisine(idR) {
   const avant = etat.inventaire.length;
   etat.inventaire = etat.inventaire.filter(p => !(p.quantite !== "" && Number(p.quantite) <= 0.01));
   etat.historique.push({ recette: r.id, date: dateISO(new Date()) });
+  noterRepas(r);
   sauver(); fermerModale(); afficher();
   toast(`👩‍🍳 Bon appétit ! Stock mis à jour${avant - etat.inventaire.length ? " (" + (avant - etat.inventaire.length) + " produit(s) terminé(s))" : ""}`);
+}
+
+/** Ajoute la portion de chaque personne à table dans le suivi du jour. */
+function noterRepas(r) {
+  const n = nutritionPortion(r), d = dateISO(new Date());
+  const jour = etat.journal[d] ||= {};
+  for (const p of etat.profils.filter(x => x.actif)) {
+    const c = jour[p.id] ||= {};
+    const coef = Number(p.coef) || 1;
+    for (const k of ["kcal", "proteines", "glucides", "fibres"]) if (typeof n[k] === "number") c[k] = (c[k] || 0) + n[k] * coef;
+    (c.plats ||= []).push(r.nom);
+  }
+  // On ne garde que les 60 derniers jours
+  Object.keys(etat.journal).sort().slice(0, -60).forEach(k => delete etat.journal[k]);
+}
+
+/* ================== DICTÉE VOCALE (liste de courses) ================== */
+const NOMBRES = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, douze: 12, quinze: 15, vingt: 20, demi: 0.5 };
+const UNITES_DITES = [[/^(kg|kilos?|kilogrammes?)$/, "kg"], [/^(g|grammes?)$/, "g"], [/^(l|litres?)$/, "L"], [/^(ml|millilitres?)$/, "ml"],
+  [/^(cl|centilitres?)$/, "cl"], [/^paquets?$/, "paquet"], [/^(boites?|boîtes?)$/, "boîte"], [/^pots?$/, "pot"], [/^bottes?$/, "botte"], [/^(bouteilles?|briques?)$/, "pièce"]];
+/** Transforme « 2 kilos de tomates, du lait et 6 œufs » en articles. */
+function analyserDictee(texte) {
+  return texte.split(/,|;|\n|\.| et | puis | plus /i).map(x => x.trim()).filter(Boolean).map(bout => {
+    let mots = bout.replace(/^(du|de la|de l'|des|d'|le|la|les|l')\s*/i, "").split(/\s+/);
+    let quantite = "", unite = "";
+    const n = mots[0] && (parseFloat(mots[0].replace(",", ".")) || NOMBRES[norm(mots[0])]);
+    if (n) { quantite = n; mots.shift(); }
+    const u = mots[0] && UNITES_DITES.find(([re]) => re.test(norm(mots[0]) || mots[0].toLowerCase()));
+    if (u && mots.length > 1) { unite = u[1]; mots.shift(); }
+    let nom = mots.join(" ").replace(/^(de |d'|du |des )/i, "").trim();
+    if (!nom) return null;
+    const t = Object.entries(BASE.ingredients).find(([, i]) => normNom(i.nom) === normNom(nom))
+      || Object.entries(BASE.ingredients).find(([, i]) => memeAliment(i.nom, nom));
+    const uCat = t ? (normUnite(t[1].unite) === "piece" ? "pièce" : t[1].unite) : "pièce";
+    return {
+      nom: t ? t[1].nom : nom.charAt(0).toUpperCase() + nom.slice(1), ingId: t ? t[0] : null,
+      quantite, unite: unite || uCat, rayon: t ? t[1].rayon : "autre"
+    };
+  }).filter(Boolean);
+}
+function ajouterDepuisTexte(texte) {
+  const articles = analyserDictee(texte);
+  if (!articles.length) { toast("🤔 Je n'ai rien compris, réessaie"); return; }
+  articles.forEach(ajouterCourse);
+  sauver(); fermerModale(); afficher();
+  toast("🎙️ Ajouté : " + articles.map(a => a.nom).join(", "));
+}
+let reconnaissance = null;
+/** Reconnaissance vocale du navigateur ; sinon, dictée avec le micro du clavier. */
+function dicter() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return dicteeClavier();
+  try {
+    reconnaissance = new SR();
+    reconnaissance.lang = "fr-FR"; reconnaissance.interimResults = false; reconnaissance.maxAlternatives = 1;
+    let recu = false;
+    reconnaissance.onresult = e => { recu = true; ajouterDepuisTexte(Array.from(e.results).map(r => r[0].transcript).join(", ")); };
+    reconnaissance.onerror = e => { reconnaissance = null; if (e.error !== "aborted" && e.error !== "no-speech") dicteeClavier(); else if (e.error === "no-speech") { fermerModale(); toast("🔇 Je n'ai rien entendu"); } };
+    reconnaissance.onend = () => { reconnaissance = null; if (!recu && $(".ecoute")) fermerModale(); };
+    reconnaissance.start();
+    ouvrirModale(`<div class="entete"><h2>🎙️ Je t'écoute…</h2><button class="croix" data-action="stop-dictee">✕</button></div>
+      <div class="ecoute">🎤</div>
+      <p style="text-align:center">Dis par exemple : <b>« 2 kilos de tomates, du lait et 6 œufs »</b></p>
+      <button class="btn plein" data-action="dictee-clavier">⌨️ Écrire à la place</button>`);
+  } catch (err) { dicteeClavier(); }
+}
+/** Solution de secours (ex. appli installée sur iPhone) : le micro 🎤 du clavier iOS. */
+function dicteeClavier() {
+  if (reconnaissance) { try { reconnaissance.abort(); } catch (e) { } reconnaissance = null; }
+  ouvrirModale(`<div class="entete"><h2>🎙️ Dicte ta liste</h2><button class="croix" data-action="fermer">✕</button></div>
+    <p class="petit" style="color:var(--encre)">Touche le <b>micro 🎤 du clavier</b> (en bas à droite sur iPhone), puis parle. Sépare les articles par « et » ou des virgules.</p>
+    <textarea class="champ" id="dictee" rows="3" placeholder="2 kilos de tomates, du lait et 6 œufs"></textarea>
+    <button class="btn primaire plein" style="margin-top:10px" data-action="valider-dictee">➕ Ajouter à la liste</button>`);
+  setTimeout(() => $("#dictee") && $("#dictee").focus(), 150);
 }
 
 /* ================== ONGLET COURSES ================== */
@@ -782,8 +936,10 @@ function ajouterCourse(c) {
 function vueCourses() {
   let h = `<h2>🛒 Liste de courses</h2>
     <div class="carte"><div class="rangee" style="flex-wrap:nowrap">
+      <button class="btn jaune micro" data-action="dicter" aria-label="Dicter">🎤</button>
       <input class="champ" id="c-nom" list="catalogue-c" placeholder="Ajouter un article…" autocomplete="off">
       <button class="btn primaire" data-action="ajouter-article">+</button></div>
+      <div class="petit" style="margin-top:6px">🎤 Touche le micro et dis : « 2 kilos de tomates et du lait »</div>
       <datalist id="catalogue-c">${Object.values(BASE.ingredients).map(i => `<option value="${esc(i.nom)}">`).join("")}</datalist>
     </div>`;
   if (!etat.courses.length) return h + `<div class="carte vide">${DESSINS.carotte}Ta liste est vide.<br>Ajoute les manquants depuis une recette 🍳.</div>`;
@@ -848,7 +1004,17 @@ function vueReglages() {
         <div class="grille2">
           <select class="champ" data-profil="${p.id}" data-champ="objectif">${Object.entries(OBJECTIFS).map(([k, v]) => `<option value="${k}" ${k === p.objectif ? "selected" : ""}>${v.libelle}</option>`).join("")}</select>
           <select class="champ" data-profil="${p.id}" data-champ="coef">${[0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6].map(c => `<option value="${c}" ${Number(p.coef) === c ? "selected" : ""}>Portion ×${String(c).replace(".", ",")}</option>`).join("")}</select>
-        </div></div></div>`).join("")}
+        </div>
+        <div style="background:var(--creme);border-radius:12px;padding:6px 8px"><div class="petit" style="color:var(--encre);font-weight:800">🎯 Objectifs du quotidien</div>
+          <div class="grille2">
+            <div><label class="lib">🔥 kcal / jour</label><input class="champ" type="number" inputmode="numeric" step="50" min="800" max="6000" value="${p.kcal}" data-profil="${p.id}" data-champ="kcal"></div>
+            <div><label class="lib">🌾 Fibres (g/jour)</label><input class="champ" type="number" inputmode="numeric" min="0" max="80" value="${p.fibres}" data-profil="${p.id}" data-champ="fibres"></div>
+            <div><label class="lib">💪 Protéines (% kcal)</label><input class="champ" type="number" inputmode="numeric" min="5" max="60" value="${p.pctProt}" data-profil="${p.id}" data-champ="pctProt"></div>
+            <div><label class="lib">🍞 Glucides (% kcal)</label><input class="champ" type="number" inputmode="numeric" min="5" max="80" value="${p.pctGluc}" data-profil="${p.id}" data-champ="pctGluc"></div>
+          </div>
+          <p class="petit">Soit ${Math.round(p.kcal * p.pctProt / 400)} g de protéines et ${Math.round(p.kcal * p.pctGluc / 400)} g de glucides par jour. Le reste des kcal (${Math.max(0, 100 - p.pctProt - p.pctGluc)} %) vient des lipides. Tu peux ajuster l'objectif kcal jour par jour dans 🍳 Idées.</p>
+        </div>
+        </div></div>`).join("")}
     <button class="btn mini" style="margin-top:10px" data-action="ajout-profil">➕ Ajouter une personne</button>
   </div>
   <div class="carte"><h3 style="margin-top:0">⏱️ Temps en cuisine (max)</h3>
@@ -964,11 +1130,26 @@ document.addEventListener("click", async e => {
     case "transferer": transfererCoches(); break;
     case "vider-coches": etat.courses = etat.courses.filter(c => !c.coche); sauver(); afficher(); break;
     case "fin-accueil": etat.accueilVu = true; sauver(); allerA("stock"); break;
-    case "ajout-profil": etat.profils.push({ id: id(), nom: "", emoji: "🙂", objectif: "equilibre", coef: 1, actif: true }); sauver(); afficher(); break;
+    case "ajout-profil": etat.profils.push(nouveauProfil("", "🙂", "equilibre")); sauver(); afficher(); break;
     case "suppr-profil":
       if (await confirmer("Retirer cette personne ?", "Retirer")) { etat.profils = etat.profils.filter(p => p.id !== idEl); sauver(); afficher(); } break;
     case "equip": { const l = etat.reglages.equipement, v = el.dataset.valeur; etat.reglages.equipement = l.includes(v) ? l.filter(x => x !== v) : [...l, v]; sauver(); afficher(); break; }
     case "exporter": exporter(); break;
+    case "kcal-jour": {
+      const p = etat.profils.find(x => x.id === idEl), d = dateISO(new Date());
+      const c = (etat.journal[d] ||= {})[p.id] ||= {};
+      c.kcalObj = Math.max(800, objectifsJour(p).kcal + Number(el.dataset.delta)); sauver(); afficher(); break;
+    }
+    case "kcal-jour-reset": { const c = (etat.journal[dateISO(new Date())] || {})[idEl]; if (c) delete c.kcalObj; sauver(); afficher(); break; }
+    case "jour-effacer": {
+      const j = etat.journal[dateISO(new Date())] || {}, c = j[idEl];
+      if (c && await confirmer("Remettre à zéro ce qui a été mangé aujourd'hui ?", "Remettre à zéro")) { j[idEl] = c.kcalObj ? { kcalObj: c.kcalObj } : {}; sauver(); afficher(); }
+      break;
+    }
+    case "dicter": dicter(); break;
+    case "dictee-clavier": dicteeClavier(); break;
+    case "stop-dictee": if (reconnaissance) try { reconnaissance.abort(); } catch (e) { } fermerModale(); break;
+    case "valider-dictee": ajouterDepuisTexte($("#dictee").value); break;
     case "maj-recettes": majRecettes(true); break;
     case "reinitialiser":
       if (await confirmer("Effacer <b>tout</b> ton stock, tes courses et tes réglages sur ce téléphone ?", "Tout effacer")) {
@@ -993,8 +1174,12 @@ document.addEventListener("change", e => {
     etat.reglages[el.dataset.liste] = el.value.split(",").map(s => s.trim()).filter(Boolean); sauver(); toast("✅ Enregistré");
   } else if (el.dataset.profil) {
     const p = etat.profils.find(x => x.id === el.dataset.profil), ch = el.dataset.champ;
-    p[ch] = ch === "coef" ? Number(el.value) : el.value.trim();
-    if (ch === "objectif") p.coef = OBJECTIFS[el.value].coef; // portion conseillée selon l'objectif
+    const nombres = ["coef", "kcal", "pctProt", "pctGluc", "fibres"];
+    if (nombres.includes(ch)) { const v = Number(el.value); if (!isFinite(v) || v < 0) return; p[ch] = v; }
+    else p[ch] = el.value.trim();
+    if (ch === "objectif") { // valeurs conseillées selon l'objectif
+      const o = OBJECTIFS[el.value]; Object.assign(p, { coef: o.coef, kcal: o.kcal, pctProt: o.pctProt, pctGluc: o.pctGluc, fibres: o.fibres });
+    }
     sauver(); afficher();
   } else if (el.id === "import" && el.files[0]) importer(el.files[0]);
 });
