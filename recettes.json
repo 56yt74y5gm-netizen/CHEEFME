@@ -1,5 +1,91 @@
 {
- "version": "2026-12-04-v2",
+ "version": "2026-12-04-v3",
+ "saisons_def": {
+  "printemps": {
+   "nom": "Printemps",
+   "emoji": "🌱",
+   "debut": "03-01",
+   "fin": "05-31"
+  },
+  "ete": {
+   "nom": "Été",
+   "emoji": "☀️",
+   "debut": "06-01",
+   "fin": "08-31"
+  },
+  "automne": {
+   "nom": "Automne",
+   "emoji": "🍂",
+   "debut": "09-01",
+   "fin": "11-30"
+  },
+  "hiver": {
+   "nom": "Hiver",
+   "emoji": "❄️",
+   "debut": "12-01",
+   "fin": "02-28"
+  }
+ },
+ "evenements_def": {
+  "noel": {
+   "nom": "Noël",
+   "emoji": "🎄",
+   "debut": "12-01",
+   "fin": "12-26"
+  },
+  "nouvel_an": {
+   "nom": "Nouvel An",
+   "emoji": "🥂",
+   "debut": "12-26",
+   "fin": "01-02"
+  },
+  "epiphanie": {
+   "nom": "Épiphanie",
+   "emoji": "👑",
+   "debut": "01-02",
+   "fin": "01-31"
+  },
+  "chandeleur": {
+   "nom": "Chandeleur",
+   "emoji": "🥞",
+   "debut": "01-25",
+   "fin": "02-05"
+  },
+  "saint_valentin": {
+   "nom": "Saint-Valentin",
+   "emoji": "💝",
+   "debut": "02-07",
+   "fin": "02-14"
+  },
+  "paques": {
+   "nom": "Pâques",
+   "emoji": "🐣",
+   "debut": "03-20",
+   "fin": "04-25",
+   "periodes": [
+    [
+     "2027-03-14",
+     "2027-03-29"
+    ],
+    [
+     "2028-04-02",
+     "2028-04-17"
+    ]
+   ]
+  },
+  "barbecue_ete": {
+   "nom": "Barbecue",
+   "emoji": "🔥",
+   "debut": "06-01",
+   "fin": "08-31"
+  },
+  "halloween": {
+   "nom": "Halloween",
+   "emoji": "🎃",
+   "debut": "10-20",
+   "fin": "10-31"
+  }
+ },
  "prix_seuils": {
   "1": "< 2 €",
   "2": "2 à 4 €",
@@ -1606,6 +1692,831 @@
     "fibres": 6.45,
     "sel": 0.18
    }
+  },
+  "chapon": {
+   "nom": "Chapon (viande et peau, poids sans os)",
+   "rayon": "boucherie",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 14,
+   "basique": false,
+   "ciqual_code": "36050",
+   "ciqual_nom": "Chapon, viande et peau crues",
+   "nutrition_100g": {
+    "kcal": 195.0,
+    "proteines": 19.9,
+    "glucides": 0.0,
+    "sucres": 0.0,
+    "lipides": 12.8,
+    "fibres": 0.0,
+    "sel": 0.14
+   }
+  },
+  "roti-boeuf": {
+   "nom": "Rôti de bœuf",
+   "rayon": "boucherie",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 28,
+   "basique": false,
+   "ciqual_code": "6160",
+   "ciqual_nom": "Boeuf, tende de tranche crue",
+   "nutrition_100g": {
+    "kcal": 116.0,
+    "proteines": 23.1,
+    "glucides": 0.57,
+    "sucres": 0.0,
+    "lipides": 2.34,
+    "fibres": 0.0,
+    "sel": 0.078
+   }
+  },
+  "boeuf-bourguignon": {
+   "nom": "Bœuf à braiser (bourguignon, pot-au-feu)",
+   "rayon": "boucherie",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 15,
+   "basique": false,
+   "ciqual_code": "6231",
+   "ciqual_nom": "Boeuf, à bourguignon ou pot-au-feu, cru",
+   "nutrition_100g": {
+    "kcal": 164.0,
+    "proteines": 24.0,
+    "glucides": 0.0,
+    "sucres": 0.0,
+    "lipides": 7.5,
+    "fibres": 0.0,
+    "sel": 0.1
+   }
+  },
+  "bavette": {
+   "nom": "Bavette de bœuf",
+   "rayon": "boucherie",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 24,
+   "basique": false,
+   "ciqual_code": "6212",
+   "ciqual_nom": "Boeuf, bavette d'aloyau crue",
+   "nutrition_100g": {
+    "kcal": 133.0,
+    "proteines": 20.4,
+    "glucides": 0.0,
+    "sucres": 0.0,
+    "lipides": 5.67,
+    "fibres": 0.0,
+    "sel": 0.085
+   }
+  },
+  "magret": {
+   "nom": "Magret de canard",
+   "rayon": "boucherie",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 24,
+   "basique": false,
+   "ciqual_code": "36206",
+   "ciqual_nom": "Canard, magret cru",
+   "nutrition_100g": {
+    "kcal": 337.0,
+    "proteines": 17.9,
+    "glucides": 0.1,
+    "sucres": 0.1,
+    "lipides": 29.4,
+    "fibres": 0.0,
+    "sel": 0.21
+   }
+  },
+  "gigot-agneau": {
+   "nom": "Gigot d'agneau (poids sans os)",
+   "rayon": "boucherie",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 22,
+   "basique": false,
+   "ciqual_code": "21502",
+   "ciqual_nom": "Agneau, gigot cru",
+   "nutrition_100g": {
+    "kcal": 128.0,
+    "proteines": 20.0,
+    "glucides": 0.48,
+    "sucres": 0.0,
+    "lipides": 5.13,
+    "fibres": 0.0,
+    "sel": 0.12
+   }
+  },
+  "cote-porc": {
+   "nom": "Côte de porc",
+   "rayon": "boucherie",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 9,
+   "basique": false,
+   "ciqual_code": "28100",
+   "ciqual_nom": "Porc, côte crue",
+   "nutrition_100g": {
+    "kcal": 164.0,
+    "proteines": 19.8,
+    "glucides": 0.38,
+    "sucres": 0.0,
+    "lipides": 9.3,
+    "fibres": 0.0,
+    "sel": 0.12
+   }
+  },
+  "saucisse-morteau": {
+   "nom": "Saucisse de Morteau",
+   "rayon": "boucherie",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 16,
+   "basique": false,
+   "ciqual_code": "30104",
+   "ciqual_nom": "Saucisse de Morteau",
+   "nutrition_100g": {
+    "kcal": 398.0,
+    "proteines": 16.0,
+    "glucides": 1.17,
+    "sucres": 0.5,
+    "lipides": 36.6,
+    "fibres": 0.0,
+    "sel": 2.6
+   }
+  },
+  "saumon-fume": {
+   "nom": "Saumon fumé",
+   "rayon": "poissonnerie",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 45,
+   "basique": false,
+   "ciqual_code": "26037",
+   "ciqual_nom": "Saumon fumé",
+   "nutrition_100g": {
+    "kcal": 184.0,
+    "proteines": 22.2,
+    "glucides": 0.13,
+    "sucres": 0.13,
+    "lipides": 10.5,
+    "fibres": 0.26,
+    "sel": 2.86
+   }
+  },
+  "saint-jacques": {
+   "nom": "Noix de Saint-Jacques",
+   "rayon": "poissonnerie",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 60,
+   "basique": false,
+   "ciqual_code": "10045",
+   "ciqual_nom": "Coquille Saint-Jacques, noix, crue",
+   "nutrition_100g": {
+    "kcal": 83.6,
+    "proteines": 17.9,
+    "glucides": 1.15,
+    "sucres": 0.0,
+    "lipides": 0.84,
+    "fibres": 0.0,
+    "sel": 0.34
+   }
+  },
+  "crevettes-cuites": {
+   "nom": "Crevettes cuites décortiquées",
+   "rayon": "poissonnerie",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 25,
+   "basique": false,
+   "ciqual_code": "10086",
+   "ciqual_nom": "Crevettes, décortiquées, cuites, réfrigérées, préemballées",
+   "nutrition_100g": {
+    "kcal": 92.5,
+    "proteines": 18.3,
+    "glucides": 2.6,
+    "sucres": 0.055,
+    "lipides": 1.02,
+    "fibres": 0.1,
+    "sel": 1.8
+   }
+  },
+  "fromage-frais": {
+   "nom": "Fromage frais à tartiner allégé",
+   "rayon": "cremerie",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 9,
+   "basique": false,
+   "ciqual_code": "12069",
+   "ciqual_nom": "Fromage frais ou spécialité fromagère non affinée, nature, à tartiner, en barquette, allégée en matière grasse",
+   "nutrition_100g": {
+    "kcal": 133.0,
+    "proteines": 10.8,
+    "glucides": 5.12,
+    "sucres": 4.79,
+    "lipides": 7.48,
+    "fibres": 0.25,
+    "sel": 0.92
+   }
+  },
+  "reblochon": {
+   "nom": "Reblochon",
+   "rayon": "cremerie",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 17,
+   "basique": false,
+   "ciqual_code": "12045",
+   "ciqual_nom": "Reblochon",
+   "nutrition_100g": {
+    "kcal": 322.0,
+    "proteines": 20.3,
+    "glucides": 0.0,
+    "sucres": 0.0,
+    "lipides": 26.9,
+    "fibres": 0.0,
+    "sel": 1.38
+   }
+  },
+  "creme-entiere": {
+   "nom": "Crème liquide entière 30 %",
+   "rayon": "cremerie",
+   "stockage": "frigo",
+   "unite": "ml",
+   "densite": 1.0,
+   "prix_kg_eur": 5,
+   "basique": false,
+   "ciqual_code": "19417",
+   "ciqual_nom": "Crème 30% MG, fluide, UHT",
+   "nutrition_100g": {
+    "kcal": 293.0,
+    "proteines": 2.2,
+    "glucides": 3.69,
+    "sucres": 2.93,
+    "lipides": 30.0,
+    "fibres": 0.0,
+    "sel": 0.068
+   }
+  },
+  "pate-feuilletee": {
+   "nom": "Pâte feuilletée",
+   "rayon": "cremerie",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 5,
+   "basique": false,
+   "ciqual_code": "23424",
+   "ciqual_nom": "Pâte feuilletée, pur beurre, préemballée, crue",
+   "nutrition_100g": {
+    "kcal": 370.0,
+    "proteines": 5.47,
+    "glucides": 40.0,
+    "sucres": 3.0,
+    "lipides": 20.0,
+    "fibres": 3.0,
+    "sel": 1.68
+   }
+  },
+  "pate-pizza": {
+   "nom": "Pâte à pizza",
+   "rayon": "cremerie",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 5,
+   "basique": false,
+   "ciqual_code": "37001",
+   "ciqual_nom": "Pâte à pizza, préemballée, crue",
+   "nutrition_100g": {
+    "kcal": 240.0,
+    "proteines": 7.05,
+    "glucides": 44.2,
+    "sucres": 1.4,
+    "lipides": 3.45,
+    "fibres": 2.2,
+    "sel": 1.31
+   }
+  },
+  "marrons": {
+   "nom": "Marrons cuits (bocal ou sous vide)",
+   "rayon": "epicerie",
+   "stockage": "placard",
+   "unite": "g",
+   "prix_kg_eur": 13,
+   "basique": false,
+   "ciqual_code": "15039",
+   "ciqual_nom": "Châtaigne ou marron, appertisé",
+   "nutrition_100g": {
+    "kcal": 145.0,
+    "proteines": 1.96,
+    "glucides": 28.8,
+    "sucres": 3.9,
+    "lipides": 1.4,
+    "fibres": 4.0,
+    "sel": 0.13
+   }
+  },
+  "poudre-amande": {
+   "nom": "Poudre d'amande",
+   "rayon": "epicerie",
+   "stockage": "placard",
+   "unite": "g",
+   "prix_kg_eur": 16,
+   "basique": false,
+   "ciqual_code": "15041",
+   "ciqual_nom": "Amande, émondée, sans sel ajouté",
+   "nutrition_100g": {
+    "kcal": 631.0,
+    "proteines": 21.4,
+    "glucides": 8.76,
+    "sucres": 4.63,
+    "lipides": 52.5,
+    "fibres": 9.9,
+    "sel": 0.048
+   }
+  },
+  "farine-sarrasin": {
+   "nom": "Farine de sarrasin",
+   "rayon": "epicerie",
+   "stockage": "placard",
+   "unite": "g",
+   "prix_kg_eur": 4,
+   "basique": false,
+   "ciqual_code": "9540",
+   "ciqual_nom": "Farine de sarrasin",
+   "nutrition_100g": {
+    "kcal": 348.0,
+    "proteines": 11.5,
+    "glucides": 68.4,
+    "sucres": 0.03,
+    "lipides": 2.19,
+    "fibres": 4.2,
+    "sel": 0.06
+   }
+  },
+  "flageolets": {
+   "nom": "Flageolets en conserve (égouttés)",
+   "rayon": "epicerie",
+   "stockage": "placard",
+   "unite": "g",
+   "prix_kg_eur": 3,
+   "basique": false,
+   "ciqual_code": "20508",
+   "ciqual_nom": "Haricot flageolet, appertisé, égoutté",
+   "nutrition_100g": {
+    "kcal": 92.9,
+    "proteines": 6.1,
+    "glucides": 12.2,
+    "sucres": 0.0,
+    "lipides": 0.79,
+    "fibres": 6.3,
+    "sel": 0.73
+   }
+  },
+  "riz-risotto": {
+   "nom": "Riz rond (arborio, risotto)",
+   "rayon": "epicerie",
+   "stockage": "placard",
+   "unite": "g",
+   "prix_kg_eur": 4,
+   "basique": false,
+   "ciqual_code": "9100",
+   "ciqual_nom": "Riz blanc, cru",
+   "nutrition_100g": {
+    "kcal": 350.0,
+    "proteines": 7.02,
+    "glucides": 77.5,
+    "sucres": 0.12,
+    "lipides": 0.79,
+    "fibres": 1.53,
+    "sel": 0.0079
+   }
+  },
+  "lentilles-vertes": {
+   "nom": "Lentilles vertes",
+   "rayon": "epicerie",
+   "stockage": "placard",
+   "unite": "g",
+   "prix_kg_eur": 4,
+   "basique": false,
+   "ciqual_code": "20585",
+   "ciqual_nom": "Lentille verte, sèche",
+   "nutrition_100g": {
+    "kcal": 327.0,
+    "proteines": 25.1,
+    "glucides": 44.5,
+    "sucres": 1.1,
+    "lipides": 1.8,
+    "fibres": 16.4,
+    "sel": 0.0
+   }
+  },
+  "vin-rouge": {
+   "nom": "Vin rouge",
+   "rayon": "epicerie",
+   "stockage": "placard",
+   "unite": "ml",
+   "densite": 0.99,
+   "prix_kg_eur": 5,
+   "basique": false,
+   "ciqual_code": "5214",
+   "ciqual_nom": "Vin rouge",
+   "nutrition_100g": {
+    "kcal": 75.7,
+    "proteines": 0.16,
+    "glucides": 0.0,
+    "sucres": 0.0,
+    "lipides": 0.0,
+    "fibres": 0.0,
+    "sel": 0.0
+   }
+  },
+  "tahin": {
+   "nom": "Tahin (purée de sésame)",
+   "rayon": "epicerie",
+   "stockage": "placard",
+   "unite": "g",
+   "prix_kg_eur": 15,
+   "basique": false,
+   "ciqual_code": "15203",
+   "ciqual_nom": "Tahin ou purée de sésame",
+   "nutrition_100g": {
+    "kcal": 631.0,
+    "proteines": 17.7,
+    "glucides": 13.8,
+    "sucres": 0.49,
+    "lipides": 53.4,
+    "fibres": 7.0,
+    "sel": 0.19
+   }
+  },
+  "noix": {
+   "nom": "Cerneaux de noix",
+   "rayon": "epicerie",
+   "stockage": "placard",
+   "unite": "g",
+   "prix_kg_eur": 20,
+   "basique": false,
+   "ciqual_code": "15005",
+   "ciqual_nom": "Noix, cerneau, séchée",
+   "nutrition_100g": {
+    "kcal": 709.0,
+    "proteines": 13.3,
+    "glucides": 6.88,
+    "sucres": 3.0,
+    "lipides": 67.3,
+    "fibres": 6.7,
+    "sel": 0.0
+   }
+  },
+  "dattes": {
+   "nom": "Dattes sèches",
+   "rayon": "epicerie",
+   "stockage": "placard",
+   "unite": "g",
+   "prix_kg_eur": 8,
+   "basique": false,
+   "ciqual_code": "13011",
+   "ciqual_nom": "Datte, chair et peau, sans noyau, sèche",
+   "nutrition_100g": {
+    "kcal": 287.0,
+    "proteines": 1.81,
+    "glucides": 64.7,
+    "sucres": 64.7,
+    "lipides": 0.25,
+    "fibres": 7.3,
+    "sel": 0.098
+   }
+  },
+  "olives-noires": {
+   "nom": "Olives noires",
+   "rayon": "epicerie",
+   "stockage": "placard",
+   "unite": "g",
+   "prix_kg_eur": 12,
+   "basique": false,
+   "ciqual_code": "13032",
+   "ciqual_nom": "Olive noire, en saumure, égouttée",
+   "nutrition_100g": {
+    "kcal": 173.0,
+    "proteines": 1.38,
+    "glucides": 0.0,
+    "sucres": 0.0,
+    "lipides": 17.2,
+    "fibres": 6.2,
+    "sel": 1.77
+   }
+  },
+  "cacao": {
+   "nom": "Cacao en poudre non sucré",
+   "rayon": "epicerie",
+   "stockage": "placard",
+   "unite": "g",
+   "prix_kg_eur": 12,
+   "basique": true,
+   "ciqual_code": "18100",
+   "ciqual_nom": "Cacao, sans sucres ajoutés, poudre soluble",
+   "nutrition_100g": {
+    "kcal": 387.0,
+    "proteines": 22.4,
+    "glucides": 11.6,
+    "sucres": 0.9,
+    "lipides": 20.6,
+    "fibres": 29.5,
+    "sel": 0.11
+   }
+  },
+  "vinaigre": {
+   "nom": "Vinaigre",
+   "rayon": "epicerie",
+   "stockage": "placard",
+   "unite": "ml",
+   "densite": 1.0,
+   "prix_kg_eur": 2,
+   "basique": true,
+   "ciqual_code": "11018",
+   "ciqual_nom": "Vinaigre",
+   "nutrition_100g": {
+    "kcal": 22.5,
+    "proteines": 0.04,
+    "glucides": 0.95,
+    "sucres": 0.04,
+    "lipides": 0.1,
+    "fibres": 0.0,
+    "sel": 0.013
+   }
+  },
+  "pain-de-mie": {
+   "nom": "Pain de mie complet",
+   "rayon": "boulangerie",
+   "stockage": "placard",
+   "unite": "piece",
+   "g_par_piece": 25,
+   "prix_kg_eur": 0.12,
+   "basique": false,
+   "ciqual_code": "7111",
+   "ciqual_nom": "Pain de mie complet, préemballé",
+   "nutrition_100g": {
+    "kcal": 257.0,
+    "proteines": 7.3,
+    "glucides": 41.8,
+    "sucres": 5.63,
+    "lipides": 4.1,
+    "fibres": 7.3,
+    "sel": 1.07
+   }
+  },
+  "pain-brioche": {
+   "nom": "Pain de mie brioché",
+   "rayon": "boulangerie",
+   "stockage": "placard",
+   "unite": "piece",
+   "g_par_piece": 30,
+   "prix_kg_eur": 0.15,
+   "basique": false,
+   "ciqual_code": "7210",
+   "ciqual_nom": "Pain de mie brioché, préemballé",
+   "nutrition_100g": {
+    "kcal": 312.0,
+    "proteines": 7.78,
+    "glucides": 51.4,
+    "sucres": 10.5,
+    "lipides": 7.26,
+    "fibres": 3.03,
+    "sel": 1.13
+   }
+  },
+  "baguette": {
+   "nom": "Baguette",
+   "rayon": "boulangerie",
+   "stockage": "placard",
+   "unite": "g",
+   "prix_kg_eur": 4,
+   "basique": false,
+   "ciqual_code": "7001",
+   "ciqual_nom": "Pain blanc (par ex. : baguette, boule…)",
+   "nutrition_100g": {
+    "kcal": 287.0,
+    "proteines": 8.27,
+    "glucides": 58.3,
+    "sucres": 2.3,
+    "lipides": 1.4,
+    "fibres": 2.7,
+    "sel": 1.25
+   }
+  },
+  "asperges": {
+   "nom": "Asperges vertes",
+   "rayon": "fruits_legumes",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 10,
+   "basique": false,
+   "ciqual_code": "20279",
+   "ciqual_nom": "Asperge, verte, crue",
+   "nutrition_100g": {
+    "kcal": 24.7,
+    "proteines": 2.46,
+    "glucides": 2.03,
+    "sucres": 1.5,
+    "lipides": 0.27,
+    "fibres": 2.15,
+    "sel": 0.014
+   }
+  },
+  "fraises": {
+   "nom": "Fraises",
+   "rayon": "fruits_legumes",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 8,
+   "basique": false,
+   "ciqual_code": "13014",
+   "ciqual_nom": "Fraise, crue",
+   "nutrition_100g": {
+    "kcal": 35.1,
+    "proteines": 0.63,
+    "glucides": 6.03,
+    "sucres": 5.6,
+    "lipides": 0.0,
+    "fibres": 3.8,
+    "sel": 0.0
+   }
+  },
+  "navet": {
+   "nom": "Navet",
+   "rayon": "fruits_legumes",
+   "stockage": "frigo",
+   "unite": "piece",
+   "g_par_piece": 150,
+   "prix_kg_eur": 0.3,
+   "basique": false,
+   "ciqual_code": "20064",
+   "ciqual_nom": "Navet, pelé, cru",
+   "nutrition_100g": {
+    "kcal": 25.6,
+    "proteines": 0.9,
+    "glucides": 4.39,
+    "sucres": 3.71,
+    "lipides": 0.1,
+    "fibres": 1.8,
+    "sel": 0.17
+   }
+  },
+  "endive": {
+   "nom": "Endive",
+   "rayon": "fruits_legumes",
+   "stockage": "frigo",
+   "unite": "piece",
+   "g_par_piece": 120,
+   "prix_kg_eur": 0.35,
+   "basique": false,
+   "ciqual_code": "20026",
+   "ciqual_nom": "Endive, crue",
+   "nutrition_100g": {
+    "kcal": 16.6,
+    "proteines": 1.19,
+    "glucides": 2.83,
+    "sucres": 2.4,
+    "lipides": 0.0,
+    "fibres": 1.1,
+    "sel": 0.0
+   }
+  },
+  "chou-fleur": {
+   "nom": "Chou-fleur",
+   "rayon": "fruits_legumes",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 3,
+   "basique": false,
+   "ciqual_code": "20016",
+   "ciqual_nom": "Chou-fleur, cru",
+   "nutrition_100g": {
+    "kcal": 24.9,
+    "proteines": 1.81,
+    "glucides": 2.13,
+    "sucres": 1.7,
+    "lipides": 0.7,
+    "fibres": 2.2,
+    "sel": 0.015
+   }
+  },
+  "aubergine": {
+   "nom": "Aubergine",
+   "rayon": "fruits_legumes",
+   "stockage": "frigo",
+   "unite": "piece",
+   "g_par_piece": 300,
+   "prix_kg_eur": 0.9,
+   "basique": false,
+   "ciqual_code": "20053",
+   "ciqual_nom": "Aubergine, crue",
+   "nutrition_100g": {
+    "kcal": 22.9,
+    "proteines": 0.98,
+    "glucides": 2.7,
+    "sucres": 2.7,
+    "lipides": 0.18,
+    "fibres": 3.0,
+    "sel": 0.005
+   }
+  },
+  "potiron": {
+   "nom": "Potiron ou potimarron",
+   "rayon": "fruits_legumes",
+   "stockage": "placard",
+   "unite": "g",
+   "prix_kg_eur": 2.5,
+   "basique": false,
+   "ciqual_code": "20044",
+   "ciqual_nom": "Potiron, cru",
+   "nutrition_100g": {
+    "kcal": 20.1,
+    "proteines": 1.05,
+    "glucides": 3.5,
+    "sucres": 1.93,
+    "lipides": 0.1,
+    "fibres": 0.5,
+    "sel": 0.0025
+   }
+  },
+  "butternut": {
+   "nom": "Courge butternut",
+   "rayon": "fruits_legumes",
+   "stockage": "placard",
+   "unite": "g",
+   "prix_kg_eur": 2.5,
+   "basique": false,
+   "ciqual_code": "20138",
+   "ciqual_nom": "Courge butternut (doubeurre), chair sans peau, crue",
+   "nutrition_100g": {
+    "kcal": 30.5,
+    "proteines": 1.0,
+    "glucides": 5.4,
+    "sucres": 2.2,
+    "lipides": 0.1,
+    "fibres": 2.0,
+    "sel": 0.01
+   }
+  },
+  "basilic": {
+   "nom": "Basilic frais",
+   "rayon": "fruits_legumes",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 20,
+   "basique": false,
+   "ciqual_code": "11033",
+   "ciqual_nom": "Basilic, frais",
+   "nutrition_100g": {
+    "kcal": 35.2,
+    "proteines": 3.15,
+    "glucides": 3.4,
+    "sucres": 0.3,
+    "lipides": 0.64,
+    "fibres": 1.6,
+    "sel": 0.01
+   }
+  },
+  "romaine": {
+   "nom": "Laitue romaine",
+   "rayon": "fruits_legumes",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 4,
+   "basique": false,
+   "ciqual_code": "20171",
+   "ciqual_nom": "Laitue romaine, crue",
+   "nutrition_100g": {
+    "kcal": 17.2,
+    "proteines": 1.23,
+    "glucides": 1.35,
+    "sucres": 1.19,
+    "lipides": 0.3,
+    "fibres": 2.1,
+    "sel": 0.02
+   }
+  },
+  "radis": {
+   "nom": "Radis",
+   "rayon": "fruits_legumes",
+   "stockage": "frigo",
+   "unite": "g",
+   "prix_kg_eur": 6,
+   "basique": false,
+   "ciqual_code": "20045",
+   "ciqual_nom": "Radis rouge, cru",
+   "nutrition_100g": {
+    "kcal": 11.0,
+    "proteines": 0.94,
+    "glucides": 1.53,
+    "sucres": 1.1,
+    "lipides": 0.0,
+    "fibres": 1.4,
+    "sel": 0.04
+   }
   }
  },
  "recettes": [
@@ -1710,7 +2621,15 @@
     "épicé doux"
    ],
    "cout_portion_eur": 3.73,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "pates-bolognaise",
@@ -1827,7 +2746,15 @@
     "classique"
    ],
    "cout_portion_eur": 2.82,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "chili-con-carne",
@@ -1943,7 +2870,15 @@
     "épicé"
    ],
    "cout_portion_eur": 3.69,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "halloween"
+   ]
   },
   {
    "id": "saumon-patate-douce-four",
@@ -2031,7 +2966,13 @@
     "oméga-3"
    ],
    "cout_portion_eur": 5.33,
-   "prix": 3
+   "prix": 3,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "poulet-airfryer-pommes-de-terre",
@@ -2118,7 +3059,15 @@
     "croustillant"
    ],
    "cout_portion_eur": 2.67,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "omelette-jambon-fromage",
@@ -2197,7 +3146,15 @@
     "rapide"
    ],
    "cout_portion_eur": 2.64,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "pates-carbonara",
@@ -2271,7 +3228,15 @@
     "calorique"
    ],
    "cout_portion_eur": 2.04,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "bowl-poulet-avocat",
@@ -2366,7 +3331,15 @@
     "frais"
    ],
    "cout_portion_eur": 3.64,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "wraps-poulet",
@@ -2474,7 +3447,15 @@
     "à emporter"
    ],
    "cout_portion_eur": 3.35,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "gratin-pates-jambon",
@@ -2561,7 +3542,13 @@
     "réconfort"
    ],
    "cout_portion_eur": 2.18,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "hachis-parmentier",
@@ -2649,7 +3636,13 @@
     "réconfort"
    ],
    "cout_portion_eur": 3.01,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "porridge-proteine",
@@ -2729,7 +3722,14 @@
    ],
    "cout_portion_eur": 0.79,
    "prix": 1,
-   "moment": "petit_dej"
+   "moment": "petit_dej",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "oeufs-brouilles-avocat",
@@ -2802,7 +3802,14 @@
    ],
    "cout_portion_eur": 1.6,
    "prix": 1,
-   "moment": "petit_dej"
+   "moment": "petit_dej",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "riz-cantonais",
@@ -2889,7 +3896,15 @@
     "anti-gaspi"
    ],
    "cout_portion_eur": 2.31,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "quesadillas-poulet",
@@ -2983,7 +3998,15 @@
     "tex-mex"
    ],
    "cout_portion_eur": 3.13,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "dinde-creme-champignons",
@@ -3077,7 +4100,13 @@
     "crème"
    ],
    "cout_portion_eur": 3.94,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "filet-mignon-moutarde",
@@ -3164,7 +4193,13 @@
     "dimanche"
    ],
    "cout_portion_eur": 4.19,
-   "prix": 3
+   "prix": 3,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "shakshuka",
@@ -3280,7 +4315,13 @@
     "épicé doux"
    ],
    "cout_portion_eur": 2.2,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "ete",
+    "automne"
+   ],
+   "evenements": []
   },
   {
    "id": "pates-thon-tomate",
@@ -3382,7 +4423,15 @@
     "économique"
    ],
    "cout_portion_eur": 2.55,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "crevettes-ail-riz",
@@ -3476,7 +4525,13 @@
     "rapide"
    ],
    "cout_portion_eur": 4.01,
-   "prix": 3
+   "prix": 3,
+   "moment": "repas",
+   "saisons": [
+    "ete",
+    "automne"
+   ],
+   "evenements": []
   },
   {
    "id": "pancakes-proteines",
@@ -3572,7 +4627,16 @@
    ],
    "cout_portion_eur": 0.89,
    "prix": 1,
-   "moment": "petit_dej"
+   "moment": "petit_dej",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "chandeleur"
+   ]
   },
   {
    "id": "boulettes-airfryer-semoule",
@@ -3673,7 +4737,15 @@
     "oriental"
    ],
    "cout_portion_eur": 3.7,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "dhal-lentilles-corail",
@@ -3781,7 +4853,13 @@
     "épicé doux"
    ],
    "cout_portion_eur": 1.39,
-   "prix": 1
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "frittata-pommes-de-terre",
@@ -3869,7 +4947,15 @@
     "végétarien"
    ],
    "cout_portion_eur": 1.82,
-   "prix": 1
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "burger-maison-frites-patate-douce",
@@ -3978,7 +5064,17 @@
     "week-end"
    ],
    "cout_portion_eur": 3.24,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "barbecue_ete"
+   ]
   },
   {
    "id": "tofu-saute-nouilles",
@@ -4079,7 +5175,15 @@
     "asiatique"
    ],
    "cout_portion_eur": 2.86,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "quiche-lorraine",
@@ -4173,7 +5277,15 @@
     "à préparer à l'avance"
    ],
    "cout_portion_eur": 1.47,
-   "prix": 1
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "pates-pesto-poulet",
@@ -4261,7 +5373,13 @@
     "rapide"
    ],
    "cout_portion_eur": 2.68,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete"
+   ],
+   "evenements": []
   },
   {
    "id": "mug-cake-chocolat",
@@ -4340,7 +5458,15 @@
     "express"
    ],
    "cout_portion_eur": 0.75,
-   "prix": 1
+   "prix": 1,
+   "moment": "dessert",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "cabillaud-papillote",
@@ -4434,7 +5560,13 @@
     "léger"
    ],
    "cout_portion_eur": 4.73,
-   "prix": 3
+   "prix": 3,
+   "moment": "repas",
+   "saisons": [
+    "ete",
+    "automne"
+   ],
+   "evenements": []
   },
   {
    "id": "salade-poulet-crudites",
@@ -4535,7 +5667,13 @@
     "salade"
    ],
    "cout_portion_eur": 2.95,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete"
+   ],
+   "evenements": []
   },
   {
    "id": "soupe-poireaux-pommes-de-terre",
@@ -4617,7 +5755,13 @@
     "hiver"
    ],
    "cout_portion_eur": 1.07,
-   "prix": 1
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "veloute-carottes-cumin",
@@ -4705,7 +5849,13 @@
     "végétarien"
    ],
    "cout_portion_eur": 0.9,
-   "prix": 1
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "poelee-crevettes-courgettes",
@@ -4799,7 +5949,12 @@
     "léger"
    ],
    "cout_portion_eur": 3.84,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "ete"
+   ],
+   "evenements": []
   },
   {
    "id": "salade-thon-pois-chiches",
@@ -4897,7 +6052,13 @@
     "placard"
    ],
    "cout_portion_eur": 2.3,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete"
+   ],
+   "evenements": []
   },
   {
    "id": "omelette-epinards-feta",
@@ -4969,7 +6130,14 @@
     "végétarien"
    ],
    "cout_portion_eur": 1.57,
-   "prix": 1
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "ratatouille-oeufs",
@@ -5070,7 +6238,12 @@
     "végétarien"
    ],
    "cout_portion_eur": 2.31,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "ete"
+   ],
+   "evenements": []
   },
   {
    "id": "taboule-quinoa-feta",
@@ -5163,7 +6336,15 @@
     "frais"
    ],
    "cout_portion_eur": 1.87,
-   "prix": 1
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete"
+   ],
+   "evenements": [
+    "barbecue_ete"
+   ]
   },
   {
    "id": "poulet-brocoli-soja",
@@ -5257,7 +6438,13 @@
     "asiatique"
    ],
    "cout_portion_eur": 3.15,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "saumon-micro-ondes",
@@ -5336,7 +6523,13 @@
     "express"
    ],
    "cout_portion_eur": 3.97,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete"
+   ],
+   "evenements": []
   },
   {
    "id": "courgettes-farcies",
@@ -5424,7 +6617,12 @@
     "légumes"
    ],
    "cout_portion_eur": 2.9,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "ete"
+   ],
+   "evenements": []
   },
   {
    "id": "bowl-fromage-blanc-framboises",
@@ -5487,7 +6685,14 @@
    ],
    "cout_portion_eur": 1.33,
    "prix": 1,
-   "moment": "petit_dej"
+   "moment": "petit_dej",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "poulet-tandoori-airfryer",
@@ -5588,7 +6793,17 @@
     "épicé doux"
    ],
    "cout_portion_eur": 2.97,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "barbecue_ete"
+   ]
   },
   {
    "id": "dinde-citron-haricots-verts",
@@ -5675,7 +6890,12 @@
     "rapide"
    ],
    "cout_portion_eur": 2.99,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "ete"
+   ],
+   "evenements": []
   },
   {
    "id": "soupe-lentilles-carottes",
@@ -5762,7 +6982,13 @@
     "hiver"
    ],
    "cout_portion_eur": 0.75,
-   "prix": 1
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "pommes-cuites-cannelle",
@@ -5827,7 +7053,13 @@
     "fruit"
    ],
    "cout_portion_eur": 0.62,
-   "prix": 1
+   "prix": 1,
+   "moment": "dessert",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   },
   {
    "id": "wrap-leger-dinde",
@@ -5927,7 +7159,5911 @@
     "à emporter"
    ],
    "cout_portion_eur": 2.19,
-   "prix": 2
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "chapon-roti-marrons",
+   "nom": "Chapon rôti aux marrons",
+   "emoji": "🍗",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 6,
+   "temps_preparation": 20,
+   "temps_cuisson": 150,
+   "temps_total": 170,
+   "difficulte": 2,
+   "equipement": [
+    "four"
+   ],
+   "ingredients": [
+    {
+     "id": "chapon",
+     "quantite": 1500,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "marrons",
+     "quantite": 400,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "beurre",
+     "quantite": 40,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "pomme-de-terre",
+     "quantite": 900,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "herbes-provence",
+     "quantite": 3,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "sel",
+     "quantite": 6,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "poivre",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Sors le chapon du frigo 1 h avant. Préchauffe le four à 180 °C.",
+    "Badigeonne-le de beurre ramolli, sale, poivre et parsème d'herbes. Glisse un oignon dans la cavité.",
+    "Enfourne 2 h 30 environ (compte 45 min par kg), en l'arrosant de son jus toutes les 30 min.",
+    "45 min avant la fin, ajoute autour les pommes de terre en morceaux et l'autre oignon émincé, puis les marrons 15 min avant la fin.",
+    "Laisse reposer 10 min sous une feuille d'aluminium avant de découper."
+   ],
+   "nutrition_portion": {
+    "kcal": 769,
+    "proteines_g": 54.6,
+    "glucides_g": 45.8,
+    "sucres_g": 5.4,
+    "lipides_g": 38.9,
+    "fibres_g": 6.8,
+    "sel_g": 1.45
+   },
+   "tags": [
+    "fête",
+    "volaille"
+   ],
+   "cout_portion_eur": 4.75,
+   "prix": 3,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "noel",
+    "nouvel_an"
+   ]
+  },
+  {
+   "id": "roti-boeuf-pommes-grenaille",
+   "nom": "Rôti de bœuf et pommes de terre rôties",
+   "emoji": "🥩",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 4,
+   "temps_preparation": 15,
+   "temps_cuisson": 45,
+   "temps_total": 60,
+   "difficulte": 2,
+   "equipement": [
+    "four"
+   ],
+   "ingredients": [
+    {
+     "id": "roti-boeuf",
+     "quantite": 800,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "pomme-de-terre",
+     "quantite": 800,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "haricots-verts",
+     "quantite": 400,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "ail",
+     "quantite": 3,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 20,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "beurre",
+     "quantite": 15,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "herbes-provence",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "sel",
+     "quantite": 4,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Préchauffe le four à 210 °C. Coupe les pommes de terre en quartiers, mélange avec l'huile, l'ail écrasé, les herbes et le sel. Enfourne 20 min.",
+    "Fais dorer le rôti sur toutes ses faces dans une poêle avec le beurre.",
+    "Pose-le au milieu des pommes de terre et enfourne 20 à 25 min pour une cuisson rosée.",
+    "Laisse reposer 10 min sous aluminium. Pendant ce temps, cuis les haricots verts 8 min à l'eau salée."
+   ],
+   "nutrition_portion": {
+    "kcal": 500,
+    "proteines_g": 52.3,
+    "glucides_g": 39.1,
+    "sucres_g": 3.8,
+    "lipides_g": 12.8,
+    "fibres_g": 7.4,
+    "sel_g": 1.14
+   },
+   "tags": [
+    "fête",
+    "bœuf"
+   ],
+   "cout_portion_eur": 6.43,
+   "prix": 3,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "noel",
+    "nouvel_an"
+   ]
+  },
+  {
+   "id": "gratin-dauphinois",
+   "nom": "Gratin dauphinois",
+   "emoji": "🥔",
+   "categorie": "equilibre",
+   "type": "plat",
+   "portions": 4,
+   "temps_preparation": 20,
+   "temps_cuisson": 75,
+   "temps_total": 95,
+   "difficulte": 1,
+   "equipement": [
+    "four"
+   ],
+   "ingredients": [
+    {
+     "id": "pomme-de-terre",
+     "quantite": 1000,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "lait-demi-ecreme",
+     "quantite": 400,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "creme-entiere",
+     "quantite": 200,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "ail",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "beurre",
+     "quantite": 10,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 4,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "poivre",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Préchauffe le four à 160 °C. Frotte un plat avec l'ail coupé, puis beurre-le.",
+    "Épluche les pommes de terre et coupe-les en rondelles très fines, sans les laver.",
+    "Fais chauffer le lait et la crème avec le sel et le poivre, ajoute les pommes de terre et laisse frémir 10 min.",
+    "Verse le tout dans le plat et enfourne 1 h à 1 h 15, jusqu'à ce que le dessus soit doré."
+   ],
+   "nutrition_portion": {
+    "kcal": 416,
+    "proteines_g": 9.8,
+    "glucides_g": 47.8,
+    "sucres_g": 8.5,
+    "lipides_g": 18.9,
+    "fibres_g": 5.6,
+    "sel_g": 1.1
+   },
+   "tags": [
+    "accompagnement",
+    "fête"
+   ],
+   "cout_portion_eur": 0.8,
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "noel"
+   ]
+  },
+  {
+   "id": "toasts-saumon-fume",
+   "nom": "Toasts de saumon fumé au fromage frais",
+   "emoji": "🐟",
+   "categorie": "leger",
+   "type": "entree",
+   "portions": 4,
+   "temps_preparation": 10,
+   "temps_cuisson": 3,
+   "temps_total": 13,
+   "difficulte": 1,
+   "equipement": [],
+   "ingredients": [
+    {
+     "id": "pain-de-mie",
+     "quantite": 4,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "fromage-frais",
+     "quantite": 80,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "saumon-fume",
+     "quantite": 150,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "citron",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "persil",
+     "quantite": 3,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    }
+   ],
+   "etapes": [
+    "Fais griller les tranches de pain et coupe-les en 4 triangles.",
+    "Tartine-les de fromage frais.",
+    "Ajoute un morceau de saumon fumé, quelques gouttes de citron et un peu de persil (ou d'aneth)."
+   ],
+   "nutrition_portion": {
+    "kcal": 162,
+    "proteines_g": 12.3,
+    "glucides_g": 11.7,
+    "sucres_g": 2.5,
+    "lipides_g": 6.5,
+    "fibres_g": 2.0,
+    "sel_g": 1.53
+   },
+   "tags": [
+    "apéritif",
+    "fête"
+   ],
+   "cout_portion_eur": 2.05,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "noel",
+    "nouvel_an"
+   ]
+  },
+  {
+   "id": "veloute-chataignes",
+   "nom": "Velouté de châtaignes",
+   "emoji": "🌰",
+   "categorie": "equilibre",
+   "type": "entree",
+   "portions": 4,
+   "temps_preparation": 10,
+   "temps_cuisson": 25,
+   "temps_total": 35,
+   "difficulte": 1,
+   "equipement": [
+    "plaques",
+    "mixeur"
+   ],
+   "ingredients": [
+    {
+     "id": "marrons",
+     "quantite": 400,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "bouillon-cube",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "creme-legere",
+     "quantite": 100,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "beurre",
+     "quantite": 10,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "poivre",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Fais revenir l'oignon émincé dans le beurre 3 min.",
+    "Ajoute les marrons, le cube et 900 ml d'eau, laisse cuire 20 min.",
+    "Mixe finement avec la crème et poivre."
+   ],
+   "nutrition_portion": {
+    "kcal": 222,
+    "proteines_g": 3.3,
+    "glucides_g": 32.0,
+    "sucres_g": 6.3,
+    "lipides_g": 7.8,
+    "fibres_g": 4.5,
+    "sel_g": 1.6
+   },
+   "tags": [
+    "soupe",
+    "fête"
+   ],
+   "cout_portion_eur": 1.52,
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "noel"
+   ]
+  },
+  {
+   "id": "saint-jacques-poireaux",
+   "nom": "Saint-Jacques poêlées, fondue de poireaux",
+   "emoji": "🐚",
+   "categorie": "leger",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 15,
+   "temps_cuisson": 20,
+   "temps_total": 35,
+   "difficulte": 2,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "saint-jacques",
+     "quantite": 240,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "poireau",
+     "quantite": 400,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "creme-legere",
+     "quantite": 60,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "beurre",
+     "quantite": 15,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "riz-basmati",
+     "quantite": 80,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "citron",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Fais cuire le riz.",
+    "Émince finement les poireaux et fais-les fondre 15 min à feu doux avec la moitié du beurre et un peu d'eau. Ajoute la crème et le sel.",
+    "Sèche les noix de Saint-Jacques avec du papier absorbant.",
+    "Saisis-les 1 min 30 par face dans le reste de beurre très chaud. Arrose de citron et sers sur la fondue de poireaux."
+   ],
+   "nutrition_portion": {
+    "kcal": 413,
+    "proteines_g": 28.3,
+    "glucides_g": 43.4,
+    "sucres_g": 9.4,
+    "lipides_g": 12.9,
+    "fibres_g": 4.1,
+    "sel_g": 1.06
+   },
+   "tags": [
+    "fruits de mer",
+    "fête"
+   ],
+   "cout_portion_eur": 8.22,
+   "prix": 3,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "noel",
+    "nouvel_an",
+    "saint_valentin"
+   ]
+  },
+  {
+   "id": "magret-miel-pommes-sautees",
+   "nom": "Magret de canard au miel et pommes de terre sautées",
+   "emoji": "🦆",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 10,
+   "temps_cuisson": 25,
+   "temps_total": 35,
+   "difficulte": 2,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "magret",
+     "quantite": 350,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "miel",
+     "quantite": 20,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "pomme-de-terre",
+     "quantite": 500,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "ail",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "persil",
+     "quantite": 5,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "poivre",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Quadrille la peau du magret au couteau sans toucher la chair.",
+    "Pose-le côté peau dans une poêle froide, puis cuis 8 min à feu moyen. Retire la graisse au fur et à mesure et garde-en 2 cuillères.",
+    "Retourne-le, cuis 4 min, puis laisse-le reposer 5 min sous aluminium.",
+    "Fais sauter les pommes de terre en dés 15 min dans la graisse gardée, avec l'ail et le persil.",
+    "Déglace la poêle avec le miel, tranche le magret et nappe-le. (La nutrition est surestimée : une partie de la graisse fond et n'est pas mangée.)"
+   ],
+   "nutrition_portion": {
+    "kcal": 828,
+    "proteines_g": 36.7,
+    "glucides_g": 49.7,
+    "sucres_g": 10.3,
+    "lipides_g": 51.7,
+    "fibres_g": 5.9,
+    "sel_g": 1.36
+   },
+   "tags": [
+    "canard",
+    "fête"
+   ],
+   "cout_portion_eur": 4.8,
+   "prix": 3,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "noel",
+    "nouvel_an",
+    "saint_valentin"
+   ]
+  },
+  {
+   "id": "buche-chocolat",
+   "nom": "Bûche de Noël au chocolat",
+   "emoji": "🎄",
+   "categorie": "equilibre",
+   "type": "dessert",
+   "portions": 8,
+   "temps_preparation": 40,
+   "temps_cuisson": 10,
+   "temps_total": 50,
+   "difficulte": 3,
+   "equipement": [
+    "four"
+   ],
+   "ingredients": [
+    {
+     "id": "oeuf",
+     "quantite": 4,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sucre",
+     "quantite": 100,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "farine",
+     "quantite": 80,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "chocolat-noir",
+     "quantite": 200,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "creme-entiere",
+     "quantite": 250,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "beurre",
+     "quantite": 20,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "cacao",
+     "quantite": 10,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Préchauffe le four à 200 °C. Fouette les œufs et le sucre 5 min jusqu'à ce que le mélange blanchisse, puis incorpore délicatement la farine.",
+    "Étale la pâte sur une plaque couverte de papier cuisson et enfourne 8 à 10 min.",
+    "Retourne le biscuit sur un torchon humide et roule-le encore chaud. Laisse refroidir.",
+    "Pour la ganache, verse la crème chaude sur le chocolat cassé, ajoute le beurre et mélange. Laisse épaissir 30 min.",
+    "Déroule le biscuit, tartine-le d'un tiers de ganache, roule-le, couvre du reste, dessine des stries à la fourchette et saupoudre de cacao. Garde au frais 2 h."
+   ],
+   "nutrition_portion": {
+    "kcal": 365,
+    "proteines_g": 6.7,
+    "glucides_g": 34.2,
+    "sucres_g": 25.1,
+    "lipides_g": 21.7,
+    "fibres_g": 2.8,
+    "sel_g": 0.11
+   },
+   "tags": [
+    "fête",
+    "chocolat"
+   ],
+   "cout_portion_eur": 0.62,
+   "prix": 1,
+   "moment": "dessert",
+   "saisons": [
+    "hiver"
+   ],
+   "evenements": [
+    "noel"
+   ]
+  },
+  {
+   "id": "truffes-chocolat",
+   "nom": "Truffes au chocolat",
+   "emoji": "🍫",
+   "categorie": "equilibre",
+   "type": "dessert",
+   "portions": 10,
+   "temps_preparation": 20,
+   "temps_cuisson": 2,
+   "temps_total": 22,
+   "difficulte": 1,
+   "equipement": [
+    "micro_ondes"
+   ],
+   "ingredients": [
+    {
+     "id": "chocolat-noir",
+     "quantite": 200,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "creme-entiere",
+     "quantite": 100,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "beurre",
+     "quantite": 20,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "cacao",
+     "quantite": 20,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Chauffe la crème 1 min au micro-ondes, verse-la sur le chocolat cassé et mélange jusqu'à ce que ce soit lisse. Ajoute le beurre.",
+    "Laisse durcir 2 h au frigo.",
+    "Forme une vingtaine de boules avec une cuillère, puis roule-les dans le cacao. Garde-les au frais (2 truffes par portion)."
+   ],
+   "nutrition_portion": {
+    "kcal": 156,
+    "proteines_g": 1.9,
+    "glucides_g": 11.2,
+    "sucres_g": 9.6,
+    "lipides_g": 11.0,
+    "fibres_g": 2.3,
+    "sel_g": 0.02
+   },
+   "tags": [
+    "fête",
+    "chocolat",
+    "à offrir"
+   ],
+   "cout_portion_eur": 0.29,
+   "prix": 1,
+   "moment": "dessert",
+   "saisons": [
+    "hiver"
+   ],
+   "evenements": [
+    "noel",
+    "nouvel_an"
+   ]
+  },
+  {
+   "id": "verrines-avocat-crevettes",
+   "nom": "Verrines avocat et crevettes",
+   "emoji": "🍤",
+   "categorie": "leger",
+   "type": "entree",
+   "portions": 4,
+   "temps_preparation": 15,
+   "temps_cuisson": 0,
+   "temps_total": 15,
+   "difficulte": 1,
+   "equipement": [],
+   "ingredients": [
+    {
+     "id": "avocat",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "crevettes-cuites",
+     "quantite": 200,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "tomate",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "fromage-blanc-0",
+     "quantite": 100,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "citron",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "poivre",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Écrase les avocats avec la moitié du citron et un peu de sel.",
+    "Coupe la tomate en petits dés.",
+    "Mélange le fromage blanc avec le reste du citron et le poivre.",
+    "Dans des verrines, superpose l'avocat, la tomate, la sauce, puis les crevettes."
+   ],
+   "nutrition_portion": {
+    "kcal": 220,
+    "proteines_g": 12.4,
+    "glucides_g": 3.7,
+    "sucres_g": 2.3,
+    "lipides_g": 16.0,
+    "fibres_g": 3.2,
+    "sel_g": 1.18
+   },
+   "tags": [
+    "apéritif",
+    "fête",
+    "sans cuisson"
+   ],
+   "cout_portion_eur": 2.02,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "noel",
+    "nouvel_an"
+   ]
+  },
+  {
+   "id": "galette-des-rois",
+   "nom": "Galette des rois à la frangipane",
+   "emoji": "👑",
+   "categorie": "equilibre",
+   "type": "dessert",
+   "portions": 8,
+   "temps_preparation": 20,
+   "temps_cuisson": 30,
+   "temps_total": 50,
+   "difficulte": 2,
+   "equipement": [
+    "four"
+   ],
+   "ingredients": [
+    {
+     "id": "pate-feuilletee",
+     "quantite": 460,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "poudre-amande",
+     "quantite": 100,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sucre",
+     "quantite": 80,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "beurre",
+     "quantite": 70,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oeuf",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    }
+   ],
+   "etapes": [
+    "Préchauffe le four à 200 °C.",
+    "Mélange le beurre mou, le sucre, la poudre d'amande et 1 œuf (garde un peu de jaune pour dorer).",
+    "Étale la crème sur une pâte en laissant 2 cm de bord, ajoute la fève et couvre de la seconde pâte. Soude bien les bords.",
+    "Dore au jaune d'œuf, dessine des motifs au couteau et enfourne 30 min."
+   ],
+   "nutrition_portion": {
+    "kcal": 415,
+    "proteines_g": 7.5,
+    "glucides_g": 34.1,
+    "sucres_g": 12.3,
+    "lipides_g": 26.6,
+    "fibres_g": 3.0,
+    "sel_g": 1.01
+   },
+   "tags": [
+    "fête",
+    "amande"
+   ],
+   "cout_portion_eur": 0.66,
+   "prix": 1,
+   "moment": "dessert",
+   "saisons": [
+    "hiver"
+   ],
+   "evenements": [
+    "epiphanie"
+   ]
+  },
+  {
+   "id": "fondant-chocolat",
+   "nom": "Fondant au chocolat",
+   "emoji": "💝",
+   "categorie": "equilibre",
+   "type": "dessert",
+   "portions": 4,
+   "temps_preparation": 10,
+   "temps_cuisson": 12,
+   "temps_total": 22,
+   "difficulte": 1,
+   "equipement": [
+    "four"
+   ],
+   "ingredients": [
+    {
+     "id": "chocolat-noir",
+     "quantite": 100,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "beurre",
+     "quantite": 60,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sucre",
+     "quantite": 50,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "oeuf",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "farine",
+     "quantite": 20,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Préchauffe le four à 200 °C. Fais fondre le chocolat et le beurre (micro-ondes ou bain-marie).",
+    "Fouette les œufs et le sucre, ajoute le chocolat puis la farine.",
+    "Verse dans 4 ramequins beurrés et enfourne 10 à 12 min : le cœur doit rester coulant."
+   ],
+   "nutrition_portion": {
+    "kcal": 345,
+    "proteines_g": 5.3,
+    "glucides_g": 29.4,
+    "sucres_g": 24.2,
+    "lipides_g": 22.4,
+    "fibres_g": 2.3,
+    "sel_g": 0.09
+   },
+   "tags": [
+    "chocolat",
+    "à deux"
+   ],
+   "cout_portion_eur": 0.57,
+   "prix": 1,
+   "moment": "dessert",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "saint_valentin"
+   ]
+  },
+  {
+   "id": "crepes-sucrees",
+   "nom": "Crêpes",
+   "emoji": "🥞",
+   "categorie": "equilibre",
+   "type": "dessert",
+   "portions": 4,
+   "temps_preparation": 10,
+   "temps_cuisson": 25,
+   "temps_total": 35,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "farine",
+     "quantite": 250,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "lait-demi-ecreme",
+     "quantite": 500,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oeuf",
+     "quantite": 3,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sucre",
+     "quantite": 20,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "beurre",
+     "quantite": 30,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Mets la farine, le sucre et le sel dans un saladier, creuse un puits et ajoute les œufs.",
+    "Verse le lait petit à petit en fouettant pour éviter les grumeaux, puis ajoute le beurre fondu. Laisse reposer 30 min si tu peux.",
+    "Fais cuire de fines crêpes dans une poêle chaude légèrement beurrée, environ 1 min par face (une douzaine de crêpes).",
+    "Garnis selon tes envies : sucre, miel, confiture ou chocolat (non comptés)."
+   ],
+   "nutrition_portion": {
+    "kcal": 406,
+    "proteines_g": 15.6,
+    "glucides_g": 56.1,
+    "sucres_g": 12.3,
+    "lipides_g": 12.5,
+    "fibres_g": 2.2,
+    "sel_g": 0.49
+   },
+   "tags": [
+    "crêpes",
+    "goûter"
+   ],
+   "cout_portion_eur": 0.51,
+   "prix": 1,
+   "moment": "dessert",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "chandeleur"
+   ]
+  },
+  {
+   "id": "galettes-completes",
+   "nom": "Galettes de sarrasin complètes (jambon, œuf, fromage)",
+   "emoji": "🫓",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 10,
+   "temps_cuisson": 20,
+   "temps_total": 30,
+   "difficulte": 2,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "farine-sarrasin",
+     "quantite": 150,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oeuf",
+     "quantite": 5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "jambon-blanc",
+     "quantite": 120,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "emmental-rape",
+     "quantite": 80,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "beurre",
+     "quantite": 15,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "salade",
+     "quantite": 60,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Mélange la farine de sarrasin, 1 œuf, le sel et environ 350 ml d'eau froide. Laisse reposer 1 h si possible.",
+    "Fais cuire une galette dans une grande poêle beurrée, 2 min.",
+    "Retourne-la, casse un œuf au centre, ajoute jambon et fromage autour, laisse cuire jusqu'à ce que le blanc soit pris.",
+    "Replie les bords en carré et sers avec la salade (4 galettes en tout)."
+   ],
+   "nutrition_portion": {
+    "kcal": 712,
+    "proteines_g": 48.7,
+    "glucides_g": 52.5,
+    "sucres_g": 0.8,
+    "lipides_g": 33.2,
+    "fibres_g": 3.5,
+    "sel_g": 2.32
+   },
+   "tags": [
+    "crêpes",
+    "bretagne"
+   ],
+   "cout_portion_eur": 2.61,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "chandeleur"
+   ]
+  },
+  {
+   "id": "gigot-agneau-flageolets",
+   "nom": "Gigot d'agneau rôti et flageolets",
+   "emoji": "🐑",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 6,
+   "temps_preparation": 15,
+   "temps_cuisson": 60,
+   "temps_total": 75,
+   "difficulte": 2,
+   "equipement": [
+    "four",
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "gigot-agneau",
+     "quantite": 1200,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "flageolets",
+     "quantite": 800,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "ail",
+     "quantite": 6,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "herbes-provence",
+     "quantite": 3,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 20,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "sel",
+     "quantite": 6,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "poivre",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Sors le gigot 1 h avant. Préchauffe le four à 200 °C.",
+    "Pique-le de gousses d'ail, frotte-le d'huile, d'herbes, de sel et de poivre.",
+    "Enfourne 15 min par 500 g pour une viande rosée, en l'arrosant de temps en temps.",
+    "Fais revenir l'oignon émincé, ajoute les flageolets égouttés et un peu de jus du gigot, chauffe 10 min.",
+    "Laisse reposer la viande 10 min avant de la trancher."
+   ],
+   "nutrition_portion": {
+    "kcal": 421,
+    "proteines_g": 48.7,
+    "glucides_g": 19.4,
+    "sucres_g": 0.9,
+    "lipides_g": 14.5,
+    "fibres_g": 9.2,
+    "sel_g": 2.21
+   },
+   "tags": [
+    "fête",
+    "agneau"
+   ],
+   "cout_portion_eur": 4.99,
+   "prix": 3,
+   "moment": "repas",
+   "saisons": [
+    "printemps"
+   ],
+   "evenements": [
+    "paques"
+   ]
+  },
+  {
+   "id": "oeufs-mimosa",
+   "nom": "Œufs mimosa allégés",
+   "emoji": "🥚",
+   "categorie": "leger",
+   "type": "entree",
+   "portions": 4,
+   "temps_preparation": 15,
+   "temps_cuisson": 10,
+   "temps_total": 25,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "oeuf",
+     "quantite": 6,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "fromage-blanc-0",
+     "quantite": 60,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "moutarde",
+     "quantite": 10,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "salade",
+     "quantite": 80,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "persil",
+     "quantite": 3,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Fais cuire les œufs 10 min dans l'eau bouillante, refroidis-les et écale-les.",
+    "Coupe-les en deux et récupère les jaunes.",
+    "Écrase les deux tiers des jaunes avec le fromage blanc, la moutarde et le sel, puis remplis les blancs.",
+    "Émiette le reste des jaunes et le persil par-dessus. Sers sur la salade."
+   ],
+   "nutrition_portion": {
+    "kcal": 119,
+    "proteines_g": 11.2,
+    "glucides_g": 1.1,
+    "sucres_g": 0.7,
+    "lipides_g": 7.7,
+    "fibres_g": 0.3,
+    "sel_g": 0.66
+   },
+   "tags": [
+    "œufs",
+    "pique-nique"
+   ],
+   "cout_portion_eur": 0.64,
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete"
+   ],
+   "evenements": [
+    "paques"
+   ]
+  },
+  {
+   "id": "asperges-oeuf-mollet",
+   "nom": "Asperges vertes, œuf mollet et parmesan",
+   "emoji": "🌱",
+   "categorie": "leger",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 10,
+   "temps_cuisson": 12,
+   "temps_total": 22,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "asperges",
+     "quantite": 500,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oeuf",
+     "quantite": 4,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "parmesan",
+     "quantite": 20,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 10,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "baguette",
+     "quantite": 60,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Casse le bout dur des asperges et fais-les cuire 6 à 8 min à l'eau bouillante salée.",
+    "Fais cuire les œufs 6 min dans l'eau bouillante, passe-les sous l'eau froide et écale-les délicatement.",
+    "Dispose les asperges, arrose d'huile, ajoute les œufs coupés en deux et les copeaux de parmesan. Sers avec le pain."
+   ],
+   "nutrition_portion": {
+    "kcal": 370,
+    "proteines_g": 24.6,
+    "glucides_g": 22.7,
+    "sucres_g": 4.5,
+    "lipides_g": 18.6,
+    "fibres_g": 6.2,
+    "sel_g": 1.37
+   },
+   "tags": [
+    "légumes",
+    "printemps"
+   ],
+   "cout_portion_eur": 3.49,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps"
+   ],
+   "evenements": [
+    "paques"
+   ]
+  },
+  {
+   "id": "risotto-petits-pois",
+   "nom": "Risotto aux petits pois et jambon",
+   "emoji": "🍚",
+   "categorie": "equilibre",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 10,
+   "temps_cuisson": 25,
+   "temps_total": 35,
+   "difficulte": 2,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "riz-risotto",
+     "quantite": 160,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "petits-pois",
+     "quantite": 200,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "jambon-blanc",
+     "quantite": 100,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "bouillon-cube",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "parmesan",
+     "quantite": 30,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "beurre",
+     "quantite": 15,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    }
+   ],
+   "etapes": [
+    "Dissous le demi-cube dans 800 ml d'eau chaude.",
+    "Fais revenir l'oignon haché dans le beurre, ajoute le riz et remue 2 min jusqu'à ce qu'il soit nacré.",
+    "Verse le bouillon louche par louche en remuant, en attendant qu'il soit absorbé à chaque fois (18 min environ). Ajoute les petits pois à mi-cuisson.",
+    "Hors du feu, ajoute le parmesan et le jambon en dés."
+   ],
+   "nutrition_portion": {
+    "kcal": 557,
+    "proteines_g": 27.6,
+    "glucides_g": 75.7,
+    "sucres_g": 6.7,
+    "lipides_g": 13.8,
+    "fibres_g": 8.5,
+    "sel_g": 2.82
+   },
+   "tags": [
+    "riz",
+    "crémeux"
+   ],
+   "cout_portion_eur": 1.96,
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "printemps"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "fraises-fromage-blanc",
+   "nom": "Fraises au fromage blanc et basilic",
+   "emoji": "🍓",
+   "categorie": "leger",
+   "type": "dessert",
+   "portions": 2,
+   "temps_preparation": 5,
+   "temps_cuisson": 0,
+   "temps_total": 5,
+   "difficulte": 1,
+   "equipement": [],
+   "ingredients": [
+    {
+     "id": "fraises",
+     "quantite": 250,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "fromage-blanc-0",
+     "quantite": 200,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "miel",
+     "quantite": 10,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "basilic",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    }
+   ],
+   "etapes": [
+    "Lave, équeute et coupe les fraises.",
+    "Répartis le fromage blanc dans deux coupes, ajoute les fraises, le miel et le basilic ciselé."
+   ],
+   "nutrition_portion": {
+    "kcal": 109,
+    "proteines_g": 8.2,
+    "glucides_g": 15.9,
+    "sucres_g": 14.3,
+    "lipides_g": 0.0,
+    "fibres_g": 4.8,
+    "sel_g": 0.09
+   },
+   "tags": [
+    "fruit",
+    "sans cuisson"
+   ],
+   "cout_portion_eur": 1.38,
+   "prix": 1,
+   "moment": "dessert",
+   "saisons": [
+    "printemps",
+    "ete"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "brochettes-poulet-marinees",
+   "nom": "Brochettes de poulet marinées et légumes",
+   "emoji": "🍢",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 20,
+   "temps_cuisson": 15,
+   "temps_total": 35,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "blanc-poulet",
+     "quantite": 400,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "poivron",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "courgette",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "citron",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "paprika",
+     "quantite": 3,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "herbes-provence",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 20,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "semoule",
+     "quantite": 150,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Coupe le poulet en cubes et fais-le mariner au moins 30 min avec le citron, l'huile, le paprika, les herbes et le sel.",
+    "Coupe les légumes en morceaux et monte les brochettes en alternant.",
+    "Fais-les cuire 12 à 15 min au barbecue, à la plancha ou dans une poêle-gril, en les tournant.",
+    "Verse 150 ml d'eau bouillante salée sur la semoule, couvre 5 min et égraine."
+   ],
+   "nutrition_portion": {
+    "kcal": 648,
+    "proteines_g": 59.1,
+    "glucides_g": 63.5,
+    "sucres_g": 9.0,
+    "lipides_g": 14.4,
+    "fibres_g": 7.6,
+    "sel_g": 1.31
+   },
+   "tags": [
+    "barbecue",
+    "poulet"
+   ],
+   "cout_portion_eur": 3.88,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "ete"
+   ],
+   "evenements": [
+    "barbecue_ete"
+   ]
+  },
+  {
+   "id": "cotes-porc-salade-pdt",
+   "nom": "Côtes de porc grillées et salade de pommes de terre",
+   "emoji": "🔥",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 15,
+   "temps_cuisson": 20,
+   "temps_total": 35,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "cote-porc",
+     "quantite": 450,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "pomme-de-terre",
+     "quantite": 500,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "moutarde",
+     "quantite": 10,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 20,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "vinaigre",
+     "quantite": 10,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "persil",
+     "quantite": 5,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "herbes-provence",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "sel",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Fais cuire les pommes de terre 20 min à l'eau salée, puis coupe-les en rondelles.",
+    "Prépare la vinaigrette avec la moutarde, l'huile, le vinaigre et le sel, et mélange-la aux pommes de terre tièdes avec l'oignon et le persil.",
+    "Assaisonne les côtes d'herbes et de sel, et fais-les griller 5 à 6 min par face au barbecue ou à la poêle."
+   ],
+   "nutrition_portion": {
+    "kcal": 674,
+    "proteines_g": 50.4,
+    "glucides_g": 43.5,
+    "sucres_g": 3.3,
+    "lipides_g": 31.1,
+    "fibres_g": 6.4,
+    "sel_g": 1.6
+   },
+   "tags": [
+    "barbecue",
+    "porc"
+   ],
+   "cout_portion_eur": 2.65,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "ete"
+   ],
+   "evenements": [
+    "barbecue_ete"
+   ]
+  },
+  {
+   "id": "salade-pates-ete",
+   "nom": "Salade de pâtes d'été",
+   "emoji": "🥗",
+   "categorie": "equilibre",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 15,
+   "temps_cuisson": 10,
+   "temps_total": 25,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "pates",
+     "quantite": 160,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "tomate",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "mozzarella",
+     "quantite": 100,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "jambon-blanc",
+     "quantite": 80,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "mais",
+     "quantite": 70,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "poivron",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "basilic",
+     "quantite": 3,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 15,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "vinaigre",
+     "quantite": 5,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Fais cuire les pâtes, passe-les sous l'eau froide et égoutte-les.",
+    "Coupe les tomates, la mozzarella, le jambon et le poivron en dés.",
+    "Mélange le tout avec le maïs, l'huile, le vinaigre, le sel et le basilic. Garde au frais."
+   ],
+   "nutrition_portion": {
+    "kcal": 579,
+    "proteines_g": 28.1,
+    "glucides_g": 70.7,
+    "sucres_g": 7.7,
+    "lipides_g": 18.9,
+    "fibres_g": 5.2,
+    "sel_g": 1.76
+   },
+   "tags": [
+    "pique-nique",
+    "froid"
+   ],
+   "cout_portion_eur": 1.97,
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "ete"
+   ],
+   "evenements": [
+    "barbecue_ete"
+   ]
+  },
+  {
+   "id": "gaspacho",
+   "nom": "Gaspacho",
+   "emoji": "🍅",
+   "categorie": "leger",
+   "type": "entree",
+   "portions": 2,
+   "temps_preparation": 15,
+   "temps_cuisson": 0,
+   "temps_total": 15,
+   "difficulte": 1,
+   "equipement": [
+    "mixeur"
+   ],
+   "ingredients": [
+    {
+     "id": "tomate",
+     "quantite": 5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "concombre",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "poivron",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "ail",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "baguette",
+     "quantite": 30,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 15,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "vinaigre",
+     "quantite": 10,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Coupe grossièrement les tomates, le concombre, le poivron et le pain.",
+    "Mixe le tout avec l'ail, l'huile, le vinaigre et le sel jusqu'à ce que ce soit bien lisse.",
+    "Garde au frais au moins 1 h et sers très frais."
+   ],
+   "nutrition_portion": {
+    "kcal": 183,
+    "proteines_g": 3.7,
+    "glucides_g": 23.0,
+    "sucres_g": 11.2,
+    "lipides_g": 7.3,
+    "fibres_g": 4.5,
+    "sel_g": 0.69
+   },
+   "tags": [
+    "soupe froide",
+    "sans cuisson"
+   ],
+   "cout_portion_eur": 1.47,
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "ete"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "tomates-mozzarella",
+   "nom": "Tomates mozzarella au basilic",
+   "emoji": "🍅",
+   "categorie": "leger",
+   "type": "entree",
+   "portions": 2,
+   "temps_preparation": 10,
+   "temps_cuisson": 0,
+   "temps_total": 10,
+   "difficulte": 1,
+   "equipement": [],
+   "ingredients": [
+    {
+     "id": "tomate",
+     "quantite": 3,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "mozzarella",
+     "quantite": 125,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "basilic",
+     "quantite": 4,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 10,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Coupe les tomates et la mozzarella en tranches.",
+    "Alterne-les sur l'assiette, ajoute le basilic, arrose d'huile et sale."
+   ],
+   "nutrition_portion": {
+    "kcal": 215,
+    "proteines_g": 11.3,
+    "glucides_g": 6.7,
+    "sucres_g": 5.8,
+    "lipides_g": 15.7,
+    "fibres_g": 1.8,
+    "sel_g": 0.86
+   },
+   "tags": [
+    "sans cuisson",
+    "italien"
+   ],
+   "cout_portion_eur": 1.18,
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "ete"
+   ],
+   "evenements": [
+    "barbecue_ete"
+   ]
+  },
+  {
+   "id": "salade-nicoise",
+   "nom": "Salade niçoise",
+   "emoji": "🫒",
+   "categorie": "leger",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 20,
+   "temps_cuisson": 10,
+   "temps_total": 30,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "thon-naturel",
+     "quantite": 140,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oeuf",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "tomate",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "haricots-verts",
+     "quantite": 150,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "salade",
+     "quantite": 100,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "olives-noires",
+     "quantite": 30,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 15,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "vinaigre",
+     "quantite": 5,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Fais cuire les œufs 10 min et les haricots verts 8 min, puis refroidis-les.",
+    "Dispose la salade, les tomates en quartiers, les haricots, l'oignon émincé et les olives.",
+    "Ajoute le thon émietté et les œufs en quartiers, puis assaisonne avec l'huile, le vinaigre et le sel."
+   ],
+   "nutrition_portion": {
+    "kcal": 322,
+    "proteines_g": 28.3,
+    "glucides_g": 9.9,
+    "sucres_g": 6.9,
+    "lipides_g": 17.6,
+    "fibres_g": 5.1,
+    "sel_g": 1.47
+   },
+   "tags": [
+    "salade",
+    "poisson"
+   ],
+   "cout_portion_eur": 2.57,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "ete"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "tian-legumes",
+   "nom": "Tian de légumes provençal",
+   "emoji": "🍆",
+   "categorie": "leger",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 20,
+   "temps_cuisson": 45,
+   "temps_total": 65,
+   "difficulte": 1,
+   "equipement": [
+    "four"
+   ],
+   "ingredients": [
+    {
+     "id": "courgette",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "aubergine",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "tomate",
+     "quantite": 3,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 20,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "herbes-provence",
+     "quantite": 3,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "parmesan",
+     "quantite": 30,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "baguette",
+     "quantite": 60,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Préchauffe le four à 180 °C. Émince l'oignon et étale-le au fond d'un plat.",
+    "Coupe les légumes en rondelles fines et range-les debout en les alternant.",
+    "Arrose d'huile, sale, parsème d'herbes et enfourne 40 min.",
+    "Ajoute le parmesan et remets 5 min. Sers avec le pain."
+   ],
+   "nutrition_portion": {
+    "kcal": 341,
+    "proteines_g": 11.8,
+    "glucides_g": 33.5,
+    "sucres_g": 14.7,
+    "lipides_g": 15.3,
+    "fibres_g": 9.8,
+    "sel_g": 1.67
+   },
+   "tags": [
+    "légumes",
+    "végétarien"
+   ],
+   "cout_portion_eur": 1.97,
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "ete"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "salade-pasteque-feta",
+   "nom": "Salade fraîche tomates, concombre et feta",
+   "emoji": "🥒",
+   "categorie": "leger",
+   "type": "entree",
+   "portions": 2,
+   "temps_preparation": 10,
+   "temps_cuisson": 0,
+   "temps_total": 10,
+   "difficulte": 1,
+   "equipement": [],
+   "ingredients": [
+    {
+     "id": "tomate",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "concombre",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "feta",
+     "quantite": 80,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "olives-noires",
+     "quantite": 30,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 10,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "herbes-provence",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Coupe les tomates, le concombre et l'oignon.",
+    "Ajoute la feta en cubes et les olives.",
+    "Arrose d'huile et parsème d'herbes (la feta sale déjà)."
+   ],
+   "nutrition_portion": {
+    "kcal": 221,
+    "proteines_g": 7.8,
+    "glucides_g": 8.4,
+    "sucres_g": 6.4,
+    "lipides_g": 16.5,
+    "fibres_g": 3.1,
+    "sel_g": 1.3
+   },
+   "tags": [
+    "sans cuisson",
+    "grec"
+   ],
+   "cout_portion_eur": 1.39,
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "ete"
+   ],
+   "evenements": [
+    "barbecue_ete"
+   ]
+  },
+  {
+   "id": "veloute-potiron",
+   "nom": "Velouté de potiron",
+   "emoji": "🎃",
+   "categorie": "leger",
+   "type": "entree",
+   "portions": 2,
+   "temps_preparation": 15,
+   "temps_cuisson": 25,
+   "temps_total": 40,
+   "difficulte": 1,
+   "equipement": [
+    "plaques",
+    "mixeur"
+   ],
+   "ingredients": [
+    {
+     "id": "potiron",
+     "quantite": 600,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "pomme-de-terre",
+     "quantite": 150,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "bouillon-cube",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "creme-legere",
+     "quantite": 40,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 5,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Épluche et coupe le potiron, la pomme de terre et l'oignon.",
+    "Fais revenir l'oignon dans l'huile, ajoute les légumes, le demi-cube et 600 ml d'eau.",
+    "Laisse cuire 20 min, puis mixe avec la crème."
+   ],
+   "nutrition_portion": {
+    "kcal": 200,
+    "proteines_g": 6.1,
+    "glucides_g": 27.1,
+    "sucres_g": 9.7,
+    "lipides_g": 6.4,
+    "fibres_g": 4.0,
+    "sel_g": 1.5
+   },
+   "tags": [
+    "soupe",
+    "halloween"
+   ],
+   "cout_portion_eur": 1.1,
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "halloween"
+   ]
+  },
+  {
+   "id": "risotto-champignons",
+   "nom": "Risotto aux champignons",
+   "emoji": "🍄",
+   "categorie": "equilibre",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 10,
+   "temps_cuisson": 25,
+   "temps_total": 35,
+   "difficulte": 2,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "riz-risotto",
+     "quantite": 160,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "champignons",
+     "quantite": 300,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "ail",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "bouillon-cube",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "parmesan",
+     "quantite": 40,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "beurre",
+     "quantite": 20,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "persil",
+     "quantite": 5,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    }
+   ],
+   "etapes": [
+    "Dissous le demi-cube dans 800 ml d'eau chaude. Fais dorer les champignons émincés avec l'ail dans la moitié du beurre et réserve.",
+    "Fais revenir l'oignon dans le reste du beurre, ajoute le riz et remue 2 min.",
+    "Ajoute le bouillon louche par louche en remuant (18 min environ).",
+    "Hors du feu, ajoute les champignons, le parmesan et le persil."
+   ],
+   "nutrition_portion": {
+    "kcal": 497,
+    "proteines_g": 16.1,
+    "glucides_g": 69.2,
+    "sucres_g": 5.0,
+    "lipides_g": 16.2,
+    "fibres_g": 3.8,
+    "sel_g": 1.95
+   },
+   "tags": [
+    "riz",
+    "végétarien"
+   ],
+   "cout_portion_eur": 1.84,
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "automne"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "gratin-butternut",
+   "nom": "Gratin de butternut",
+   "emoji": "🎃",
+   "categorie": "leger",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 15,
+   "temps_cuisson": 35,
+   "temps_total": 50,
+   "difficulte": 1,
+   "equipement": [
+    "four"
+   ],
+   "ingredients": [
+    {
+     "id": "butternut",
+     "quantite": 700,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "creme-legere",
+     "quantite": 100,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "emmental-rape",
+     "quantite": 50,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "poivre",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Préchauffe le four à 190 °C. Épluche la butternut et coupe-la en fines tranches.",
+    "Range-la dans un plat avec l'oignon émincé, sale, poivre et verse la crème.",
+    "Couvre de fromage et enfourne 35 min."
+   ],
+   "nutrition_portion": {
+    "kcal": 297,
+    "proteines_g": 12.2,
+    "glucides_g": 23.0,
+    "sucres_g": 11.0,
+    "lipides_g": 15.6,
+    "fibres_g": 7.6,
+    "sel_g": 1.28
+   },
+   "tags": [
+    "légumes",
+    "halloween"
+   ],
+   "cout_portion_eur": 1.4,
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "halloween"
+   ]
+  },
+  {
+   "id": "tarte-pommes",
+   "nom": "Tarte aux pommes",
+   "emoji": "🍎",
+   "categorie": "equilibre",
+   "type": "dessert",
+   "portions": 6,
+   "temps_preparation": 20,
+   "temps_cuisson": 35,
+   "temps_total": 55,
+   "difficulte": 1,
+   "equipement": [
+    "four"
+   ],
+   "ingredients": [
+    {
+     "id": "pate-brisee",
+     "quantite": 230,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "pomme",
+     "quantite": 5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sucre",
+     "quantite": 40,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "beurre",
+     "quantite": 20,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "cannelle",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Préchauffe le four à 190 °C et étale la pâte dans un moule.",
+    "Épluche les pommes et coupe-les en fines lamelles.",
+    "Range-les en rosace, saupoudre de sucre et de cannelle, ajoute le beurre en petits morceaux.",
+    "Enfourne 35 min."
+   ],
+   "nutrition_portion": {
+    "kcal": 269,
+    "proteines_g": 2.6,
+    "glucides_g": 38.5,
+    "sucres_g": 20.9,
+    "lipides_g": 10.7,
+    "fibres_g": 2.6,
+    "sel_g": 0.65
+   },
+   "tags": [
+    "fruit",
+    "goûter"
+   ],
+   "cout_portion_eur": 0.57,
+   "prix": 1,
+   "moment": "dessert",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "poelee-champignons-oeufs",
+   "nom": "Poêlée de champignons en persillade et œufs au plat",
+   "emoji": "🍄",
+   "categorie": "leger",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 10,
+   "temps_cuisson": 15,
+   "temps_total": 25,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "champignons",
+     "quantite": 400,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oeuf",
+     "quantite": 4,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "ail",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "persil",
+     "quantite": 10,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 10,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "baguette",
+     "quantite": 60,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Fais dorer les champignons émincés 10 min dans l'huile.",
+    "Ajoute l'ail haché et le persil, sale et prolonge 2 min.",
+    "Fais cuire les œufs au plat à côté et sers avec le pain."
+   ],
+   "nutrition_portion": {
+    "kcal": 317,
+    "proteines_g": 19.9,
+    "glucides_g": 22.3,
+    "sucres_g": 4.0,
+    "lipides_g": 15.6,
+    "fibres_g": 3.3,
+    "sel_g": 1.4
+   },
+   "tags": [
+    "œufs",
+    "végétarien"
+   ],
+   "cout_portion_eur": 1.95,
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "automne"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "patate-douce-farcie-micro-ondes",
+   "nom": "Patate douce farcie au micro-ondes",
+   "emoji": "🍠",
+   "categorie": "leger",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 5,
+   "temps_cuisson": 10,
+   "temps_total": 15,
+   "difficulte": 1,
+   "equipement": [
+    "micro_ondes"
+   ],
+   "ingredients": [
+    {
+     "id": "patate-douce",
+     "quantite": 500,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "haricots-rouges",
+     "quantite": 120,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "mais",
+     "quantite": 60,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "fromage-blanc-0",
+     "quantite": 100,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "paprika",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "citron",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Pique les patates douces à la fourchette et cuis-les 8 à 10 min au micro-ondes, en les retournant à mi-cuisson.",
+    "Chauffe les haricots et le maïs 1 min avec le paprika et le sel.",
+    "Ouvre les patates, garnis-les de haricots et de maïs, puis ajoute le fromage blanc citronné."
+   ],
+   "nutrition_portion": {
+    "kcal": 330,
+    "proteines_g": 13.6,
+    "glucides_g": 58.6,
+    "sucres_g": 13.8,
+    "lipides_g": 1.4,
+    "fibres_g": 13.0,
+    "sel_g": 1.47
+   },
+   "tags": [
+    "express",
+    "végétarien"
+   ],
+   "cout_portion_eur": 1.3,
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "halloween"
+   ]
+  },
+  {
+   "id": "boeuf-bourguignon",
+   "nom": "Bœuf bourguignon",
+   "emoji": "🍷",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 4,
+   "temps_preparation": 20,
+   "temps_cuisson": 150,
+   "temps_total": 170,
+   "difficulte": 2,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "boeuf-bourguignon",
+     "quantite": 800,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "vin-rouge",
+     "quantite": 500,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "lardons",
+     "quantite": 100,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "champignons",
+     "quantite": 250,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "carotte",
+     "quantite": 3,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "farine",
+     "quantite": 15,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 15,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "bouillon-cube",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "pomme-de-terre",
+     "quantite": 800,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    }
+   ],
+   "etapes": [
+    "Fais dorer la viande en cubes dans l'huile, par petites quantités, puis réserve.",
+    "Fais revenir les lardons, les oignons et les carottes en rondelles, ajoute la farine et remue 1 min.",
+    "Remets la viande, verse le vin et 300 ml d'eau avec le cube. Couvre et laisse mijoter 2 h 30 à feu doux.",
+    "Ajoute les champignons 30 min avant la fin. Sers avec les pommes de terre cuites à l'eau."
+   ],
+   "nutrition_portion": {
+    "kcal": 762,
+    "proteines_g": 59.3,
+    "glucides_g": 43.8,
+    "sucres_g": 8.9,
+    "lipides_g": 25.9,
+    "fibres_g": 8.4,
+    "sel_g": 2.41
+   },
+   "tags": [
+    "mijoté",
+    "bœuf"
+   ],
+   "cout_portion_eur": 4.8,
+   "prix": 3,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "pot-au-feu",
+   "nom": "Pot-au-feu",
+   "emoji": "🍲",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 4,
+   "temps_preparation": 20,
+   "temps_cuisson": 180,
+   "temps_total": 200,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "boeuf-bourguignon",
+     "quantite": 1000,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "carotte",
+     "quantite": 4,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "navet",
+     "quantite": 3,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "poireau",
+     "quantite": 300,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "pomme-de-terre",
+     "quantite": 600,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "bouillon-cube",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "moutarde",
+     "quantite": 20,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Mets la viande dans un grand faitout d'eau froide avec l'oignon et le cube, porte à ébullition et écume.",
+    "Laisse frémir 2 h à couvert.",
+    "Ajoute les carottes, les navets et les poireaux, prolonge 45 min, puis les pommes de terre pour les 25 dernières minutes.",
+    "Sers la viande et les légumes avec la moutarde, et garde le bouillon pour une soupe."
+   ],
+   "nutrition_portion": {
+    "kcal": 634,
+    "proteines_g": 66.9,
+    "glucides_g": 40.0,
+    "sucres_g": 14.5,
+    "lipides_g": 20.1,
+    "fibres_g": 10.0,
+    "sel_g": 2.84
+   },
+   "tags": [
+    "mijoté",
+    "bœuf"
+   ],
+   "cout_portion_eur": 4.68,
+   "prix": 3,
+   "moment": "repas",
+   "saisons": [
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "tartiflette",
+   "nom": "Tartiflette",
+   "emoji": "🧀",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 4,
+   "temps_preparation": 20,
+   "temps_cuisson": 40,
+   "temps_total": 60,
+   "difficulte": 1,
+   "equipement": [
+    "plaques",
+    "four"
+   ],
+   "ingredients": [
+    {
+     "id": "pomme-de-terre",
+     "quantite": 1000,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "reblochon",
+     "quantite": 450,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "lardons",
+     "quantite": 200,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "creme-legere",
+     "quantite": 100,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "salade",
+     "quantite": 150,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    }
+   ],
+   "etapes": [
+    "Fais cuire les pommes de terre 20 min à l'eau, puis coupe-les en rondelles.",
+    "Fais revenir les lardons et les oignons émincés 10 min.",
+    "Préchauffe le four à 200 °C. Dans un plat, mélange les pommes de terre, les lardons et la crème.",
+    "Pose le reblochon coupé en deux dans l'épaisseur, croûte vers le haut, et enfourne 20 min. Sers avec la salade."
+   ],
+   "nutrition_portion": {
+    "kcal": 782,
+    "proteines_g": 37.5,
+    "glucides_g": 45.6,
+    "sucres_g": 6.0,
+    "lipides_g": 47.9,
+    "fibres_g": 7.3,
+    "sel_g": 2.85
+   },
+   "tags": [
+    "montagne",
+    "calorique"
+   ],
+   "cout_portion_eur": 3.26,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "endives-jambon",
+   "nom": "Endives au jambon gratinées",
+   "emoji": "🥬",
+   "categorie": "equilibre",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 15,
+   "temps_cuisson": 40,
+   "temps_total": 55,
+   "difficulte": 2,
+   "equipement": [
+    "plaques",
+    "four"
+   ],
+   "ingredients": [
+    {
+     "id": "endive",
+     "quantite": 4,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "jambon-blanc",
+     "quantite": 160,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "lait-demi-ecreme",
+     "quantite": 400,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "farine",
+     "quantite": 30,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "beurre",
+     "quantite": 25,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "emmental-rape",
+     "quantite": 50,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "poivre",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Fais cuire les endives 15 min à l'eau bouillante, puis presse-les bien pour enlever l'eau.",
+    "Pour la béchamel, fais fondre le beurre, ajoute la farine, puis le lait petit à petit en fouettant jusqu'à ce qu'elle épaississe. Sale et poivre.",
+    "Préchauffe le four à 200 °C. Roule chaque endive dans une tranche de jambon et range-les dans un plat.",
+    "Nappe de béchamel, parsème de fromage et enfourne 20 min."
+   ],
+   "nutrition_portion": {
+    "kcal": 468,
+    "proteines_g": 35.3,
+    "glucides_g": 28.8,
+    "sucres_g": 16.7,
+    "lipides_g": 23.1,
+    "fibres_g": 3.3,
+    "sel_g": 2.34
+   },
+   "tags": [
+    "gratin",
+    "nord"
+   ],
+   "cout_portion_eur": 2.53,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "morteau-lentilles",
+   "nom": "Saucisse de Morteau aux lentilles",
+   "emoji": "🌭",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 10,
+   "temps_cuisson": 40,
+   "temps_total": 50,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "lentilles-vertes",
+     "quantite": 160,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "saucisse-morteau",
+     "quantite": 250,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "carotte",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "herbes-provence",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Pique la saucisse et fais-la cuire 30 min dans l'eau frémissante.",
+    "Pendant ce temps, mets les lentilles rincées dans une casserole avec les carottes en rondelles, l'oignon, les herbes, et 3 fois leur volume d'eau (la saucisse est déjà salée).",
+    "Laisse cuire 25 min, puis égoutte.",
+    "Sers les lentilles avec la saucisse coupée en tranches."
+   ],
+   "nutrition_portion": {
+    "kcal": 810,
+    "proteines_g": 41.5,
+    "glucides_g": 45.5,
+    "sucres_g": 8.8,
+    "lipides_g": 47.5,
+    "fibres_g": 17.1,
+    "sel_g": 3.42
+   },
+   "tags": [
+    "mijoté",
+    "franc-comtois"
+   ],
+   "cout_portion_eur": 2.58,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "gratin-chou-fleur",
+   "nom": "Gratin de chou-fleur léger",
+   "emoji": "🥦",
+   "categorie": "leger",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 15,
+   "temps_cuisson": 35,
+   "temps_total": 50,
+   "difficulte": 1,
+   "equipement": [
+    "plaques",
+    "four"
+   ],
+   "ingredients": [
+    {
+     "id": "chou-fleur",
+     "quantite": 700,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "lait-demi-ecreme",
+     "quantite": 300,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "farine",
+     "quantite": 20,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "beurre",
+     "quantite": 10,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "emmental-rape",
+     "quantite": 40,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "jambon-blanc",
+     "quantite": 80,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Fais cuire le chou-fleur en bouquets 10 min à l'eau salée et égoutte-le.",
+    "Prépare une béchamel légère : fais fondre le beurre, ajoute la farine, puis le lait en fouettant jusqu'à ce qu'elle épaississe.",
+    "Préchauffe le four à 200 °C. Mets le chou-fleur et le jambon en dés dans un plat, nappe de béchamel et parsème de fromage.",
+    "Enfourne 20 min."
+   ],
+   "nutrition_portion": {
+    "kcal": 352,
+    "proteines_g": 26.6,
+    "glucides_g": 22.7,
+    "sucres_g": 14.0,
+    "lipides_g": 15.9,
+    "fibres_g": 8.1,
+    "sel_g": 1.56
+   },
+   "tags": [
+    "gratin",
+    "légumes"
+   ],
+   "cout_portion_eur": 2.08,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "poireaux-vinaigrette",
+   "nom": "Poireaux vinaigrette",
+   "emoji": "🥬",
+   "categorie": "leger",
+   "type": "entree",
+   "portions": 2,
+   "temps_preparation": 10,
+   "temps_cuisson": 15,
+   "temps_total": 25,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "poireau",
+     "quantite": 400,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oeuf",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "moutarde",
+     "quantite": 10,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 15,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "vinaigre",
+     "quantite": 10,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "persil",
+     "quantite": 3,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Fais cuire les poireaux coupés en tronçons 12 à 15 min à l'eau salée, et l'œuf 10 min.",
+    "Égoutte bien les poireaux.",
+    "Prépare la vinaigrette avec la moutarde, le vinaigre, l'huile et le sel, verse-la sur les poireaux et ajoute l'œuf émietté et le persil."
+   ],
+   "nutrition_portion": {
+    "kcal": 167,
+    "proteines_g": 6.6,
+    "glucides_g": 9.4,
+    "sucres_g": 7.9,
+    "lipides_g": 10.5,
+    "fibres_g": 3.7,
+    "sel_g": 0.99
+   },
+   "tags": [
+    "bistrot",
+    "légumes"
+   ],
+   "cout_portion_eur": 0.88,
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "hiver",
+    "printemps"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "lasagnes-boeuf",
+   "nom": "Lasagnes à la bolognaise",
+   "emoji": "🍝",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 4,
+   "temps_preparation": 30,
+   "temps_cuisson": 60,
+   "temps_total": 90,
+   "difficulte": 2,
+   "equipement": [
+    "plaques",
+    "four"
+   ],
+   "ingredients": [
+    {
+     "id": "pates",
+     "quantite": 250,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "steak-hache-15",
+     "quantite": 500,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "tomates-pelees",
+     "quantite": 800,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "ail",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "herbes-provence",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "lait-demi-ecreme",
+     "quantite": 500,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "farine",
+     "quantite": 40,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "beurre",
+     "quantite": 30,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "emmental-rape",
+     "quantite": 80,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 3,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Fais la bolognaise : fais revenir l'oignon et l'ail, ajoute la viande, puis les tomates, les herbes et le sel. Laisse mijoter 20 min.",
+    "Fais la béchamel : beurre fondu, farine, puis lait en fouettant jusqu'à ce qu'elle épaississe.",
+    "Préchauffe le four à 180 °C. Dans un plat, alterne bolognaise, feuilles de lasagne et béchamel, sur 3 couches.",
+    "Termine par la béchamel et le fromage, et enfourne 40 min."
+   ],
+   "nutrition_portion": {
+    "kcal": 778,
+    "proteines_g": 45.8,
+    "glucides_g": 68.0,
+    "sucres_g": 14.5,
+    "lipides_g": 34.2,
+    "fibres_g": 6.7,
+    "sel_g": 1.2
+   },
+   "tags": [
+    "gratin",
+    "bœuf"
+   ],
+   "cout_portion_eur": 2.4,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "couscous-poulet",
+   "nom": "Couscous au poulet et légumes",
+   "emoji": "🍲",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 4,
+   "temps_preparation": 20,
+   "temps_cuisson": 50,
+   "temps_total": 70,
+   "difficulte": 2,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "haut-cuisse-poulet",
+     "quantite": 700,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "semoule",
+     "quantite": 300,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "pois-chiches",
+     "quantite": 250,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "carotte",
+     "quantite": 3,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "courgette",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "navet",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "tomates-pelees",
+     "quantite": 400,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "cumin",
+     "quantite": 4,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "paprika",
+     "quantite": 3,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 20,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "bouillon-cube",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Fais dorer le poulet en morceaux dans l'huile avec l'oignon, le cumin et le paprika.",
+    "Ajoute les carottes, les navets, les tomates, le cube et 1 litre d'eau. Laisse mijoter 30 min.",
+    "Ajoute les courgettes et les pois chiches, prolonge 15 min.",
+    "Prépare la semoule avec 300 ml d'eau bouillante salée, couvre 5 min et égraine. Sers avec le bouillon."
+   ],
+   "nutrition_portion": {
+    "kcal": 701,
+    "proteines_g": 52.4,
+    "glucides_g": 78.9,
+    "sucres_g": 15.5,
+    "lipides_g": 15.9,
+    "fibres_g": 14.3,
+    "sel_g": 2.72
+   },
+   "tags": [
+    "poulet",
+    "oriental"
+   ],
+   "cout_portion_eur": 3.02,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "poulet-basquaise",
+   "nom": "Poulet basquaise et riz",
+   "emoji": "🫑",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 15,
+   "temps_cuisson": 40,
+   "temps_total": 55,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "haut-cuisse-poulet",
+     "quantite": 400,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "poivron",
+     "quantite": 3,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "tomates-pelees",
+     "quantite": 400,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "ail",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "paprika",
+     "quantite": 3,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 15,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "riz-basmati",
+     "quantite": 150,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Fais dorer le poulet dans l'huile, puis réserve.",
+    "Fais revenir l'oignon, l'ail et les poivrons en lanières 10 min.",
+    "Remets le poulet avec les tomates, le paprika et le sel, couvre et laisse mijoter 25 min.",
+    "Fais cuire le riz et sers ensemble."
+   ],
+   "nutrition_portion": {
+    "kcal": 681,
+    "proteines_g": 49.1,
+    "glucides_g": 77.3,
+    "sucres_g": 11.1,
+    "lipides_g": 17.2,
+    "fibres_g": 9.6,
+    "sel_g": 1.63
+   },
+   "tags": [
+    "poulet",
+    "mijoté"
+   ],
+   "cout_portion_eur": 4.0,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "ete",
+    "automne"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "croque-monsieur-airfryer",
+   "nom": "Croque-monsieur à l'airfryer",
+   "emoji": "🥪",
+   "categorie": "equilibre",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 5,
+   "temps_cuisson": 8,
+   "temps_total": 13,
+   "difficulte": 1,
+   "equipement": [
+    "airfryer"
+   ],
+   "ingredients": [
+    {
+     "id": "pain-de-mie",
+     "quantite": 8,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "jambon-blanc",
+     "quantite": 120,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "emmental-rape",
+     "quantite": 80,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "beurre",
+     "quantite": 10,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "salade",
+     "quantite": 80,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    }
+   ],
+   "etapes": [
+    "Beurre légèrement l'extérieur des tranches de pain.",
+    "Garnis 4 tranches de jambon et de fromage, puis couvre avec les 4 autres.",
+    "Fais cuire 7 à 8 min à 190 °C dans l'airfryer, en les retournant à mi-cuisson. Sers avec la salade."
+   ],
+   "nutrition_portion": {
+    "kcal": 516,
+    "proteines_g": 31.5,
+    "glucides_g": 43.0,
+    "sucres_g": 6.4,
+    "lipides_g": 21.3,
+    "fibres_g": 7.8,
+    "sel_g": 2.47
+   },
+   "tags": [
+    "rapide",
+    "jambon"
+   ],
+   "cout_portion_eur": 2.07,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "poke-bowl-saumon",
+   "nom": "Poke bowl au saumon",
+   "emoji": "🍣",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 20,
+   "temps_cuisson": 15,
+   "temps_total": 35,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "saumon",
+     "quantite": 250,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "riz-basmati",
+     "quantite": 150,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "avocat",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "concombre",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "carotte",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "mais",
+     "quantite": 60,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sauce-soja",
+     "quantite": 25,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "citron",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "radis",
+     "quantite": 50,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    }
+   ],
+   "etapes": [
+    "Fais cuire le riz et laisse-le tiédir.",
+    "Coupe le saumon en cubes (saumon très frais, ou saisis-le 2 min à la poêle si tu préfères cuit) et fais-le mariner 10 min dans la sauce soja et le citron.",
+    "Coupe l'avocat, le concombre et les radis, râpe la carotte.",
+    "Répartis le riz dans deux bols et dispose le saumon et les crudités par-dessus."
+   ],
+   "nutrition_portion": {
+    "kcal": 727,
+    "proteines_g": 35.0,
+    "glucides_g": 69.9,
+    "sucres_g": 5.2,
+    "lipides_g": 32.0,
+    "fibres_g": 6.8,
+    "sel_g": 2.29
+   },
+   "tags": [
+    "bowl",
+    "poisson"
+   ],
+   "cout_portion_eur": 4.62,
+   "prix": 3,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "fajitas-boeuf",
+   "nom": "Fajitas de bœuf aux poivrons",
+   "emoji": "🌮",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 15,
+   "temps_cuisson": 12,
+   "temps_total": 27,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "bavette",
+     "quantite": 350,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "tortilla-ble",
+     "quantite": 4,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "poivron",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "cumin",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "paprika",
+     "quantite": 3,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "citron",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "fromage-blanc-0",
+     "quantite": 100,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 10,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "sel",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Coupe la bavette en fines lanières et assaisonne-la de cumin, de paprika, de sel et de citron.",
+    "Fais sauter les poivrons et l'oignon en lanières 6 min dans l'huile à feu vif, puis réserve.",
+    "Saisis la viande 2 à 3 min et remets les légumes.",
+    "Chauffe les tortillas, garnis-les et ajoute une cuillère de fromage blanc."
+   ],
+   "nutrition_portion": {
+    "kcal": 620,
+    "proteines_g": 48.0,
+    "glucides_g": 53.8,
+    "sucres_g": 8.4,
+    "lipides_g": 21.7,
+    "fibres_g": 6.1,
+    "sel_g": 2.39
+   },
+   "tags": [
+    "tex-mex",
+    "bœuf"
+   ],
+   "cout_portion_eur": 5.89,
+   "prix": 3,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "saumon-teriyaki-airfryer",
+   "nom": "Saumon façon teriyaki à l'airfryer, riz et brocoli",
+   "emoji": "🐟",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 10,
+   "temps_cuisson": 15,
+   "temps_total": 25,
+   "difficulte": 1,
+   "equipement": [
+    "airfryer",
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "saumon",
+     "quantite": 300,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sauce-soja",
+     "quantite": 30,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "miel",
+     "quantite": 15,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "gingembre",
+     "quantite": 5,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "riz-basmati",
+     "quantite": 150,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "brocoli",
+     "quantite": 300,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    }
+   ],
+   "etapes": [
+    "Mélange la sauce soja, le miel et le gingembre râpé, et badigeonnes-en le saumon.",
+    "Fais cuire le riz, et le brocoli 6 min à l'eau ou à la vapeur.",
+    "Fais cuire le saumon 9 à 10 min à 190 °C dans l'airfryer, en le badigeonnant encore à mi-cuisson."
+   ],
+   "nutrition_portion": {
+    "kcal": 633,
+    "proteines_g": 41.7,
+    "glucides_g": 68.6,
+    "sucres_g": 8.7,
+    "lipides_g": 19.6,
+    "fibres_g": 4.9,
+    "sel_g": 2.54
+   },
+   "tags": [
+    "poisson",
+    "asiatique"
+   ],
+   "cout_portion_eur": 4.8,
+   "prix": 3,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "poulet-pane-airfryer",
+   "nom": "Poulet pané croustillant à l'airfryer et frites",
+   "emoji": "🍗",
+   "categorie": "proteine",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 15,
+   "temps_cuisson": 25,
+   "temps_total": 40,
+   "difficulte": 1,
+   "equipement": [
+    "airfryer"
+   ],
+   "ingredients": [
+    {
+     "id": "blanc-poulet",
+     "quantite": 350,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "chapelure",
+     "quantite": 50,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oeuf",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "farine",
+     "quantite": 20,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "paprika",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "pomme-de-terre",
+     "quantite": 500,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 15,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "salade",
+     "quantite": 80,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Coupe les pommes de terre en frites, mélange-les avec 10 ml d'huile et du sel, et fais-les cuire 18 min à 200 °C dans l'airfryer.",
+    "Coupe le poulet en aiguillettes. Passe-les dans la farine, puis dans l'œuf battu, puis dans la chapelure mélangée au paprika.",
+    "Arrose avec le reste d'huile et fais-les cuire 10 à 12 min à 200 °C en les retournant. Sers avec la salade."
+   ],
+   "nutrition_portion": {
+    "kcal": 624,
+    "proteines_g": 53.3,
+    "glucides_g": 66.9,
+    "sucres_g": 3.6,
+    "lipides_g": 12.9,
+    "fibres_g": 8.0,
+    "sel_g": 1.44
+   },
+   "tags": [
+    "poulet",
+    "croustillant"
+   ],
+   "cout_portion_eur": 3.26,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "falafels-airfryer",
+   "nom": "Falafels à l'airfryer, sauce yaourt",
+   "emoji": "🧆",
+   "categorie": "equilibre",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 20,
+   "temps_cuisson": 15,
+   "temps_total": 35,
+   "difficulte": 2,
+   "equipement": [
+    "airfryer",
+    "mixeur"
+   ],
+   "ingredients": [
+    {
+     "id": "pois-chiches",
+     "quantite": 400,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oignon",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "ail",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "persil",
+     "quantite": 15,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "cumin",
+     "quantite": 3,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "farine",
+     "quantite": 30,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 10,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "yaourt-grec",
+     "quantite": 120,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "tortilla-ble",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "salade",
+     "quantite": 60,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "tomate",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Mixe les pois chiches bien égouttés avec l'oignon, l'ail, le persil, le cumin, la farine et le sel, sans en faire une purée.",
+    "Forme 14 petites galettes et badigeonne-les d'huile.",
+    "Fais-les cuire 12 à 14 min à 190 °C dans l'airfryer en les retournant.",
+    "Sers dans les tortillas avec la salade, la tomate et le yaourt."
+   ],
+   "nutrition_portion": {
+    "kcal": 567,
+    "proteines_g": 21.7,
+    "glucides_g": 69.9,
+    "sucres_g": 7.3,
+    "lipides_g": 18.6,
+    "fibres_g": 14.7,
+    "sel_g": 2.76
+   },
+   "tags": [
+    "végétarien",
+    "oriental"
+   ],
+   "cout_portion_eur": 1.76,
+   "prix": 1,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "pizza-maison",
+   "nom": "Pizza maison jambon champignons",
+   "emoji": "🍕",
+   "categorie": "equilibre",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 15,
+   "temps_cuisson": 15,
+   "temps_total": 30,
+   "difficulte": 1,
+   "equipement": [
+    "four"
+   ],
+   "ingredients": [
+    {
+     "id": "pate-pizza",
+     "quantite": 260,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "tomates-pelees",
+     "quantite": 150,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "mozzarella",
+     "quantite": 125,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "jambon-blanc",
+     "quantite": 80,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "champignons",
+     "quantite": 100,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "herbes-provence",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 5,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Préchauffe le four à 240 °C.",
+    "Étale la pâte, couvre de tomates écrasées et d'herbes.",
+    "Ajoute le jambon, les champignons émincés et la mozzarella, puis un filet d'huile.",
+    "Enfourne 12 à 15 min."
+   ],
+   "nutrition_portion": {
+    "kcal": 548,
+    "proteines_g": 29.6,
+    "glucides_g": 61.6,
+    "sucres_g": 5.2,
+    "lipides_g": 19.4,
+    "fibres_g": 5.0,
+    "sel_g": 2.89
+   },
+   "tags": [
+    "pizza",
+    "soirée"
+   ],
+   "cout_portion_eur": 2.25,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "salade-cesar-legere",
+   "nom": "Salade César légère",
+   "emoji": "🥗",
+   "categorie": "leger",
+   "type": "plat",
+   "portions": 2,
+   "temps_preparation": 15,
+   "temps_cuisson": 10,
+   "temps_total": 25,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "blanc-poulet",
+     "quantite": 250,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "romaine",
+     "quantite": 200,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "parmesan",
+     "quantite": 20,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "baguette",
+     "quantite": 40,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "yaourt-grec",
+     "quantite": 60,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "citron",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "moutarde",
+     "quantite": 5,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "ail",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 5,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Fais griller le poulet 8 à 10 min avec l'huile, puis coupe-le en lamelles.",
+    "Coupe le pain en cubes et fais-les dorer à sec dans la poêle.",
+    "Mélange le yaourt, le citron, la moutarde, l'ail écrasé et le sel pour la sauce.",
+    "Mélange la romaine avec la sauce, puis ajoute le poulet, les croûtons et les copeaux de parmesan."
+   ],
+   "nutrition_portion": {
+    "kcal": 313,
+    "proteines_g": 36.4,
+    "glucides_g": 14.8,
+    "sucres_g": 2.9,
+    "lipides_g": 10.6,
+    "fibres_g": 2.8,
+    "sel_g": 1.24
+   },
+   "tags": [
+    "poulet",
+    "salade"
+   ],
+   "cout_portion_eur": 2.62,
+   "prix": 2,
+   "moment": "repas",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "overnight-oats",
+   "nom": "Overnight oats aux fruits rouges",
+   "emoji": "🫙",
+   "categorie": "equilibre",
+   "type": "petit_dej",
+   "portions": 2,
+   "temps_preparation": 5,
+   "temps_cuisson": 0,
+   "temps_total": 5,
+   "difficulte": 1,
+   "equipement": [],
+   "ingredients": [
+    {
+     "id": "flocons-avoine",
+     "quantite": 80,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "lait-demi-ecreme",
+     "quantite": 200,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "yaourt-nature",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "framboises",
+     "quantite": 120,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "miel",
+     "quantite": 10,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    }
+   ],
+   "etapes": [
+    "La veille, mélange les flocons, le lait et les yaourts dans deux bocaux.",
+    "Ferme et laisse une nuit au frigo.",
+    "Le matin, ajoute les fruits rouges et le miel."
+   ],
+   "nutrition_portion": {
+    "kcal": 304,
+    "proteines_g": 13.3,
+    "glucides_g": 41.1,
+    "sucres_g": 17.8,
+    "lipides_g": 7.3,
+    "fibres_g": 7.1,
+    "sel_g": 0.22
+   },
+   "tags": [
+    "à préparer la veille",
+    "avoine"
+   ],
+   "cout_portion_eur": 1.1,
+   "prix": 1,
+   "moment": "petit_dej",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "oeufs-cocotte-micro-ondes",
+   "nom": "Œufs cocotte aux épinards",
+   "emoji": "🥚",
+   "categorie": "leger",
+   "type": "petit_dej",
+   "portions": 2,
+   "temps_preparation": 5,
+   "temps_cuisson": 3,
+   "temps_total": 8,
+   "difficulte": 1,
+   "equipement": [
+    "micro_ondes"
+   ],
+   "ingredients": [
+    {
+     "id": "oeuf",
+     "quantite": 4,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "epinards",
+     "quantite": 100,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "creme-legere",
+     "quantite": 30,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "pain-complet",
+     "quantite": 60,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 0.5,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Décongèle les épinards 1 min au micro-ondes et répartis-les dans 4 ramequins.",
+    "Casse un œuf dans chacun, ajoute un peu de crème et de sel. Pique le jaune une fois avec un cure-dent.",
+    "Cuis 45 s à 1 min par ramequin au micro-ondes (800 W), jusqu'à ce que le blanc soit pris. Sers avec le pain grillé."
+   ],
+   "nutrition_portion": {
+    "kcal": 250,
+    "proteines_g": 17.5,
+    "glucides_g": 13.6,
+    "sucres_g": 1.8,
+    "lipides_g": 13.0,
+    "fibres_g": 3.7,
+    "sel_g": 1.0
+   },
+   "tags": [
+    "œufs",
+    "express"
+   ],
+   "cout_portion_eur": 0.96,
+   "prix": 1,
+   "moment": "petit_dej",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "pain-perdu",
+   "nom": "Pain perdu",
+   "emoji": "🍞",
+   "categorie": "equilibre",
+   "type": "petit_dej",
+   "portions": 2,
+   "temps_preparation": 5,
+   "temps_cuisson": 8,
+   "temps_total": 13,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "pain-brioche",
+     "quantite": 4,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "oeuf",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "lait-demi-ecreme",
+     "quantite": 150,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sucre",
+     "quantite": 15,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "beurre",
+     "quantite": 10,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "cannelle",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Bats les œufs avec le lait, le sucre et la cannelle.",
+    "Trempe les tranches de pain des deux côtés.",
+    "Fais-les dorer 2 min par face dans le beurre."
+   ],
+   "nutrition_portion": {
+    "kcal": 363,
+    "proteines_g": 13.8,
+    "glucides_g": 42.4,
+    "sucres_g": 17.6,
+    "lipides_g": 14.6,
+    "fibres_g": 2.1,
+    "sel_g": 0.9
+   },
+   "tags": [
+    "sucré",
+    "anti-gaspi"
+   ],
+   "cout_portion_eur": 0.76,
+   "prix": 1,
+   "moment": "petit_dej",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "smoothie-bowl-fruits-rouges",
+   "nom": "Smoothie bowl aux fruits rouges",
+   "emoji": "🍓",
+   "categorie": "leger",
+   "type": "petit_dej",
+   "portions": 2,
+   "temps_preparation": 5,
+   "temps_cuisson": 0,
+   "temps_total": 5,
+   "difficulte": 1,
+   "equipement": [
+    "mixeur"
+   ],
+   "ingredients": [
+    {
+     "id": "framboises",
+     "quantite": 200,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "banane",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "fromage-blanc-0",
+     "quantite": 200,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "flocons-avoine",
+     "quantite": 30,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    }
+   ],
+   "etapes": [
+    "Mixe les framboises surgelées, la banane et le fromage blanc jusqu'à obtenir une crème épaisse.",
+    "Verse dans deux bols et parsème de flocons."
+   ],
+   "nutrition_portion": {
+    "kcal": 204,
+    "proteines_g": 10.8,
+    "glucides_g": 30.5,
+    "sucres_g": 18.2,
+    "lipides_g": 2.0,
+    "fibres_g": 7.6,
+    "sel_g": 0.09
+   },
+   "tags": [
+    "fruit",
+    "frais"
+   ],
+   "cout_portion_eur": 1.46,
+   "prix": 1,
+   "moment": "petit_dej",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "tartines-oeuf-saumon",
+   "nom": "Tartines œuf brouillé et saumon fumé",
+   "emoji": "🍳",
+   "categorie": "proteine",
+   "type": "petit_dej",
+   "portions": 2,
+   "temps_preparation": 5,
+   "temps_cuisson": 5,
+   "temps_total": 10,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "oeuf",
+     "quantite": 4,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "saumon-fume",
+     "quantite": 80,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "pain-complet",
+     "quantite": 100,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "fromage-frais",
+     "quantite": 40,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "beurre",
+     "quantite": 5,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    }
+   ],
+   "etapes": [
+    "Fais griller le pain et tartine-le de fromage frais.",
+    "Brouille les œufs doucement dans le beurre.",
+    "Dispose les œufs et le saumon fumé sur les tartines (pas besoin de sel)."
+   ],
+   "nutrition_portion": {
+    "kcal": 376,
+    "proteines_g": 28.2,
+    "glucides_g": 21.8,
+    "sucres_g": 2.3,
+    "lipides_g": 18.5,
+    "fibres_g": 3.8,
+    "sel_g": 2.22
+   },
+   "tags": [
+    "brunch",
+    "protéiné"
+   ],
+   "cout_portion_eur": 2.85,
+   "prix": 2,
+   "moment": "petit_dej",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": [
+    "nouvel_an"
+   ]
+  },
+  {
+   "id": "smoothie-proteine-banane",
+   "nom": "Smoothie protéiné banane et cacahuète",
+   "emoji": "🥤",
+   "categorie": "proteine",
+   "type": "collation",
+   "portions": 1,
+   "temps_preparation": 5,
+   "temps_cuisson": 0,
+   "temps_total": 5,
+   "difficulte": 1,
+   "equipement": [
+    "mixeur"
+   ],
+   "ingredients": [
+    {
+     "id": "banane",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "lait-demi-ecreme",
+     "quantite": 200,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "fromage-blanc-0",
+     "quantite": 150,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "flocons-avoine",
+     "quantite": 20,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "beurre-cacahuete",
+     "quantite": 10,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    }
+   ],
+   "etapes": [
+    "Mets tout dans le blender.",
+    "Mixe 1 min et bois bien frais."
+   ],
+   "nutrition_portion": {
+    "kcal": 414,
+    "proteines_g": 23.7,
+    "glucides_g": 53.5,
+    "sucres_g": 35.0,
+    "lipides_g": 9.9,
+    "fibres_g": 6.0,
+    "sel_g": 0.42
+   },
+   "tags": [
+    "après le sport",
+    "protéiné"
+   ],
+   "cout_portion_eur": 1.05,
+   "prix": 1,
+   "moment": "collation",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "energy-balls",
+   "nom": "Energy balls avoine, dattes et cacahuète",
+   "emoji": "🟤",
+   "categorie": "equilibre",
+   "type": "collation",
+   "portions": 8,
+   "temps_preparation": 15,
+   "temps_cuisson": 0,
+   "temps_total": 15,
+   "difficulte": 1,
+   "equipement": [
+    "mixeur"
+   ],
+   "ingredients": [
+    {
+     "id": "flocons-avoine",
+     "quantite": 100,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "dattes",
+     "quantite": 100,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "beurre-cacahuete",
+     "quantite": 60,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "chocolat-noir",
+     "quantite": 30,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "miel",
+     "quantite": 10,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    }
+   ],
+   "etapes": [
+    "Mixe les dattes et le beurre de cacahuète avec le miel.",
+    "Ajoute les flocons et le chocolat haché, puis mélange.",
+    "Forme 16 boules et garde-les au frais jusqu'à une semaine (2 boules par portion)."
+   ],
+   "nutrition_portion": {
+    "kcal": 154,
+    "proteines_g": 3.4,
+    "glucides_g": 19.6,
+    "sucres_g": 11.8,
+    "lipides_g": 6.0,
+    "fibres_g": 3.0,
+    "sel_g": 0.1
+   },
+   "tags": [
+    "à emporter",
+    "sans cuisson"
+   ],
+   "cout_portion_eur": 0.24,
+   "prix": 1,
+   "moment": "collation",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "pois-chiches-grilles-airfryer",
+   "nom": "Pois chiches croustillants à l'airfryer",
+   "emoji": "🫘",
+   "categorie": "equilibre",
+   "type": "collation",
+   "portions": 2,
+   "temps_preparation": 5,
+   "temps_cuisson": 15,
+   "temps_total": 20,
+   "difficulte": 1,
+   "equipement": [
+    "airfryer"
+   ],
+   "ingredients": [
+    {
+     "id": "pois-chiches",
+     "quantite": 250,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 5,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "paprika",
+     "quantite": 2,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "cumin",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Égoutte, rince et sèche bien les pois chiches.",
+    "Mélange-les avec l'huile, les épices et le sel.",
+    "Fais-les cuire 14 à 16 min à 200 °C dans l'airfryer en secouant 2 fois. Ils durcissent en refroidissant."
+   ],
+   "nutrition_portion": {
+    "kcal": 178,
+    "proteines_g": 8.7,
+    "glucides_g": 19.1,
+    "sucres_g": 0.7,
+    "lipides_g": 5.9,
+    "fibres_g": 7.2,
+    "sel_g": 1.17
+   },
+   "tags": [
+    "apéritif",
+    "croustillant"
+   ],
+   "cout_portion_eur": 0.39,
+   "prix": 1,
+   "moment": "collation",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "houmous-batonnets",
+   "nom": "Houmous et bâtonnets de légumes",
+   "emoji": "🥕",
+   "categorie": "leger",
+   "type": "collation",
+   "portions": 4,
+   "temps_preparation": 10,
+   "temps_cuisson": 0,
+   "temps_total": 10,
+   "difficulte": 1,
+   "equipement": [
+    "mixeur"
+   ],
+   "ingredients": [
+    {
+     "id": "pois-chiches",
+     "quantite": 250,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "tahin",
+     "quantite": 30,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "citron",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "ail",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "huile-olive",
+     "quantite": 10,
+     "unite": "ml",
+     "optionnel": false,
+     "basique": true
+    },
+    {
+     "id": "carotte",
+     "quantite": 3,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "concombre",
+     "quantite": 0.5,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Mixe les pois chiches avec le tahin, le citron, l'ail, l'huile, le sel et 3 à 4 cuillères d'eau, jusqu'à ce que ce soit bien crémeux.",
+    "Coupe les carottes et le concombre en bâtonnets pour tremper."
+   ],
+   "nutrition_portion": {
+    "kcal": 177,
+    "proteines_g": 6.5,
+    "glucides_g": 15.8,
+    "sucres_g": 4.9,
+    "lipides_g": 8.0,
+    "fibres_g": 6.4,
+    "sel_g": 0.69
+   },
+   "tags": [
+    "apéritif",
+    "végétarien"
+   ],
+   "cout_portion_eur": 0.64,
+   "prix": 1,
+   "moment": "collation",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "fromage-blanc-noix-miel",
+   "nom": "Fromage blanc, noix et miel",
+   "emoji": "🍯",
+   "categorie": "proteine",
+   "type": "collation",
+   "portions": 1,
+   "temps_preparation": 2,
+   "temps_cuisson": 0,
+   "temps_total": 2,
+   "difficulte": 1,
+   "equipement": [],
+   "ingredients": [
+    {
+     "id": "fromage-blanc-0",
+     "quantite": 250,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "noix",
+     "quantite": 20,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "miel",
+     "quantite": 10,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    }
+   ],
+   "etapes": [
+    "Verse le fromage blanc dans un bol.",
+    "Ajoute les noix concassées et le miel."
+   ],
+   "nutrition_portion": {
+    "kcal": 296,
+    "proteines_g": 21.1,
+    "glucides_g": 20.1,
+    "sucres_g": 16.9,
+    "lipides_g": 13.5,
+    "fibres_g": 1.4,
+    "sel_g": 0.23
+   },
+   "tags": [
+    "protéiné",
+    "express"
+   ],
+   "cout_portion_eur": 1.27,
+   "prix": 1,
+   "moment": "collation",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "compote-pommes",
+   "nom": "Compote de pommes maison sans sucre ajouté",
+   "emoji": "🍏",
+   "categorie": "leger",
+   "type": "collation",
+   "portions": 4,
+   "temps_preparation": 10,
+   "temps_cuisson": 15,
+   "temps_total": 25,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "pomme",
+     "quantite": 6,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "cannelle",
+     "quantite": 1,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Épluche et coupe les pommes en morceaux.",
+    "Fais-les cuire 15 min à couvert avec 4 cuillères d'eau et la cannelle.",
+    "Écrase à la fourchette ou mixe. Se garde 4 jours au frais."
+   ],
+   "nutrition_portion": {
+    "kcal": 122,
+    "proteines_g": 0.6,
+    "glucides_g": 26.2,
+    "sucres_g": 23.9,
+    "lipides_g": 0.6,
+    "fibres_g": 3.3,
+    "sel_g": 0.01
+   },
+   "tags": [
+    "fruit",
+    "goûter"
+   ],
+   "cout_portion_eur": 0.61,
+   "prix": 1,
+   "moment": "collation",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
+  },
+  {
+   "id": "oeufs-durs-crudites",
+   "nom": "Œufs durs et crudités",
+   "emoji": "🥚",
+   "categorie": "proteine",
+   "type": "collation",
+   "portions": 1,
+   "temps_preparation": 5,
+   "temps_cuisson": 10,
+   "temps_total": 15,
+   "difficulte": 1,
+   "equipement": [
+    "plaques"
+   ],
+   "ingredients": [
+    {
+     "id": "oeuf",
+     "quantite": 2,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "tomate",
+     "quantite": 1,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "concombre",
+     "quantite": 0.3,
+     "unite": "piece",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "radis",
+     "quantite": 40,
+     "unite": "g",
+     "optionnel": false,
+     "basique": false
+    },
+    {
+     "id": "sel",
+     "quantite": 0.5,
+     "unite": "g",
+     "optionnel": false,
+     "basique": true
+    }
+   ],
+   "etapes": [
+    "Fais cuire les œufs 10 min dans l'eau bouillante, puis refroidis-les.",
+    "Coupe la tomate, le concombre et les radis.",
+    "Emporte le tout dans une boîte avec une pincée de sel."
+   ],
+   "nutrition_portion": {
+    "kcal": 181,
+    "proteines_g": 14.4,
+    "glucides_g": 7.4,
+    "sucres_g": 5.6,
+    "lipides_g": 9.9,
+    "fibres_g": 2.2,
+    "sel_g": 0.83
+   },
+   "tags": [
+    "protéiné",
+    "à emporter"
+   ],
+   "cout_portion_eur": 1.46,
+   "prix": 1,
+   "moment": "collation",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "evenements": []
   }
  ]
 }
