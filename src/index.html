@@ -368,6 +368,15 @@ mark{background:var(--orange-clair);color:inherit;border-radius:4px;padding:0 1p
 .lien-raz{grid-column:1/-1;justify-self:center;border:0;background:none;color:var(--bouton);font-weight:800;
   text-decoration:underline;padding:6px;cursor:pointer}
 @keyframes deplie{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* Rubriques repliables de la page Idées */
+.rubrique>summary{list-style:none;display:flex;margin:12px 0 8px;align-items:center;gap:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rubrique>summary::-webkit-details-marker{display:none}
+.rubrique>summary .titre-sec{flex:1;min-width:0}
+.rubrique>summary .compte{font-family:inherit;font-size:13px;font-weight:900;background:rgba(255,255,255,.75);border-radius:999px;
+  min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px}
+.rubrique[open]>summary .chevron{transform:rotate(180deg)}
+.rubrique:not([open])>summary{margin-bottom:4px}
+.rubrique[open]>summary~*{animation:deplie .2s ease-out}
 /* Carte « Aujourd'hui » repliable */
 .carte-jour summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer}
 .carte-jour summary::-webkit-details-marker{display:none}
@@ -1708,11 +1717,22 @@ function evenementsDuMoment() {
   return Object.entries(defsEvenements()).filter(([k, ev]) => evenementEnCours(ev) && BASE.recettes.some(r => aEvenement(r, k)));
 }
 /** Petite rubrique mise en avant (4 plats max) : les plus faciles à faire avec le stock d'abord. */
-function rubrique(titre, classe, liste, lienFiltre) {
+/* ---------- Rubriques repliables de la page Idées (état ouvert/fermé mémorisé sur le téléphone) ---------- */
+const CLE_SECTIONS = "cheefme-sections";
+const SECTIONS_OUVERTES_DEFAUT = { ok: true, presque: true }; // les autres rubriques démarrent repliées
+let sectionsOuvertes = (() => { try { return JSON.parse(localStorage.getItem(CLE_SECTIONS)) || {}; } catch (e) { return {}; } })();
+const sectionOuverte = cle => cle in sectionsOuvertes ? sectionsOuvertes[cle] : !!SECTIONS_OUVERTES_DEFAUT[cle];
+/** Une rubrique en menu déroulant : en-tête (titre + nombre de plats) puis son contenu. */
+function section(cle, titre, classe, n, contenu) {
+  return `<details class="rubrique" data-sec="${esc(cle)}" ${sectionOuverte(cle) ? "open" : ""}>
+    <summary class="section-niveau ${classe}"><span class="titre-sec">${titre}</span>${n != null ? `<span class="compte">${n}</span>` : ""}<span class="chevron" aria-hidden="true">▾</span></summary>
+    ${contenu}</details>`;
+}
+function rubrique(titre, classe, liste, lienFiltre, cle) {
   if (!liste.length) return "";
   const tri = [...liste].sort((a, b) => ({ ok: 0, presque: 1, idee: 2 }[a.niveau] - { ok: 0, presque: 1, idee: 2 }[b.niveau]) || b.urgence - a.urgence || a.manquants.length - b.manquants.length);
-  return `<div class="section-niveau ${classe}">${titre} (${liste.length})</div>` + tri.slice(0, 4).map(a => carteRecette(a)).join("")
-    + (liste.length > 4 ? `<button class="btn mini" style="margin:-4px 0 12px" ${lienFiltre}>Voir les ${liste.length} plats</button>` : "");
+  return section(cle || titre, titre, classe, liste.length, tri.slice(0, 4).map(a => carteRecette(a)).join("")
+    + (liste.length > 4 ? `<button class="btn mini" style="margin:-4px 0 12px" ${lienFiltre}>Voir les ${liste.length} plats</button>` : ""));
 }
 
 /* ---------- « Pour finir ta journée » : plats adaptés à ce qu'il reste à manger ---------- */
@@ -1742,20 +1762,23 @@ function adequation(a, restes) {
   return { ecart, details, toutDansCible: details.every(d => d.dansCible) };
 }
 function sectionFinJournee(analyses) {
+  const c = contenuFinJournee(analyses);
+  return c ? section("fin", "🌙 Pour finir ta journée", "niv-presque", c.n || null, c.html) : "";
+}
+function contenuFinJournee(analyses) {
   const restes = restesDuJour();
   if (!restes.length) return "";
   const enCours = restes.filter(x => x.mange > 0);
   const resume = restes.map(x => `<b>${esc(x.p.emoji)} ${esc(x.p.nom || "")}</b> : ${x.kcal > 0 ? `il reste <b>${Math.round(x.kcal)} kcal</b>${x.proteines > 5 ? ` et ${Math.round(x.proteines)} g de protéines` : ""}` : "objectif atteint 🎉"}`).join("<br>");
-  let h = `<div class="section-niveau niv-presque">🌙 Pour finir ta journée</div>
-    <div class="carte" style="padding:10px 12px"><div style="font-size:14px">${resume}</div>
+  let h = `<div class="carte" style="padding:10px 12px"><div style="font-size:14px">${resume}</div>
     ${enCours.length ? "" : `<div class="petit" style="margin-top:4px">Rien de noté aujourd'hui : note tes repas avec « J'ai cuisiné » ou dans 📈 Consos pour des propositions plus justes.</div>`}</div>`;
   const aNourrir = restes.filter(x => x.kcal > 150);
-  if (!aNourrir.length) return h + `<p class="petit">Tout le monde a atteint son objectif du jour. Si tu as encore faim, vise un plat 🥗 léger.</p>`;
+  if (!aNourrir.length) return { n: 0, html: h + `<p class="petit">Tout le monde a atteint son objectif du jour. Si tu as encore faim, vise un plat 🥗 léger.</p>` };
   const notes = analyses.map(a => ({ a, ad: adequation(a, aNourrir) })).filter(x => x.ad)
     .sort((u, v) => v.ad.toutDansCible - u.ad.toutDansCible || u.ad.ecart - v.ad.ecart).slice(0, 4);
-  if (!notes.length) return h;
-  return h + notes.map(({ a, ad }) => carteRecette(a, `<div class="utilise">🎯 ${ad.details.map(d => `${esc(d.x.p.nom || d.x.p.emoji)} : ${Math.round(d.kcal)} kcal${d.prot ? ", " + Math.round(d.prot) + " g prot." : ""} ${d.dansCible ? "✓" : d.kcal > d.x.kcal ? "(un peu plus)" : "(un peu moins)"}`).join(" · ")}</div>`)).join("")
-    + `<p class="petit">Portions ajustées à chaque personne. Plats classés selon ce qu'il vous reste (à ±15 %), les protéines manquantes et ce que tu as en stock.</p>`;
+  if (!notes.length) return { n: 0, html: h };
+  return { n: notes.length, html: h + notes.map(({ a, ad }) => carteRecette(a, `<div class="utilise">🎯 ${ad.details.map(d => `${esc(d.x.p.nom || d.x.p.emoji)} : ${Math.round(d.kcal)} kcal${d.prot ? ", " + Math.round(d.prot) + " g prot." : ""} ${d.dansCible ? "✓" : d.kcal > d.x.kcal ? "(un peu plus)" : "(un peu moins)"}`).join(" · ")}</div>`)).join("")
+    + `<p class="petit">Portions ajustées à chaque personne. Plats classés selon ce qu'il vous reste (à ±15 %), les protéines manquantes et ce que tu as en stock.</p>` };
 }
 /** Illustration du plat (emoji dessiné). */
 function visuel(r) {
@@ -1861,14 +1884,12 @@ function vueIdees() {
   if (!analyses.length) return h + `<div class="carte vide">Aucune recette ne correspond à tes réglages.<br>Essaie le mode week-end ou ajoute de l'équipement dans ⚙️ Réglages.</div>`;
   // Mises en avant automatiques (seulement quand aucun filtre saison/événement n'est choisi)
   if (!filtres.evenement) for (const [k, ev] of evenementsDuMoment())
-    h += rubrique(`${esc(ev.emoji || "🎉")} Spécial ${esc(ev.nom)}`, "niv-idee", analyses.filter(a => aEvenement(a.r, k)), `data-action="filtre" data-filtre="evenement" data-valeur="${esc(k)}"`);
+    h += rubrique(`${esc(ev.emoji || "🎉")} Spécial ${esc(ev.nom)}`, "niv-idee", analyses.filter(a => aEvenement(a.r, k)), `data-action="filtre" data-filtre="evenement" data-valeur="${esc(k)}"`, "ev-" + k);
   h += sectionFinJournee(analyses);
-  if (!filtres.saison) { const sa = saisonDu(); h += rubrique(`${SAISONS[sa]} : plats de saison`, "niv-ok", analyses.filter(a => deSaison(a.r, sa)), `data-action="filtre" data-filtre="saison" data-valeur="${sa}"`); }
-  h += `<div class="section-niveau niv-ok">✅ Tout de suite (${ok.length})</div>`;
-  h += ok.length ? ok.map(carteRecette).join("") : `<div class="petit" style="margin-bottom:10px">Rien de complet avec ton stock pour l'instant.${etat.inventaire.length ? "" : " Commence par remplir 🧺 Stock."}</div>`;
-  h += `<div class="section-niveau niv-presque">🟡 Avec 1 à 3 achats (${presque.length})</div>`;
-  h += presque.length ? presque.map(carteRecette).join("") : `<div class="petit" style="margin-bottom:10px">Aucune pour l'instant.</div>`;
-  h += `<div class="section-niveau niv-idee">⭐ Idées pour vous</div>` + idees.map(carteRecette).join("");
+  if (!filtres.saison) { const sa = saisonDu(); h += rubrique(`${SAISONS[sa]} : plats de saison`, "niv-ok", analyses.filter(a => deSaison(a.r, sa)), `data-action="filtre" data-filtre="saison" data-valeur="${sa}"`, "saison"); }
+  h += section("ok", "✅ Tout de suite", "niv-ok", ok.length, ok.length ? ok.map(carteRecette).join("") : `<div class="petit" style="margin-bottom:10px">Rien de complet avec ton stock pour l'instant.${etat.inventaire.length ? "" : " Commence par remplir 🧺 Stock."}</div>`);
+  h += section("presque", "🟡 Avec 1 à 3 achats", "niv-presque", presque.length, presque.length ? presque.map(carteRecette).join("") : `<div class="petit" style="margin-bottom:10px">Aucune pour l'instant.</div>`);
+  h += section("idees", "⭐ Idées pour vous", "niv-idee", idees.length, idees.map(carteRecette).join(""));
   h += `<p class="petit">${esc(BASE.avertissement || "Valeurs nutritionnelles estimées à partir de la table Ciqual de l'ANSES.")}</p>`;
   return h;
 }
@@ -2957,7 +2978,14 @@ document.addEventListener("click", async e => {
   }
 });
 // Carte « Aujourd'hui » : garder dépliée/repliée entre deux rafraîchissements (toggle ne remonte pas : capture)
-document.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("carte-jour")) jourOuvert = e.target.open; }, true);
+document.addEventListener("toggle", e => {
+  const d = e.target; if (!d.classList) return;
+  if (d.classList.contains("carte-jour")) jourOuvert = d.open;
+  else if (d.classList.contains("rubrique")) {
+    sectionsOuvertes[d.dataset.sec] = d.open;
+    try { localStorage.setItem(CLE_SECTIONS, JSON.stringify(sectionsOuvertes)); } catch (err) { }
+  }
+}, true);
 // Saisies (recherche, réglages, profils)
 document.addEventListener("input", e => {
   const el = e.target;
