@@ -263,6 +263,29 @@ table.nut td.nd{color:var(--gris);font-style:italic;font-size:12px}
 .resultats{font-size:12px;color:var(--gris);font-weight:700;margin:4px 2px 0}
 mark{background:var(--orange-clair);color:inherit;border-radius:4px;padding:0 1px}
 
+/* ---------- Menu / batch / favoris ---------- */
+.segment{display:flex;background:#F5EDE4;border-radius:16px;padding:4px;margin:6px 0 4px;gap:4px}
+.segment button{flex:1;border:0;background:none;border-radius:12px;padding:9px 6px;font-weight:800;color:var(--gris);cursor:pointer}
+.segment button.on{background:#fff;color:var(--encre);box-shadow:var(--ombre)}
+.jour-menu{padding:10px 12px}
+.jour-menu.aujourdhui{box-shadow:0 0 0 2.5px var(--orange),var(--ombre)}
+.jour-menu.passe{opacity:.55}
+.titre-jour{font-family:var(--titre);font-weight:800;font-size:18px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.creneau{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1.5px solid var(--trait)}
+.creneau .lib-c{flex:none;width:62px;font-size:13px;font-weight:800;color:var(--gris)}
+.creneau .plat-c{flex:1;min-width:0;cursor:pointer}
+.creneau .plat-c .nom{font-weight:800;line-height:1.2}
+.creneau.vide-c{justify-content:space-between}
+.creneau.fait .nom{text-decoration:line-through;color:var(--gris)}
+.creneau .croix{padding:4px}
+.avis-ligne{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+.avis-ligne .coeur{border:0;background:#F5EDE4;border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer;transition:transform .15s}
+.avis-ligne .coeur.on{background:var(--tomate-clair);transform:scale(1.08)}
+.etoiles{display:flex}
+.etoiles button{border:0;background:none;font-size:26px;line-height:1;padding:2px;color:#E4D8CB;cursor:pointer}
+.etoiles button.on{color:var(--orange)}
+.carte.rappel{background:var(--orange-clair);display:grid;gap:4px;font-size:14px}
+
 /* ---------- Courses ---------- */
 .article{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1.5px solid var(--trait)}
 .article:last-child{border-bottom:0}
@@ -424,7 +447,7 @@ mark{background:var(--orange-clair);color:inherit;border-radius:4px;padding:0 1p
    Tout est stocké localement (localStorage) sur le téléphone.
    ========================================================= */
 
-const VERSION_APPLI = "2.6.0";
+const VERSION_APPLI = "2.8.0";
 const CLE_DONNEES = "cheefme_donnees_v1";   // inventaire, courses, réglages
 const CLE_RECETTES = "cheefme_recettes_v1"; // dernière base de recettes téléchargée
 
@@ -787,10 +810,10 @@ function illustrationPlat(r) {
 /* ---------- Listes de référence ---------- */
 const CATEGORIES = {
   "fruits-legumes": "🥕 Fruits & légumes", "frais": "🥛 Frais", "viande-poisson": "🍗 Viande & poisson",
-  "epicerie": "🥫 Épicerie", "surgele": "🧊 Surgelé", "boissons": "🧃 Boissons", "autre": "📦 Autre"
+  "epicerie": "🥫 Épicerie", "surgele": "🧊 Surgelé", "boissons": "🧃 Boissons", "restes": "🍱 Plats maison", "autre": "📦 Autre"
 };
 const LIEUX = { frigo: "🧊 Frigo", congelateur: "❄️ Congélo", placard: "🗄️ Placard" };
-const UNITES = ["g", "kg", "ml", "cl", "L", "pièce", "paquet", "boîte", "pot", "botte"];
+const UNITES = ["g", "kg", "ml", "cl", "L", "pièce", "paquet", "boîte", "pot", "botte", "portion"];
 const RAYONS = {
   fruits_legumes: "🥕 Fruits & légumes", boucherie: "🥩 Boucherie", poissonnerie: "🐟 Poissonnerie",
   cremerie: "🧀 Crèmerie", boulangerie: "🥖 Boulangerie", epicerie: "🥫 Épicerie",
@@ -960,6 +983,10 @@ function etatParDefaut() {
       regime: "omnivore", exclus: [], allergies: [], joursAlerte: 3
     },
     inventaire: [], courses: [], historique: [], journal: {}, consos: [], poids: [],
+    avis: {},
+    recettesPerso: [], ingredientsPerso: {}, // module « Ma recette » (recettes-perso.js)                               // { idRecette: { fav: true, note: 1..5 } }
+    menu: { repas: {}, creneaux: ["midi", "soir"], batch: false }, // repas : { "AAAA-MM-JJ|midi": { id, fait, batch } }
+    rappels: { vu: "", exportes: [], peseeExportee: false, jourPesee: 1, heurePesee: "08:00" },
     accueilVu: false, astuceInstallMasquee: false
   };
 }
@@ -974,6 +1001,9 @@ function chargerEtat() {
       e.journal = e.journal || {};
       e.consos = e.consos || [];
       e.poids = e.poids || [];
+      e.avis = e.avis || {};
+      e.menu = { ...def.menu, ...(e.menu || {}) };
+      e.rappels = { ...def.rappels, ...(e.rappels || {}) };
       migrerJournal(e);
       return e;
     }
@@ -990,6 +1020,8 @@ function sauver() {
    Format : voir FORMAT-recettes.md
    ========================================================= */
 let BASE = { version: "0", ingredients: {}, recettes: [] };
+/** Recettes de la base + recettes perso (module recettes-perso.js, stockées dans etat.recettesPerso). */
+const toutesRecettes = () => (etat.recettesPerso && etat.recettesPerso.length ? BASE.recettes.concat(etat.recettesPerso) : BASE.recettes);
 function baseValide(b) { return b && Array.isArray(b.recettes) && b.ingredients && typeof b.ingredients === "object"; }
 function chargerBase() {
   let integree = null, locale = null;
@@ -1019,7 +1051,7 @@ async function majRecettes(manuel) {
     if (manuel) toast("📴 Pas de connexion : je garde les recettes enregistrées");
   }
 }
-const ING = idIng => BASE.ingredients[idIng] || null;
+const ING = idIng => BASE.ingredients[idIng] || (etat.ingredientsPerso || {})[idIng] || null;
 const nomIng = ri => (ING(ri.id) && ING(ri.id).nom) || ri.nom || ri.id;
 const normEquip = e => String(e).replace(/-/g, "_");
 const tempsTotal = r => Number(r.temps_total) || (Number(r.temps_preparation) || 0) + (Number(r.temps_cuisson) || 0);
@@ -1031,6 +1063,7 @@ const tempsTotal = r => Number(r.temps_total) || (Number(r.temps_preparation) ||
 function stockPour(idIng) {
   const info = ING(idIng);
   return etat.inventaire
+    .filter(p => !p.reste)
     .filter(p => p.ingId === idIng || (info && memeAliment(p.nom, info.nom)) || (!info && memeAliment(p.nom, idIng)))
     .sort((a, b) => (joursRestants(a.peremption) ?? 9999) - (joursRestants(b.peremption) ?? 9999));
 }
@@ -1087,9 +1120,10 @@ function analyser(r) {
 }
 
 /** La recette respecte-t-elle préférences, allergies, équipement et temps ? */
-function compatible(r) {
+function compatible(r, mode) {
   const g = etat.reglages;
-  const tmax = g.mode === "weekend" ? g.tempsWeekend : g.tempsSemaine;
+  const m = typeof mode === "string" ? mode : g.mode; // .filter(compatible) passe un index : on l'ignore
+  const tmax = m === "weekend" ? g.tempsWeekend : g.tempsSemaine;
   if (tempsTotal(r) > tmax) return false;
   if (!(r.equipement || []).every(e => g.equipement.includes(normEquip(e)))) return false;
   const ingr = r.ingredients || [];
@@ -1139,7 +1173,7 @@ function fmtNut(v, coef, unite) {
    AFFICHAGE
    ========================================================= */
 let onglet = etat.accueilVu ? "idees" : "reglages";
-const filtres = { recherche: "", categorie: "", lieu: "", typeRecette: "", prixMax: "", saison: "", evenement: "", typePlat: "" };
+const filtres = { recherche: "", categorie: "", lieu: "", typeRecette: "", prixMax: "", saison: "", evenement: "", typePlat: "", favoris: "" };
 
 function afficher() {
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("actif", b.dataset.tab === onglet));
@@ -1199,7 +1233,7 @@ function vueStock() {
   }
   if (!liste.length) return h + `<div class="carte vide">Aucun produit ne correspond.</div>`;
   h += `<div class="carte" style="padding:4px 12px">` + liste.map(p => `
-    <div class="produit" data-action="editer" data-id="${p.id}">
+    <div class="produit" data-action="${p.reste ? "reste" : "editer"}" data-id="${p.id}">
       <div class="emo">${(CATEGORIES[p.categorie] || "📦").split(" ")[0]}</div>
       <div class="info"><div class="nom">${esc(p.nom)}</div>
         <div class="petit">${esc(fmtQte(p.quantite, p.unite))} · ${LIEUX[p.lieu] || ""}${p.nutrition_100g && typeof p.nutrition_100g.kcal === "number" ? ` · ${Math.round(p.nutrition_100g.kcal)} kcal/100 g` : ""}</div></div>
@@ -1650,7 +1684,7 @@ async function scanner(type, fichier) {
 /** Ajoute quelques produits du catalogue pour tester l'appli. */
 function remplirExemple() {
   // On prend les 4 recettes compatibles les plus simples et on met leurs ingrédients en stock
-  const simples = BASE.recettes.filter(compatible)
+  const simples = toutesRecettes().filter(compatible)
     .sort((a, b) => (a.ingredients || []).length - (b.ingredients || []).length).slice(0, 4);
   const ajoutes = new Set();
   simples.forEach(r => (r.ingredients || []).forEach(ri => {
@@ -1680,6 +1714,9 @@ function carteRecette(a, ligneEnPlus) {
   const n = nutritionPortion(r);
   if (typeof n.kcal === "number") meta.push(`<span class="badge">${Math.round(n.kcal)} kcal</span>`);
   if (typeof n.proteines === "number") meta.push(`<span class="badge">💪 ${Math.round(n.proteines)} g prot.</span>`);
+  const av = avisDe(r.id);
+  if (r.perso) meta.unshift(`<span class="badge vert">✍️ Perso</span>`);
+  if (av.fav || av.note) meta.unshift(`<span class="badge rouge">${av.fav ? "❤️" : ""}${av.note ? " " + "★".repeat(av.note) : ""}</span>`);
   return `<div class="carte recette" data-action="recette" data-id="${esc(r.id)}">
     ${visuel(r)}
     <div style="flex:1;min-width:0"><div class="titre">${esc(r.nom)}</div><div class="meta">${meta.join("")}</div>
@@ -1714,12 +1751,12 @@ function evenementEnCours(ev, d = new Date()) {
 }
 /** Événements de la base de recettes en cours aujourd'hui (et qui ont au moins une recette). */
 function evenementsDuMoment() {
-  return Object.entries(defsEvenements()).filter(([k, ev]) => evenementEnCours(ev) && BASE.recettes.some(r => aEvenement(r, k)));
+  return Object.entries(defsEvenements()).filter(([k, ev]) => evenementEnCours(ev) && toutesRecettes().some(r => aEvenement(r, k)));
 }
 /** Petite rubrique mise en avant (4 plats max) : les plus faciles à faire avec le stock d'abord. */
 /* ---------- Rubriques repliables de la page Idées (état ouvert/fermé mémorisé sur le téléphone) ---------- */
 const CLE_SECTIONS = "cheefme-sections";
-const SECTIONS_OUVERTES_DEFAUT = { ok: true, presque: true }; // les autres rubriques démarrent repliées
+const SECTIONS_OUVERTES_DEFAUT = { restes: true, ok: true, presque: true }; // les autres rubriques démarrent repliées
 let sectionsOuvertes = (() => { try { return JSON.parse(localStorage.getItem(CLE_SECTIONS)) || {}; } catch (e) { return {}; } })();
 const sectionOuverte = cle => cle in sectionsOuvertes ? sectionsOuvertes[cle] : !!SECTIONS_OUVERTES_DEFAUT[cle];
 /** Une rubrique en menu déroulant : en-tête (titre + nombre de plats) puis son contenu. */
@@ -1819,10 +1856,11 @@ let filtresOuverts = false; // panneau des filtres déplié ?
 let jourOuvert = false;     // carte « Aujourd'hui » dépliée ?
 /** Liste des filtres de la page Idées : [clé dans filtres, libellé, options [valeur, texte]]. */
 function definitionsFiltres() {
-  const R = BASE.recettes, L = [];
+  const R = toutesRecettes(), L = [];
   if (R.some(r => r.type && r.type !== "plat"))
     L.push(["typePlat", "Type de plat", [["", "🍴 Tout"], ...Object.entries(TYPES_PLATS).filter(([k]) => R.some(r => r.type === k))]]);
   L.push(["typeRecette", "Objectif", [["", "Tous les plats"], ...Object.entries(OBJECTIFS).map(([k, v]) => [k, v.libelle])]]);
+  L.push(["favoris", "Favoris", [["", "🍽️ Toutes"], ["1", "❤️ Mes favoris"]]]);
   L.push(["prixMax", "Coût", [["", "💰 Tous les prix"], ["1", "€ seulement"], ["2", "€ et €€"]]]);
   if (R.some(r => Array.isArray(r.saisons) && r.saisons.length && r.saisons.length < 4))
     L.push(["saison", "Saison", [["", "🗓️ Toutes"], ...Object.entries(SAISONS).map(([k, v]) => [k, v + (k === saisonDu() ? " (maintenant)" : "")])]]);
@@ -1851,8 +1889,9 @@ function blocFiltres() {
     </div>` : ""}`;
 }
 function vueIdees() {
+  if (sousVueIdees === "menu") return selecteurIdees() + vueMenu();
   const g = etat.reglages;
-  let h = astuceInstall() + `<h2>🍳 Idées de plats</h2>
+  let h = astuceInstall() + selecteurIdees() + bandeauRappels() + `<h2>🍳 Idées de plats <button class="btn mini jaune" style="margin-left:auto" data-action="perso-nouvelle">➕ Ma recette</button></h2>
     <div class="carte carte-table"><div class="ligne-table"><b>À table</b>
       <div class="puces">${etat.profils.map(p => `<button class="puce ${p.actif ? "on" : ""}" data-action="basculer-profil" data-id="${p.id}">${esc(p.emoji)} ${esc(p.nom)}</button>`).join("")}</div></div>
       <div class="rangee"><span class="stepper">Invités : <button class="btn mini" data-action="invites" data-delta="-1">−</button><b>${etat.invites}</b><button class="btn mini" data-action="invites" data-delta="1">+</button></span>
@@ -1863,25 +1902,27 @@ function vueIdees() {
       </div>
       ${blocFiltres()}
     </div>` + carteJour();
-  if (!BASE.recettes.length) return h + `<div class="carte vide">${DESSINS.fouet}Les recettes arrivent bientôt.<br>Vérifie ta connexion puis rouvre l'appli.</div>`;
+  if (!toutesRecettes().length) return h + `<div class="carte vide">${DESSINS.fouet}Les recettes arrivent bientôt.<br>Vérifie ta connexion puis rouvre l'appli.</div>`;
 
   const objectifsATable = new Set(etat.profils.filter(p => p.actif).map(p => p.objectif));
-  const analyses = BASE.recettes
+  const analyses = toutesRecettes()
     .filter(compatible)
     .filter(r => !filtres.typeRecette || r.categorie === filtres.typeRecette)
     .filter(r => !filtres.prixMax || !r.prix || r.prix <= Number(filtres.prixMax))
     .filter(r => !filtres.saison || deSaison(r, filtres.saison))
     .filter(r => !filtres.typePlat || r.type === filtres.typePlat)
     .filter(r => !filtres.evenement || aEvenement(r, filtres.evenement))
+    .filter(r => !filtres.favoris || avisDe(r.id).fav)
     .map(analyser);
-  const ok = analyses.filter(a => a.niveau === "ok").sort((a, b) => b.urgence - a.urgence || b.utilises.length - a.utilises.length);
-  const presque = analyses.filter(a => a.niveau === "presque").sort((a, b) => b.urgence - a.urgence || a.manquants.length - b.manquants.length);
+  const ok = analyses.filter(a => a.niveau === "ok").sort((a, b) => scoreAvis(b) - scoreAvis(a) || b.utilises.length - a.utilises.length);
+  const presque = analyses.filter(a => a.niveau === "presque").sort((a, b) => scoreAvis(b) - scoreAvis(a) || a.manquants.length - b.manquants.length);
   // ⭐ : idées selon les préférences (objectifs des personnes à table) avec liste d'achats
   const idees = analyses.filter(a => a.niveau === "idee")
-    .sort((a, b) => (objectifsATable.has(b.r.categorie) - objectifsATable.has(a.r.categorie)) || b.urgence - a.urgence || a.manquants.length - b.manquants.length)
+    .sort((a, b) => (objectifsATable.has(b.r.categorie) - objectifsATable.has(a.r.categorie)) || scoreAvis(b) - scoreAvis(a) || a.manquants.length - b.manquants.length)
     .slice(0, 10);
 
   if (!analyses.length) return h + `<div class="carte vide">Aucune recette ne correspond à tes réglages.<br>Essaie le mode week-end ou ajoute de l'équipement dans ⚙️ Réglages.</div>`;
+  h += sectionRestes();
   // Mises en avant automatiques (seulement quand aucun filtre saison/événement n'est choisi)
   if (!filtres.evenement) for (const [k, ev] of evenementsDuMoment())
     h += rubrique(`${esc(ev.emoji || "🎉")} Spécial ${esc(ev.nom)}`, "niv-idee", analyses.filter(a => aEvenement(a.r, k)), `data-action="filtre" data-filtre="evenement" data-valeur="${esc(k)}"`, "ev-" + k);
@@ -1897,7 +1938,7 @@ const libTemps = t => t >= 999 ? "∞" : t + " min";
 
 /** Fiche détaillée d'une recette. */
 function ouvrirRecette(idR) {
-  const r = BASE.recettes.find(x => String(x.id) === String(idR));
+  const r = toutesRecettes().find(x => String(x.id) === String(idR));
   if (!r) return;
   const a = analyser(r), ech = echelle(r);
   const manq = new Set(a.manquants.map(m => m.ri));
@@ -1912,6 +1953,10 @@ function ouvrirRecette(idR) {
   ouvrirModale(`
     <div class="entete"><h2>${esc(r.nom)}</h2><button class="croix" data-action="fermer">✕</button></div>
     <div class="illu-grande">${illustrationPlat(r)}</div>
+    ${ligneAvis(r)}
+    ${r.perso ? `<div class="rangee" style="margin-bottom:8px"><span class="badge vert">✍️ Ma recette</span>
+      <button class="btn mini" data-action="perso-modifier" data-id="${esc(r.id)}">✏️ Modifier</button>
+      <button class="btn mini" data-action="perso-supprimer" data-id="${esc(r.id)}">🗑️ Supprimer</button></div>` : ""}
     <div class="rangee">${prixHTML(r.prix)}${r.cout_portion_eur ? `<span class="badge">≈ ${String(Number(r.cout_portion_eur).toFixed(2)).replace(".", ",")} € / portion</span>` : ""}</div>
     <div class="rangee" style="margin-top:6px">
       <span class="badge">🔪 ${Number(r.temps_preparation) || 0} min</span><span class="badge">🔥 ${Number(r.temps_cuisson) || 0} min</span>
@@ -1932,11 +1977,13 @@ function ouvrirRecette(idR) {
       ${a.manquants.length ? `<button class="btn jaune plein" data-action="ajouter-manquants" data-id="${esc(r.id)}">🛒 Ajouter les ${a.manquants.length} manquant(s) aux courses</button>` : ""}
       ${(r.etapes || []).length ? `<button class="btn primaire plein" data-action="cuisine-ouvrir" data-id="${esc(r.id)}">🔥 Mode cuisine : pas à pas, minuteurs</button>` : ""}
       <button class="btn vert plein" data-action="cuisine" data-id="${esc(r.id)}">👩‍🍳 J'ai cuisiné ce plat</button>
+      <button class="btn plein" data-action="batch" data-id="${esc(r.id)}">🍱 Cuisiner en batch (pour plusieurs repas)</button>
+      <button class="btn plein" data-action="menu-depuis-fiche" data-id="${esc(r.id)}">📅 Mettre au menu de la semaine</button>
     </div>`);
 }
 /** Ajoute les ingrédients manquants d'une recette à la liste de courses. */
 function ajouterManquants(idR) {
-  const r = BASE.recettes.find(x => String(x.id) === String(idR));
+  const r = toutesRecettes().find(x => String(x.id) === String(idR));
   const a = analyser(r);
   a.manquants.forEach(m => ajouterCourse({
     nom: nomIng(m.ri), ingId: m.ri.id, quantite: !isFinite(m.manque) ? "" : normUnite(m.ri.unite) === "piece" ? Math.ceil(m.manque - 0.05) : arrondir(m.manque, m.ri.unite),
@@ -1946,9 +1993,19 @@ function ajouterManquants(idR) {
 }
 /** Déduit du stock les ingrédients utilisés (les plus urgents d'abord). */
 async function jaiCuisine(idR) {
-  const r = BASE.recettes.find(x => String(x.id) === String(idR));
+  const r = toutesRecettes().find(x => String(x.id) === String(idR));
   if (!(await confirmer(`Retirer du stock les ingrédients de « ${esc(r.nom)} » ?`, "Oui, déduire"))) return;
-  const ech = echelle(r); let retires = 0;
+  const avant = etat.inventaire.length;
+  deduireIngredients(r, echelle(r));
+  etat.historique.push({ recette: r.id, date: dateISO(new Date()) });
+  noterRepas(r);
+  marquerMenuFait(r.id);
+  sauver(); fermerModale(); afficher();
+  toast(`👩‍🍳 Bon appétit ! Stock mis à jour${avant - etat.inventaire.length ? " (" + (avant - etat.inventaire.length) + " produit(s) terminé(s))" : ""}`);
+}
+/** Retire du stock (etat.inventaire) les ingrédients d'une recette pour l'échelle donnée, les plus urgents d'abord. */
+function deduireIngredients(r, ech) {
+  let retires = 0;
   for (const ri of r.ingredients || []) {
     if (ri.basique) continue;
     const info = ING(ri.id);
@@ -1972,12 +2029,8 @@ async function jaiCuisine(idR) {
       }
     }
   }
-  const avant = etat.inventaire.length;
-  etat.inventaire = etat.inventaire.filter(p => !(p.quantite !== "" && Number(p.quantite) <= 0.01));
-  etat.historique.push({ recette: r.id, date: dateISO(new Date()) });
-  noterRepas(r);
-  sauver(); fermerModale(); afficher();
-  toast(`👩‍🍳 Bon appétit ! Stock mis à jour${avant - etat.inventaire.length ? " (" + (avant - etat.inventaire.length) + " produit(s) terminé(s))" : ""}`);
+  etat.inventaire = etat.inventaire.filter(p => p.reste || !(p.quantite !== "" && Number(p.quantite) <= 0.01));
+  return retires;
 }
 
 /* ================== MES CONSOS : historique et graphiques ================== */
@@ -2413,14 +2466,14 @@ function consoChoixStock(idP) {
   demanderQuantite({ nom: pr.nom, source: "stock", nut100: n, unite: liquide ? "ml" : "g", suggestion: sugg[0][0], suggestions: sugg, produitId: pr.id });
 }
 function consoDepuisRecette() {
-  const liste = [...BASE.recettes].sort((a, b) => a.nom.localeCompare(b.nom));
+  const liste = [...toutesRecettes()].sort((a, b) => a.nom.localeCompare(b.nom));
   ouvrirModale(`<div class="entete"><h2>🍽️ Un plat de l'appli</h2><button class="croix" data-action="fermer">✕</button></div>
     ${champRecherche("data-filtre-liste", "", "Rechercher un plat ou un ingrédient")}<div class="resultats"></div>
     <div class="liste-choix" style="margin-top:6px">${liste.map(r => `<div class="produit" data-action="conso-choix-recette" data-id="${esc(r.id)}" data-texte="${esc([r.nom, ...(r.ingredients || []).map(nomIng)].join(" "))}"><div class="emo">${esc(r.emoji || "🍽️")}</div>
       <div class="info"><div class="nom">${esc(r.nom)}</div><div class="petit">${(n => typeof n.kcal === "number" ? Math.round(n.kcal) + " kcal / portion" : "")(nutritionPortion(r))}</div></div></div>`).join("")}<div class="vide aucun" hidden>Aucun plat trouvé.</div></div>`);
 }
 function consoChoixRecette(idR) {
-  const r = BASE.recettes.find(x => String(x.id) === String(idR)), p = etat.profils.find(x => x.id === vueC.profil);
+  const r = toutesRecettes().find(x => String(x.id) === String(idR)), p = etat.profils.find(x => x.id === vueC.profil);
   const n = nutritionPortion(r), coef = Number(p.coef) || 1;
   ouvrirModale(`<div class="entete"><h2>${esc(r.emoji || "")} ${esc(r.nom)}</h2><button class="croix" data-action="fermer">✕</button></div>
     <label class="lib">Combien de portions ?</label>
@@ -2430,7 +2483,7 @@ function consoChoixRecette(idR) {
   window._portions = 1;
 }
 function validerConsoRecette(idR) {
-  const r = BASE.recettes.find(x => String(x.id) === String(idR)), p = etat.profils.find(x => x.id === vueC.profil);
+  const r = toutesRecettes().find(x => String(x.id) === String(idR)), p = etat.profils.find(x => x.id === vueC.profil);
   const n = nutritionPortion(r), f = (Number(p.coef) || 1) * (window._portions || 1), v = {};
   for (const [k] of NUTRIMENTS) v[k] = typeof n[k] === "number" ? n[k] * f : null;
   ajouterConso(p.id, r.nom, "plat", v, String(window._portions || 1).replace(".", ",") + " portion(s)");
@@ -2459,6 +2512,440 @@ function consoDepuisScan(info) {
   if (q > 0 && q <= 2000) sugg.unshift([q, "tout (" + (info.quantiteTexte || q + (liquide ? " ml" : " g")) + ")"]);
   demanderQuantite({ nom: info.nom || "Produit " + info.code, source: "scan", nut100: info.nutrition, unite: liquide ? "ml" : "g",
     suggestion: sugg[0][0], suggestions: sugg, image: info.image });
+}
+
+/* ================== FAVORIS ET NOTES ================== */
+const avisDe = idR => etat.avis[idR] || {};
+/** Bonus de tri : urgence des péremptions + favori + note (une recette notée 1 ★ recule nettement). */
+function scoreAvis(a) {
+  const av = avisDe(a.r.id);
+  return a.urgence + (av.fav ? 25 : 0) + ({ 5: 18, 4: 10, 3: 0, 2: -12, 1: -45 }[av.note] || 0);
+}
+function ligneAvis(r) {
+  const av = avisDe(r.id);
+  return `<div class="avis-ligne"><button class="coeur ${av.fav ? "on" : ""}" data-action="fav" data-id="${esc(r.id)}" aria-label="Favori">${av.fav ? "❤️" : "🤍"}</button>
+    <span class="etoiles">${[1, 2, 3, 4, 5].map(n => `<button class="${(av.note || 0) >= n ? "on" : ""}" data-action="noter" data-id="${esc(r.id)}" data-valeur="${n}" aria-label="${n} étoile${n > 1 ? "s" : ""}">★</button>`).join("")}</span>
+    <span class="petit">${av.note ? ["", "Pas pour nous", "Bof", "Bien", "Très bon", "Un régal"][av.note] : "Note ce plat"}</span></div>`;
+}
+/** Mise à jour sur place (sans refermer la fiche). */
+function majAvis(idR, el) {
+  const l = el.closest(".avis-ligne"); if (l) l.outerHTML = ligneAvis({ id: idR });
+  sauver(); afficher();
+}
+function basculerFavori(idR, el) {
+  const av = etat.avis[idR] = { ...avisDe(idR) }; av.fav = !av.fav;
+  if (!av.fav && !av.note) delete etat.avis[idR];
+  majAvis(idR, el); toast(av.fav ? "❤️ Ajouté à tes favoris" : "Retiré des favoris");
+}
+function noterRecette(idR, n, el) {
+  const av = etat.avis[idR] = { ...avisDe(idR) };
+  av.note = av.note === n ? 0 : n; // toucher la même étoile efface la note
+  if (!av.fav && !av.note) delete etat.avis[idR];
+  majAvis(idR, el);
+}
+
+/* ================== MENU DE LA SEMAINE ================== */
+let sousVueIdees = "idees", menuDecalage = 0; // 0 = cette semaine, 1 = la suivante
+const PART_REPAS = 0.35;          // un déjeuner ou un dîner ≈ 35 % des kcal du jour
+const CRENEAUX = { midi: "☀️ Midi", soir: "🌙 Soir" };
+const JOURS_MENU = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
+const plusJours = (n, d = aujourdhui()) => dateISO(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n));
+const dateDe = iso => new Date(iso + "T00:00");
+const estWeekend = iso => [0, 6].includes(dateDe(iso).getDay());
+const recetteParId = idR => toutesRecettes().find(x => String(x.id) === String(idR));
+/** Les 7 jours (lundi → dimanche) de la semaine affichée. */
+function joursMenu() { const l = lundi(aujourdhui()); return Array.from({ length: 7 }, (_, i) => plusJours(i + 7 * menuDecalage, l)); }
+/** Créneaux de la semaine, dans l'ordre, sans ceux déjà passés. */
+function creneauxAVenir() {
+  const auj = dateISO(new Date()), h = new Date().getHours(), res = [];
+  for (const d of joursMenu()) for (const c of ["midi", "soir"]) {
+    if (!etat.menu.creneaux.includes(c)) continue;
+    if (d < auj || (d === auj && ((c === "midi" && h >= 14) || (c === "soir" && h >= 21)))) continue;
+    res.push(d + "|" + c);
+  }
+  return res;
+}
+const platPrincipal = r => !r.type || r.type === "plat" || (r.type === "entree" && r.moment === "repas");
+function selecteurIdees() {
+  return `<div class="segment"><button class="${sousVueIdees === "idees" ? "on" : ""}" data-action="sous-vue" data-valeur="idees">🍳 Idées</button>
+    <button class="${sousVueIdees === "menu" ? "on" : ""}" data-action="sous-vue" data-valeur="menu">📅 Menu semaine</button></div>`;
+}
+/** Note d'un plat pour un créneau (plus petit = mieux) : kcal visées, stock, péremptions, avis, variété. */
+function noteCreneau(r, a, cle, deja, rang) {
+  const n = nutritionPortion(r), aTable = etat.profils.filter(p => p.actif);
+  let ecart = 0.5; // kcal inconnues : neutre
+  if (typeof n.kcal === "number" && aTable.length) {
+    ecart = 0;
+    for (const p of aTable) {
+      const cible = objectifsJour(p, cle.split("|")[0]).kcal * PART_REPAS, kcal = n.kcal * (Number(p.coef) || 1);
+      const rel = (kcal - cible) / cible; ecart += Math.abs(rel) * (rel > 0 ? 1.3 : 1);
+    }
+    ecart /= aTable.length;
+  }
+  let note = ecart * 1.5;
+  note += a.manquants.length * 0.35;                              // moins d'achats
+  note -= a.urgence / 40 * (1 - rang / 14);                       // ce qui périme passe en début de semaine
+  note -= scoreAvis({ r, urgence: 0 }) / 30;                      // favoris et notes
+  const recent = etat.historique.slice(-14).some(x => x.recette === r.id);
+  if (recent) note += 0.4;                                        // déjà cuisiné récemment
+  if (deja.some(x => x.categorie && x.categorie === r.categorie)) note += 0.05 * deja.filter(x => x.categorie === r.categorie).length;
+  // Variété : pénalité pour chaque ingrédient principal déjà présent dans les autres plats de la semaine
+  const principaux = new Set((r.ingredients || []).filter(i => !i.basique && !i.optionnel).map(i => i.id));
+  for (const x of deja) if (x.id !== r.id) note += 0.5 * (x.ingredients || []).filter(i => !i.basique && principaux.has(i.id)).length;
+  return note + Math.random() * 0.35;                             // un peu de hasard pour varier
+}
+/** Remplit les créneaux vides à venir de la semaine affichée. Le stock est « consommé » au fil de la semaine. */
+function genererMenu() {
+  const cles = creneauxAVenir().filter(k => !etat.menu.repas[k]);
+  if (!cles.length) { toast("Le menu est déjà rempli 🙂 Vide-le pour en refaire un."); return; }
+  const vrai = etat.inventaire;
+  etat.inventaire = JSON.parse(JSON.stringify(vrai)); // stock virtuel
+  try {
+    // Les repas déjà prévus consomment d'abord leur part du stock
+    for (const k of creneauxAVenir()) { const m = etat.menu.repas[k], r = m && !m.fait && !m.batch && recetteParId(m.id); if (r) deduireIngredients(r, echelle(r)); }
+    const choisis = Object.values(etat.menu.repas).map(m => recetteParId(m.id)).filter(Boolean);
+    const maxDiff = etat.menu.batch ? Math.max(2, Math.ceil(cles.length / 3)) : 99;
+    cles.forEach((k, rang) => {
+      const we = estWeekend(k.split("|")[0]) ? "weekend" : "semaine";
+      const dejaSemaine = joursMenu().flatMap(d => ["midi", "soir"].map(c => etat.menu.repas[d + "|" + c])).filter(Boolean).map(m => m.id);
+      let candidats = toutesRecettes().filter(r => platPrincipal(r) && compatible(r, we) && (avisDe(r.id).note || 3) > 1);
+      const distincts = new Set(dejaSemaine);
+      if (etat.menu.batch && distincts.size >= maxDiff) candidats = candidats.filter(r => distincts.has(r.id));
+      else candidats = candidats.filter(r => !dejaSemaine.includes(r.id) || etat.menu.batch);
+      // En mode batch, un même plat ne revient pas deux créneaux de suite et pas plus de 3 fois
+      if (etat.menu.batch) candidats = candidats.filter(r => dejaSemaine.filter(x => x === r.id).length < 3 && (rang === 0 || etat.menu.repas[cles[rang - 1]]?.id !== r.id));
+      if (!candidats.length) return;
+      const notes = candidats.map(r => { const a = analyser(r); return { r, n: noteCreneau(r, a, k, choisis, rang) - (etat.menu.batch && distincts.has(r.id) ? 0.6 : 0) }; })
+        .sort((x, y) => x.n - y.n);
+      const r = notes[0].r;
+      etat.menu.repas[k] = { id: r.id };
+      choisis.push(r);
+      if (!(etat.menu.batch && distincts.has(r.id))) deduireIngredients(r, echelle(r));
+    });
+  } finally { etat.inventaire = vrai; }
+  sauver(); afficher(); toast("📅 Menu prêt ! Touche 🔄 pour changer un plat.");
+}
+/** Propose un autre plat pour un créneau (le meilleur suivant, différent de l'actuel). */
+function changerCreneau(cle) {
+  const actuel = etat.menu.repas[cle];
+  delete etat.menu.repas[cle];
+  const exclus = new Set([actuel && actuel.id, ...(window._refuses || [])]);
+  const we = estWeekend(cle.split("|")[0]) ? "weekend" : "semaine";
+  const deja = Object.values(etat.menu.repas).map(m => m.id);
+  const cand = toutesRecettes().filter(r => platPrincipal(r) && compatible(r, we) && !exclus.has(r.id) && !deja.includes(r.id) && (avisDe(r.id).note || 3) > 1)
+    .map(r => ({ r, n: noteCreneau(r, analyser(r), cle, [], 0) })).sort((x, y) => x.n - y.n);
+  if (!cand.length) { if (actuel) etat.menu.repas[cle] = actuel; toast("Pas d'autre plat compatible avec tes réglages"); return; }
+  window._refuses = [...exclus].filter(Boolean).slice(-6);
+  etat.menu.repas[cle] = { id: cand[0].r.id };
+  sauver(); afficher();
+}
+function choisirPourCreneau(cle) {
+  const [d, c] = cle.split("|");
+  const liste = toutesRecettes().filter(r => compatible(r, estWeekend(d) ? "weekend" : "semaine")).sort((a, b) => scoreAvis({ r: b, urgence: 0 }) - scoreAvis({ r: a, urgence: 0 }) || a.nom.localeCompare(b.nom));
+  ouvrirModale(`<div class="entete"><h2>${CRENEAUX[c]} · ${libJour(d)}</h2><button class="croix" data-action="fermer">✕</button></div>
+    ${champRecherche("data-filtre-liste", "", "Rechercher un plat ou un ingrédient")}<div class="resultats"></div>
+    <div class="liste-choix" style="margin-top:6px">${liste.map(r => `<div class="produit" data-action="menu-mettre" data-cle="${cle}" data-id="${esc(r.id)}" data-texte="${esc([r.nom, ...(r.ingredients || []).map(nomIng)].join(" "))}">
+      <div class="info"><div class="nom">${avisDe(r.id).fav ? "❤️ " : ""}${esc(r.nom)}</div><div class="petit">${tempsTotal(r)} min${(n => typeof n.kcal === "number" ? " · " + Math.round(n.kcal) + " kcal / portion" : "")(nutritionPortion(r))}</div></div></div>`).join("")}
+      <div class="vide aucun" hidden>Aucun plat trouvé.</div></div>`);
+}
+function mettreAuMenu(cle, idR) {
+  etat.menu.repas[cle] = { id: idR }; sauver(); fermerModale();
+  sousVueIdees = "menu"; if (onglet !== "idees") onglet = "idees";
+  afficher(); toast("📅 Ajouté au menu");
+}
+/** Depuis une fiche recette : choisir le jour et le créneau. */
+function choisirCreneauPour(idR) {
+  const r = recetteParId(idR), cles = creneauxAVenir().concat((() => { menuDecalage++; const l = creneauxAVenir(); menuDecalage--; return l; })());
+  ouvrirModale(`<div class="entete"><h2>📅 Quand ?</h2><button class="croix" data-action="fermer">✕</button></div>
+    <p class="petit">${esc(r.nom)}</p>
+    <div class="liste-choix">${cles.slice(0, 20).map(k => { const [d, c] = k.split("|"), m = etat.menu.repas[k], x = m && recetteParId(m.id);
+      return `<div class="produit" data-action="menu-mettre" data-cle="${k}" data-id="${esc(idR)}"><div class="info"><div class="nom">${libJour(d)} · ${CRENEAUX[c]}</div>
+        <div class="petit">${x ? "remplace : " + esc(x.nom) : "libre"}</div></div></div>`; }).join("")}</div>`);
+}
+function libJour(d) { const x = dateDe(d); return (d === dateISO(new Date()) ? "Aujourd'hui" : JOURS_MENU[x.getDay()] + " " + x.getDate()); }
+/** Total des kcal prévues (midi + soir) pour une personne et un jour. */
+function kcalPrevues(p, d) {
+  let t = 0, n = 0;
+  for (const c of ["midi", "soir"]) { const m = etat.menu.repas[d + "|" + c], r = m && recetteParId(m.id); if (r) { const k = nutritionPortion(r).kcal; if (typeof k === "number") { t += k * (Number(p.coef) || 1); n++; } } }
+  return n ? t : null;
+}
+function vueMenu() {
+  const jours = joursMenu(), aTable = etat.profils.filter(p => p.actif), auj = dateISO(new Date());
+  const prevus = jours.flatMap(d => ["midi", "soir"].map(c => etat.menu.repas[d + "|" + c])).filter(Boolean);
+  let h = `<h2>📅 Menu de la semaine</h2>
+    <div class="carte">
+      <div class="puces"><button class="puce ${menuDecalage === 0 ? "on" : ""}" data-action="menu-semaine" data-valeur="0">Cette semaine</button>
+        <button class="puce ${menuDecalage === 1 ? "on" : ""}" data-action="menu-semaine" data-valeur="1">Semaine prochaine</button></div>
+      <div class="puces">${Object.entries(CRENEAUX).map(([k, v]) => `<button class="puce ${etat.menu.creneaux.includes(k) ? "on" : ""}" data-action="menu-creneau" data-valeur="${k}">${v}</button>`).join("")}
+        <button class="puce ${etat.menu.batch ? "on" : ""}" data-action="menu-batch-mode">🍱 Mode batch</button></div>
+      <p class="petit" style="margin:0 0 8px">Plats choisis pour ${aTable.map(p => esc(p.emoji + " " + p.nom)).join(" et ") || "toi"} : ≈ ${Math.round(PART_REPAS * 100)} % des kcal du jour par repas, ce qui périme d'abord, tes favoris, ${libTemps(etat.reglages.tempsSemaine)} max en semaine et ${libTemps(etat.reglages.tempsWeekend)} le week-end.${etat.menu.batch ? " <b>Mode batch</b> : moins de plats différents, cuisinés en grande quantité." : ""}</p>
+      <div class="rangee"><button class="btn primaire" style="flex:1" data-action="menu-generer">✨ ${prevus.length ? "Compléter" : "Créer"} le menu</button>
+        ${prevus.length ? `<button class="btn" data-action="menu-vider">🗑️</button>` : ""}</div>
+    </div>`;
+  if (!toutesRecettes().length) return h;
+  if (prevus.length) h += `<div class="rangee" style="margin-bottom:12px"><button class="btn jaune" style="flex:1" data-action="menu-courses">🛒 Courses du menu</button>
+    <button class="btn" style="flex:1" data-action="menu-plan-batch">🍱 Plan batch</button></div>`;
+  // Jours passés sans repas prévu : masqués
+  h += jours.filter(d => d >= auj || ["midi", "soir"].some(c => etat.menu.repas[d + "|" + c])).map(d => {
+    const passe = d < auj;
+    const lignes = ["midi", "soir"].filter(c => etat.menu.creneaux.includes(c) || etat.menu.repas[d + "|" + c]).map(c => {
+      const cle = d + "|" + c, m = etat.menu.repas[cle], r = m && recetteParId(m.id);
+      if (!r) return `<div class="creneau vide-c"><span class="lib-c">${CRENEAUX[c]}</span>
+        ${passe ? `<span class="petit">—</span>` : `<button class="btn mini" data-action="menu-choisir" data-cle="${cle}">➕ Choisir</button>`}</div>`;
+      const a = analyser(r), n = nutritionPortion(r);
+      return `<div class="creneau ${m.fait ? "fait" : ""}"><span class="lib-c">${CRENEAUX[c]}</span>
+        <div class="plat-c" data-action="recette" data-id="${esc(r.id)}"><div class="nom">${avisDe(r.id).fav ? "❤️ " : ""}${esc(r.nom)}</div>
+          <div class="petit">${m.fait ? "✅ cuisiné" : m.batch ? "🍱 déjà préparé" : a.niveau === "ok" ? "✅ tout en stock" : "🛒 " + a.manquants.length + " à acheter"} · ${tempsTotal(r)} min${typeof n.kcal === "number" ? " · " + Math.round(n.kcal) + " kcal" : ""}</div></div>
+        ${passe || m.fait ? "" : `<button class="croix" data-action="menu-changer" data-cle="${cle}" aria-label="Changer">🔄</button><button class="croix" data-action="menu-retirer" data-cle="${cle}" aria-label="Retirer">✕</button>`}</div>`;
+    }).join("");
+    const totaux = aTable.map(p => { const k = kcalPrevues(p, d); return k === null ? "" : `${esc(p.emoji)} ${Math.round(k)} / ${objectifsJour(p, d).kcal}`; }).filter(Boolean).join(" · ");
+    return `<div class="carte jour-menu ${d === auj ? "aujourdhui" : ""} ${passe ? "passe" : ""}"><div class="titre-jour">${libJour(d)} ${totaux ? `<span class="petit">🔥 ${totaux} kcal</span>` : ""}</div>${lignes}</div>`;
+  }).join("");
+  h += `<p class="petit">Les kcal affichées sont celles du midi et du soir (portion de chacun), sur l'objectif du jour : il reste de la place pour le petit-déj et les collations. Estimations Ciqual.</p>`;
+  return h;
+}
+/** Créneaux du menu qu'il reste à cuisiner (ni faits, ni préparés en batch), dans l'ordre. */
+const aCuisiner = () => creneauxAVenir().filter(k => { const m = etat.menu.repas[k]; return m && !m.fait && !m.batch && recetteParId(m.id); });
+/** Liste de courses de la semaine : tout ce qui manque, en tenant compte du stock consommé repas après repas. */
+function coursesDuMenu() {
+  const cles = aCuisiner();
+  if (!cles.length) { toast("Aucun repas à venir dans le menu"); return; }
+  const vrai = etat.inventaire, besoins = [];
+  etat.inventaire = JSON.parse(JSON.stringify(vrai));
+  try {
+    for (const k of cles) {
+      const r = recetteParId(etat.menu.repas[k].id), a = analyser(r);
+      a.manquants.forEach(m => besoins.push(m));
+      deduireIngredients(r, echelle(r));
+    }
+  } finally { etat.inventaire = vrai; }
+  // On remplace les articles du menu précédent encore non cochés (pas de doublons si on recommence)
+  etat.courses = etat.courses.filter(c => !(c.menu && !c.coche));
+  const avant = etat.courses.length;
+  besoins.forEach(m => ajouterCourse({
+    nom: nomIng(m.ri), ingId: m.ri.id, menu: true,
+    quantite: !isFinite(m.manque) ? "" : normUnite(m.ri.unite) === "piece" ? Math.ceil(m.manque - 0.05) : arrondir(m.manque, m.ri.unite),
+    unite: normUnite(m.ri.unite) === "piece" ? "pièce" : m.ri.unite, rayon: (ING(m.ri.id) || {}).rayon || "autre"
+  }));
+  sauver();
+  const n = etat.courses.length - avant;
+  toast(n ? `🛒 ${n} article(s) ajouté(s) pour ${cles.length} repas` : "✅ Tu as déjà tout pour ces repas !");
+  if (n) allerA("courses"); else afficher();
+}
+/** Marque le premier repas du menu (aujourd'hui ou avant) correspondant à ce plat comme cuisiné. */
+function marquerMenuFait(idR, toutes) {
+  const auj = dateISO(new Date());
+  const cles = Object.keys(etat.menu.repas).filter(k => etat.menu.repas[k].id === idR && !etat.menu.repas[k].fait && k.split("|")[0] <= plusJours(toutes ? 7 : 0)).sort();
+  if (cles.length) etat.menu.repas[cles[0]].fait = true;
+  // Ménage : on oublie les menus de plus de 5 semaines
+  const limite = plusJours(-35);
+  for (const k of Object.keys(etat.menu.repas)) if (k < limite) delete etat.menu.repas[k];
+  return auj;
+}
+
+/* ================== BATCH COOKING ET PLATS MAISON ================== */
+const CONSERVATION = { frigo: 3, congelateur: 90 }; // jours : restes au frigo 3 jours, au congélateur 3 mois
+/** Portions préparées : saisies en « portions standard » (une portion ×1). */
+function ouvrirBatch(idR) {
+  const r = recetteParId(idR), base = portionsAServir();
+  ouvrirModale(`<div class="entete"><h2>🍱 Batch : ${esc(r.nom)}</h2><button class="croix" data-action="fermer">✕</button></div>
+    <p class="petit" style="color:var(--encre)">Cuisine une grande quantité d'un coup : je retire les ingrédients du stock et je range le plat dans ton stock, en portions, pour les prochains repas.</p>
+    <label class="lib">Combien de portions je prépare ?</label>
+    <div class="rangee" style="flex-wrap:nowrap"><button class="btn" data-action="batch-portions" data-delta="-1">−</button>
+      <input class="champ" id="b-portions" type="number" inputmode="numeric" min="1" max="40" value="${Math.max(2, Math.round(base * 3))}" style="text-align:center;font-weight:800">
+      <button class="btn" data-action="batch-portions" data-delta="1">+</button></div>
+    <div class="petit" id="b-apercu" style="margin-top:6px"></div>
+    <label class="lib">On en mange maintenant ?</label>
+    <div class="puces">${[["0", "Non, tout se garde"], ["1", "Oui, la table mange"]].map(([v, l]) => `<button class="puce ${v === "1" ? "on" : ""}" data-choix="b-mange" data-valeur="${v}">${l}</button>`).join("")}</div>
+    <label class="lib">Où je range le reste ?</label>
+    <div class="puces">${[["frigo", "🧊 Frigo (3 jours)"], ["congelateur", "❄️ Congélo (3 mois)"], ["mixte", "🧊 + ❄️ Moitié-moitié"]].map(([v, l]) => `<button class="puce ${v === "frigo" ? "on" : ""}" data-choix="b-lieu" data-valeur="${v}">${l}</button>`).join("")}</div>
+    <button class="btn vert plein" style="margin-top:16px" data-action="batch-valider" data-id="${esc(r.id)}">🍱 C'est cuisiné !</button>`);
+  document.querySelectorAll("[data-choix]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(`[data-choix="${b.dataset.choix}"]`).forEach(x => x.classList.toggle("on", x === b)); apercuBatch();
+  }));
+  $("#b-portions").addEventListener("input", apercuBatch);
+  apercuBatch();
+}
+const choixBatch = nom => (document.querySelector(`[data-choix="${nom}"].on`) || {}).dataset?.valeur;
+function apercuBatch() {
+  const n = Math.max(1, Number($("#b-portions").value) || 1), mange = choixBatch("b-mange") === "1" ? portionsAServir() : 0;
+  const idR = document.querySelector('[data-action="batch-valider"]').dataset.id, r = recetteParId(idR), a = analyser(r);
+  const v = { r, ech: n / (Number(r.portions) || 1) };
+  $("#b-apercu").innerHTML = `${n} portions = recette ×${String(Math.round(v.ech * 10) / 10).replace(".", ",")}.${mange ? ` La table mange ${String(Math.round(mange * 10) / 10).replace(".", ",")} portion(s), il en reste <b>${String(Math.max(0, Math.round((n - mange) * 10) / 10)).replace(".", ",")}</b>.` : ""}
+    ${a.manquants.length ? `<br>⚠️ Pour la recette normale, il manque déjà : ${a.manquants.map(m => esc(nomIng(m.ri))).join(", ")}.` : ""}`;
+}
+/** Ajoute un plat maison au stock (ou complète celui du même plat, même lieu, même jour). */
+function rangerReste(r, portions, lieu) {
+  if (portions <= 0.05) return;
+  const n = nutritionPortion(r), peremption = plusJours(CONSERVATION[lieu]);
+  const exist = etat.inventaire.find(p => p.reste && p.reste.recette === r.id && p.lieu === lieu && p.peremption === peremption);
+  if (exist) { exist.quantite = Math.round((Number(exist.quantite) + portions) * 10) / 10; return; }
+  etat.inventaire.push({ id: id(), nom: r.nom, quantite: Math.round(portions * 10) / 10, unite: "portion", categorie: "restes", lieu, peremption,
+    reste: { recette: r.id, cuisine: dateISO(new Date()) }, nutrition_portion: n });
+}
+function validerBatch(idR) {
+  const r = recetteParId(idR), n = Math.max(1, Number($("#b-portions").value) || 1);
+  const mange = choixBatch("b-mange") === "1" ? Math.min(n, portionsAServir()) : 0, lieu = choixBatch("b-lieu") || "frigo";
+  deduireIngredients(r, n / (Number(r.portions) || 1));
+  etat.historique.push({ recette: r.id, date: dateISO(new Date()), batch: n });
+  if (mange) { noterRepas(r); marquerMenuFait(r.id); }
+  const reste = n - mange;
+  if (lieu === "mixte") { rangerReste(r, Math.ceil(reste / 2), "frigo"); rangerReste(r, reste - Math.ceil(reste / 2), "congelateur"); }
+  else rangerReste(r, reste, lieu);
+  sauver(); fermerModale(); afficher();
+  toast(`🍱 ${Math.round(reste * 10) / 10} portion(s) rangée(s) dans ton stock`);
+}
+/** Fiche d'un plat maison : manger une portion (ajoutée aux consos), congeler, modifier. */
+function ouvrirReste(idP) {
+  const p = etat.inventaire.find(x => x.id === idP);
+  if (!p) return;
+  const r = recetteParId(p.reste.recette), n = p.nutrition_portion || (r ? nutritionPortion(r) : {});
+  const aTable = etat.profils.filter(x => x.actif), j = joursRestants(p.peremption);
+  const tous = aTable.reduce((s, x) => s + (Number(x.coef) || 1), 0);
+  ouvrirModale(`<div class="entete"><h2>🍱 ${esc(p.nom)}</h2><button class="croix" data-action="fermer">✕</button></div>
+    ${r ? `<div class="illu-grande">${illustrationPlat(r)}</div>` : ""}
+    <div class="rangee"><span class="badge">${String(p.quantite).replace(".", ",")} portion(s)</span><span class="badge">${LIEUX[p.lieu] || ""}</span>${badgePeremption(p)}
+      ${p.reste.cuisine ? `<span class="badge">cuisiné le ${dateDe(p.reste.cuisine).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</span>` : ""}</div>
+    ${j !== null && j < 0 ? `<div class="alerte" style="margin-top:10px">⚠️ Date dépassée : par prudence, ne le mange pas.</div>` : ""}
+    <h3>Qui mange ?</h3>
+    <div style="display:grid;gap:8px">${etat.profils.map(x => `<button class="btn plein" data-action="reste-manger" data-id="${p.id}" data-profil="${x.id}">${esc(x.emoji)} ${esc(x.nom)} : sa portion (×${String(x.coef).replace(".", ",")}${typeof n.kcal === "number" ? ", " + Math.round(n.kcal * (Number(x.coef) || 1)) + " kcal" : ""})</button>`).join("")}
+      ${aTable.length > 1 ? `<button class="btn vert plein" data-action="reste-manger" data-id="${p.id}" data-profil="table">🍽️ Toute la table (${String(Math.round(tous * 10) / 10).replace(".", ",")} portions)</button>` : ""}</div>
+    <div class="rangee" style="margin-top:14px">${p.lieu !== "congelateur" ? `<button class="btn" style="flex:1" data-action="reste-congeler" data-id="${p.id}">❄️ Mettre au congélo</button>` : ""}
+      <button class="btn" style="flex:1" data-action="reste-modifier" data-id="${p.id}">✏️ Modifier</button></div>
+    <p class="petit">Une portion = ta portion habituelle. Elle est retirée du plat et ajoutée à 📈 Mes consos.</p>`);
+}
+function mangerReste(idP, qui) {
+  const p = etat.inventaire.find(x => x.id === idP);
+  const r = recetteParId(p.reste.recette), n = p.nutrition_portion || (r ? nutritionPortion(r) : {});
+  const mangeurs = qui === "table" ? etat.profils.filter(x => x.actif) : etat.profils.filter(x => x.id === qui);
+  let pris = 0;
+  for (const x of mangeurs) {
+    const coef = Number(x.coef) || 1, v = {};
+    for (const [k] of NUTRIMENTS) v[k] = typeof n[k] === "number" ? n[k] * coef : null;
+    ajouterConso(x.id, p.nom, "plat", v, "plat maison ×" + String(coef).replace(".", ","));
+    pris += coef;
+  }
+  p.quantite = Math.round((Number(p.quantite) - pris) * 10) / 10;
+  if (p.quantite <= 0.15) etat.inventaire = etat.inventaire.filter(x => x.id !== p.id);
+  if (r) marquerMenuFait(r.id);
+  sauver(); fermerModale(); afficher();
+  toast(p.quantite > 0.15 ? `😋 Bon appétit ! Il reste ${String(p.quantite).replace(".", ",")} portion(s)` : "😋 Bon appétit ! Plat terminé");
+}
+/** Rubrique « Restes à finir » en tête des idées (les plus urgents d'abord). */
+function sectionRestes() {
+  const l = etat.inventaire.filter(p => p.reste).sort((a, b) => (joursRestants(a.peremption) ?? 999) - (joursRestants(b.peremption) ?? 999));
+  if (!l.length) return "";
+  return section("restes", "🍱 Plats maison à finir", "niv-presque", l.length, `<div class="carte" style="padding:4px 12px">` + l.map(p => `
+    <div class="produit" data-action="reste" data-id="${p.id}"><div class="emo">${LIEUX[p.lieu] ? LIEUX[p.lieu].split(" ")[0] : "🍱"}</div>
+      <div class="info"><div class="nom">${esc(p.nom)}</div><div class="petit">${String(p.quantite).replace(".", ",")} portion(s) · ${LIEUX[p.lieu] || ""}</div></div>${badgePeremption(p)}</div>`).join("") + `</div>`);
+}
+/** Plan batch : les plats du menu à venir regroupés, à cuisiner en une fois (le dimanche par exemple). */
+function planBatch() {
+  const cles = aCuisiner();
+  if (!cles.length) { toast("Aucun repas à préparer dans le menu"); return; }
+  const groupes = new Map();
+  for (const k of cles) {
+    const idR = etat.menu.repas[k].id, d = k.split("|")[0];
+    const g = groupes.get(idR) || { r: recetteParId(idR), cles: [], portions: 0 };
+    g.cles.push(k); g.portions += portionsAServir(); groupes.set(idR, g);
+  }
+  const lim = plusJours(CONSERVATION.frigo);
+  const temps = [...groupes.values()].reduce((s, g) => s + tempsTotal(g.r), 0);
+  ouvrirModale(`<div class="entete"><h2>🍱 Plan batch</h2><button class="croix" data-action="fermer">✕</button></div>
+    <p class="petit" style="color:var(--encre)">${groupes.size} plat(s) pour ${cles.length} repas, environ <b>${temps >= 60 ? Math.floor(temps / 60) + " h " + String(temps % 60).padStart(2, "0") : temps + " min"}</b> en cuisine (moins si tu enchaînes les cuissons au four).</p>
+    <div class="carte" style="padding:4px 12px;box-shadow:none;background:var(--creme)">${[...groupes.values()].map(g => {
+      const frigo = g.cles.filter(k => k.split("|")[0] <= lim).length, congel = g.cles.length - frigo;
+      return `<div class="produit" style="cursor:default"><div class="info"><div class="nom">${esc(g.r.nom)}</div>
+        <div class="petit">${String(Math.round(g.portions * 10) / 10).replace(".", ",")} portions · ${g.cles.map(k => libJour(k.split("|")[0]) + " " + (k.endsWith("midi") ? "midi" : "soir")).join(", ")}</div>
+        <div class="petit">${frigo ? `🧊 ${frigo} repas au frigo` : ""}${frigo && congel ? " · " : ""}${congel ? `❄️ ${congel} repas au congélo (au-delà de 3 jours)` : ""}</div></div></div>`;
+    }).join("")}</div>
+    <p class="petit">Conseil : commence par ce qui cuit longtemps au four, prépare les légumes de tous les plats d'un coup, puis laisse refroidir avant de ranger en boîtes.</p>
+    <div style="display:grid;gap:8px">
+      <button class="btn jaune plein" data-action="menu-courses">🛒 D'abord les courses qui manquent</button>
+      <button class="btn vert plein" data-action="menu-batch-go">🍱 J'ai tout cuisiné : ranger les portions</button></div>`);
+}
+async function cuisinerPlanBatch() {
+  if (!(await confirmer("Retirer les ingrédients de tous ces plats du stock et ranger les portions au frigo et au congélo ?", "Oui, c'est fait"))) return;
+  const lim = plusJours(CONSERVATION.frigo), groupes = new Map();
+  for (const k of aCuisiner()) { const idR = etat.menu.repas[k].id; (groupes.get(idR) || groupes.set(idR, []).get(idR)).push(k); }
+  let total = 0;
+  for (const [idR, cles] of groupes) {
+    const r = recetteParId(idR), parRepas = portionsAServir(), n = parRepas * cles.length;
+    deduireIngredients(r, n / (Number(r.portions) || 1));
+    etat.historique.push({ recette: r.id, date: dateISO(new Date()), batch: n });
+    const frigo = cles.filter(k => k.split("|")[0] <= lim).length;
+    rangerReste(r, frigo * parRepas, "frigo"); rangerReste(r, (cles.length - frigo) * parRepas, "congelateur");
+    cles.forEach(k => { etat.menu.repas[k].batch = true; });
+    total += n;
+  }
+  sauver(); fermerModale(); afficher();
+  toast(`🍱 ${Math.round(total)} portions rangées. Bravo, ta semaine est prête !`);
+}
+
+/* ================== RAPPELS (péremptions, pesée) ================== */
+/** Bandeau à l'ouverture : ce qui périme aujourd'hui ou demain, pesée de la semaine, une fois par jour. */
+function bandeauRappels() {
+  if (etat.rappels.vu === dateISO(new Date())) return "";
+  const vite = etat.inventaire.filter(p => { const j = joursRestants(p.peremption); return j !== null && j <= 1; });
+  const sansPesee = etat.profils.filter(p => p.actif && !poidsCetteSemaine(p.id) && peseesDe(p.id).length);
+  const jourPesee = Number(etat.rappels.jourPesee), retard = (new Date().getDay() + 6) % 7 >= (jourPesee + 6) % 7;
+  const l = [];
+  if (vite.length) l.push(`⏰ <b>${vite.length} produit${vite.length > 1 ? "s" : ""}</b> à manger aujourd'hui ou demain : ${vite.slice(0, 3).map(p => esc(p.nom)).join(", ")}${vite.length > 3 ? "…" : ""}`);
+  if (sansPesee.length && retard) l.push(`⚖️ Pesée de la semaine à faire pour ${sansPesee.map(p => esc(p.nom)).join(" et ")}`);
+  if (!l.length) return "";
+  return `<div class="carte rappel">${l.map(x => `<div>${x}</div>`).join("")}
+    <div class="rangee" style="margin-top:8px">${vite.length ? `<button class="btn mini jaune" data-action="aller" data-cible="stock">Voir le stock</button>` : ""}
+    ${sansPesee.length && retard ? `<button class="btn mini" data-action="voir-consos" data-id="${sansPesee[0].id}">Me peser</button>` : ""}
+    <button class="btn mini" data-action="rappels-vu">OK pour aujourd'hui</button></div></div>`;
+}
+function carteRappels() {
+  const r = etat.rappels;
+  const aVenir = etat.inventaire.filter(p => p.peremption && joursRestants(p.peremption) >= 0);
+  const nouveaux = aVenir.filter(p => !r.exportes.includes(p.id + p.peremption));
+  return `<div class="carte"><h3 style="margin-top:0">🔔 Rappels sur ton iPhone</h3>
+    <p class="petit">L'appli te prévient à chaque ouverture. Pour être prévenu même appli fermée, ajoute les rappels à ton <b>Calendrier</b> : une alerte la veille de chaque date de péremption, et ta pesée chaque semaine.</p>
+    <div class="grille2"><div><label class="lib">⚖️ Jour de pesée</label><select class="champ" data-rappel="jourPesee">${[1, 2, 3, 4, 5, 6, 0].map(j => `<option value="${j}" ${Number(r.jourPesee) === j ? "selected" : ""}>${["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"][j]}</option>`).join("")}</select></div>
+      <div><label class="lib">à</label><input class="champ" type="time" value="${esc(r.heurePesee)}" data-rappel="heurePesee"></div></div>
+    <button class="btn primaire plein" style="margin-top:10px" data-action="rappels-ics">📅 Ajouter au Calendrier${nouveaux.length || !r.peseeExportee ? ` (${nouveaux.length} produit${nouveaux.length > 1 ? "s" : ""}${r.peseeExportee ? "" : " + pesée"})` : ""}</button>
+    <p class="petit">Seuls les nouveaux produits sont ajoutés, pour éviter les doublons. ${r.exportes.length ? `<button class="croix" style="font-size:12px;text-decoration:underline;padding:0" data-action="rappels-ics" data-valeur="tout">Tout ajouter à nouveau</button>` : ""}</p></div>`;
+}
+/** Fichier iCalendar (.ics) : iPhone propose « Ajouter tout » dans Calendrier. */
+function exporterRappels(tout) {
+  const r = etat.rappels, pad = n => String(n).padStart(2, "0");
+  const icsDate = iso => iso.replace(/-/g, "");
+  const echap = t => String(t).replace(/[\\;,]/g, m => "\\" + m).replace(/\n/g, "\\n");
+  const now = new Date(), stamp = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + "T" + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + "00Z";
+  const ev = [];
+  const produits = etat.inventaire.filter(p => p.peremption && joursRestants(p.peremption) >= 0 && (tout || !r.exportes.includes(p.id + p.peremption)));
+  for (const p of produits) {
+    const lendemain = icsDate(plusJours(1, dateDe(p.peremption)));
+    ev.push(["BEGIN:VEVENT", `UID:cheefme-${p.id}-${icsDate(p.peremption)}@cheefme`, `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${icsDate(p.peremption)}`, `DTEND;VALUE=DATE:${lendemain}`,
+      `SUMMARY:${echap("⏰ " + p.nom + " à consommer")}`, `DESCRIPTION:${echap("CHEEFME : " + fmtQte(p.quantite, p.unite) + " (" + (LIEUX[p.lieu] || "") + "). Ouvre l'appli pour une idée de plat.")}`,
+      "TRANSP:TRANSPARENT", "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${echap(p.nom + " périme demain")}`, "TRIGGER:-PT15H", "END:VALARM", "END:VEVENT"].join("\r\n"));
+  }
+  const pesee = tout || !r.peseeExportee;
+  if (pesee) {
+    const j = Number(r.jourPesee), d = aujourdhui(); d.setDate(d.getDate() + ((j - d.getDay() + 7) % 7));
+    const [hh, mm] = String(r.heurePesee || "08:00").split(":");
+    ev.push(["BEGIN:VEVENT", "UID:cheefme-pesee@cheefme", `DTSTAMP:${stamp}`, `DTSTART:${icsDate(dateISO(d))}T${pad(hh)}${pad(mm)}00`, "DURATION:PT10M",
+      "RRULE:FREQ=WEEKLY", `SUMMARY:${echap("⚖️ Pesée de la semaine (CHEEFME)")}`, "DESCRIPTION:Note ton poids dans CHEEFME › Mes consos.",
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:C'est l'heure de te peser", "TRIGGER:PT0M", "END:VALARM", "END:VEVENT"].join("\r\n"));
+  }
+  if (!ev.length) { toast("✅ Tous tes rappels sont déjà dans le Calendrier"); return; }
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CHEEFME//Rappels//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", ...ev, "END:VCALENDAR"].join("\r\n");
+  r.exportes = [...new Set([...(tout ? [] : r.exportes), ...produits.map(p => p.id + p.peremption)])].slice(-400);
+  if (pesee) r.peseeExportee = true;
+  sauver(); afficher();
+  const fichier = new File([ics], "cheefme-rappels.ics", { type: "text/calendar" });
+  // Sur iPhone, ouvrir le fichier affiche « Ajouter tout » au Calendrier ; ailleurs on le télécharge
+  const url = URL.createObjectURL(fichier);
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const a = document.createElement("a"); a.href = url;
+  if (ios) a.target = "_blank"; else a.download = fichier.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  toast(`📅 ${produits.length} rappel(s)${pesee ? " + pesée hebdo" : ""} : choisis « Ajouter tout »`);
 }
 
 /* ================== DICTÉE VOCALE (liste de courses) ================== */
@@ -2612,6 +3099,7 @@ function vueReglages() {
         </div></div>`).join("")}
     <button class="btn mini" style="margin-top:10px" data-action="ajout-profil">➕ Ajouter une personne</button>
   </div>
+  ${carteRappels()}
   <div class="carte"><h3 style="margin-top:0">⏱️ Temps en cuisine (max)</h3>
     <div class="grille2"><div><label class="lib">En semaine</label>${selTemps("tempsSemaine", g.tempsSemaine)}</div>
     <div><label class="lib">Le week-end</label>${selTemps("tempsWeekend", g.tempsWeekend)}</div></div></div>
@@ -2632,7 +3120,7 @@ function vueReglages() {
     <div class="rangee"><button class="btn" data-action="exporter">📤 Exporter</button>
     <label class="btn">📥 Importer<input type="file" accept="application/json,.json" id="import" hidden></label></div></div>
   <div class="carte"><h3 style="margin-top:0">📚 Recettes</h3>
-    <p class="petit">${BASE.recettes.length} recettes · version ${esc(BASE.version)}. Elles se mettent à jour toutes seules à chaque ouverture avec internet.</p>
+    <p class="petit">${BASE.recettes.length} recettes${(etat.recettesPerso || []).length ? " + " + etat.recettesPerso.length + " à toi" : ""} · version ${esc(BASE.version)}. Elles se mettent à jour toutes seules à chaque ouverture avec internet.</p>
     <button class="btn" data-action="maj-recettes">🔄 Vérifier maintenant</button></div>
   <p class="petit" style="text-align:center">CHEEFME v${VERSION_APPLI} · <button class="croix" style="font-size:13px;text-decoration:underline" data-action="reinitialiser">Tout effacer</button></p>`;
   return h;
@@ -2734,7 +3222,7 @@ function majVerrou() {
 document.addEventListener("visibilitychange", () => { if (cuisine && document.visibilityState === "visible") { garderEcranAllume(); ticMinuteurs(); } });
 
 function ouvrirCuisine(idR) {
-  const r = BASE.recettes.find(x => String(x.id) === String(idR));
+  const r = toutesRecettes().find(x => String(x.id) === String(idR));
   if (!r) return;
   fermerModale();
   cuisine = { r, i: 0, coches: new Set(), minuteurs: cuisine && cuisine.r.id === r.id ? cuisine.minuteurs : [], verrou: null, tic: null, audio: null };
@@ -2921,6 +3409,37 @@ document.addEventListener("click", async e => {
       if (await confirmer("Retirer cette personne ?", "Retirer")) { etat.profils = etat.profils.filter(p => p.id !== idEl); sauver(); afficher(); } break;
     case "equip": { const l = etat.reglages.equipement, v = el.dataset.valeur; etat.reglages.equipement = l.includes(v) ? l.filter(x => x !== v) : [...l, v]; sauver(); afficher(); break; }
     case "exporter": exporter(); break;
+    /* Favoris, notes, menu, batch, rappels */
+    case "fav": basculerFavori(idEl, el); break;
+    case "perso-nouvelle": if (window.CheefPerso) CheefPerso.ouvrir(); else toast("📴 Module indisponible : rouvre l'appli avec internet"); break;
+    case "perso-modifier": window.CheefPerso && CheefPerso.ouvrir(idEl); break;
+    case "perso-supprimer": window.CheefPerso && CheefPerso.supprimer(idEl); break;
+    case "noter": noterRecette(idEl, Number(el.dataset.valeur), el); break;
+    case "sous-vue": sousVueIdees = el.dataset.valeur; afficher(); window.scrollTo(0, 0); break;
+    case "menu-semaine": menuDecalage = Number(el.dataset.valeur); afficher(); break;
+    case "menu-generer": genererMenu(); break;
+    case "menu-vider":
+      if (await confirmer("Vider le menu de cette semaine ?", "Vider")) { joursMenu().forEach(d => etat.menu.creneaux.concat(["midi", "soir"]).forEach(c => delete etat.menu.repas[d + "|" + c])); sauver(); afficher(); }
+      break;
+    case "menu-creneau": { const c = el.dataset.valeur, l = etat.menu.creneaux; etat.menu.creneaux = l.includes(c) ? (l.length > 1 ? l.filter(x => x !== c) : l) : ["midi", "soir"].filter(x => x === c || l.includes(x)); sauver(); afficher(); break; }
+    case "menu-batch-mode": etat.menu.batch = !etat.menu.batch; sauver(); afficher(); break;
+    case "menu-changer": changerCreneau(el.dataset.cle); break;
+    case "menu-retirer": delete etat.menu.repas[el.dataset.cle]; sauver(); afficher(); break;
+    case "menu-choisir": choisirPourCreneau(el.dataset.cle); break;
+    case "menu-mettre": mettreAuMenu(el.dataset.cle, idEl); break;
+    case "menu-depuis-fiche": choisirCreneauPour(idEl); break;
+    case "menu-courses": coursesDuMenu(); break;
+    case "menu-plan-batch": planBatch(); break;
+    case "menu-batch-go": cuisinerPlanBatch(); break;
+    case "batch": ouvrirBatch(idEl); break;
+    case "batch-portions": { const i = $("#b-portions"); i.value = Math.max(1, Math.min(40, (Number(i.value) || 0) + Number(el.dataset.delta))); apercuBatch(); break; }
+    case "batch-valider": validerBatch(idEl); break;
+    case "reste": ouvrirReste(idEl); break;
+    case "reste-manger": mangerReste(idEl, el.dataset.profil); break;
+    case "reste-congeler": { const p = etat.inventaire.find(x => x.id === idEl); p.lieu = "congelateur"; p.peremption = plusJours(CONSERVATION.congelateur); sauver(); fermerModale(); afficher(); toast("❄️ Rangé au congélo : à manger d'ici 3 mois"); break; }
+    case "reste-modifier": ouvrirProduit(idEl); break;
+    case "rappels-vu": etat.rappels.vu = dateISO(new Date()); sauver(); afficher(); break;
+    case "rappels-ics": exporterRappels(el.dataset.valeur === "tout"); break;
     case "chercher-code": chercherProduit($("#f-code").value); break;
     case "effacer-recherche": {
       const i = el.parentElement.querySelector("input");
@@ -2987,6 +3506,13 @@ document.addEventListener("toggle", e => {
   }
 }, true);
 // Saisies (recherche, réglages, profils)
+document.addEventListener("change", e => {
+  const c = e.target.dataset && e.target.dataset.rappel;
+  if (!c) return;
+  etat.rappels[c] = c === "jourPesee" ? Number(e.target.value) : e.target.value;
+  etat.rappels.peseeExportee = false; // l'horaire a changé : la pesée sera proposée à nouveau
+  sauver(); afficher();
+});
 document.addEventListener("input", e => {
   const el = e.target;
   if (el.id === "c-qte") { apercuConso(); return; }
@@ -3040,5 +3566,6 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   navigator.serviceWorker.register("sw.js").catch(e => console.warn("Service worker", e));
 }
 </script>
+<script src="recettes-perso.js"></script>
 </body>
 </html>

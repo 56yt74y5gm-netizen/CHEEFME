@@ -8,6 +8,7 @@ cp src/manifest.webmanifest docs/
 cp -r src/lib docs/
 cp -r src/fonts docs/
 cp recettes.json docs/recettes.json
+cp src/recettes-perso.js src/aliments.json docs/
 sed "s/__VERSION__/$V/" src/sw.js > docs/sw.js
 python3 - <<'PY'
 import json
