@@ -1,0 +1,5 @@
+Bibliothèques tierces incluses (non modifiées) :
+- ZXing (@zxing/library 0.23.0) : lecture des codes-barres. Licence Apache 2.0.
+- Tesseract.js 7.0.0 et tesseract.js-core 6.1.2 : lecture de texte. Licence Apache 2.0.
+- Données de langue française (tessdata best_int, @tesseract.js-data/fra) : licence Apache 2.0.
+Données produits : Open Food Facts (openfoodfacts.org), licence ODbL.

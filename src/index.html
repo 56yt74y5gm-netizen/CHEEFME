@@ -154,6 +154,15 @@ table.nut td.nd{color:var(--gris);font-style:italic;font-size:12px}
 .ecoute{font-size:60px;text-align:center;animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.15)}}
 
+/* ---------- Scan des produits ---------- */
+.scan{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 4px}
+.scan .btn{flex-direction:column;padding:8px 4px;font-size:12px;gap:2px;text-align:center}
+.scan .btn span{font-size:22px}
+#scan-statut{font-size:13px;font-weight:700;min-height:18px;margin:4px 0}
+.nut-saisie{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}
+.nut-saisie label{font-size:12px;font-weight:800}
+.nut-saisie input{padding:7px 9px}
+
 /* ---------- Courses ---------- */
 .article{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:2px dashed #eadbc8}
 .article:last-child{border-bottom:0}
@@ -216,7 +225,7 @@ table.nut td.nd{color:var(--gris);font-style:italic;font-size:12px}
    Tout est stocké localement (localStorage) sur le téléphone.
    ========================================================= */
 
-const VERSION_APPLI = "2.0.0";
+const VERSION_APPLI = "2.1.0";
 const CLE_DONNEES = "cheefme_donnees_v1";   // inventaire, courses, réglages
 const CLE_RECETTES = "cheefme_recettes_v1"; // dernière base de recettes téléchargée
 
@@ -595,7 +604,7 @@ function vueStock() {
     <div class="produit" data-action="editer" data-id="${p.id}">
       <div class="emo">${(CATEGORIES[p.categorie] || "📦").split(" ")[0]}</div>
       <div class="info"><div class="nom">${esc(p.nom)}</div>
-        <div class="petit">${esc(fmtQte(p.quantite, p.unite))} · ${LIEUX[p.lieu] || ""}</div></div>
+        <div class="petit">${esc(fmtQte(p.quantite, p.unite))} · ${LIEUX[p.lieu] || ""}${p.nutrition_100g && typeof p.nutrition_100g.kcal === "number" ? ` · ${Math.round(p.nutrition_100g.kcal)} kcal/100 g` : ""}</div></div>
       ${badgePeremption(p)}
     </div>`).join("") + `</div>`;
   return h;
@@ -612,6 +621,12 @@ function ouvrirProduit(idProduit) {
   const plusJ = n => dateISO(new Date(aujourdhui().getTime() + n * 864e5));
   ouvrirModale(`
     <div class="entete"><h2>${p.id ? "✏️ Modifier" : "➕ Ajouter un produit"}</h2><button class="croix" data-action="fermer">✕</button></div>
+    <div class="scan">
+      <label class="btn"><span>📷</span>Code-barres<input type="file" accept="image/*" capture="environment" hidden data-scan="code"></label>
+      <label class="btn"><span>📅</span>Date<input type="file" accept="image/*" capture="environment" hidden data-scan="date"></label>
+      <label class="btn"><span>🏷️</span>Tableau nutri.<input type="file" accept="image/*" capture="environment" hidden data-scan="nutri"></label>
+    </div>
+    <div id="scan-statut" class="petit"></div>
     <label class="lib">Nom</label>
     <input class="champ" id="f-nom" list="catalogue" value="${esc(p.nom)}" placeholder="ex. Blanc de poulet" autocomplete="off">
     <datalist id="catalogue">${Object.values(BASE.ingredients).map(i => `<option value="${esc(i.nom)}">`).join("")}</datalist>
@@ -627,6 +642,13 @@ function ouvrirProduit(idProduit) {
       ${[[2, "+2 j"], [5, "+5 j"], [7, "+1 sem"], [30, "+1 mois"]].map(([n, l]) => `<button class="puce" data-action="date-rapide" data-date="${plusJ(n)}">${l}</button>`).join("")}
       <button class="puce" data-action="date-rapide" data-date="">Sans date</button>
     </div>
+    <label class="lib">Code-barres <span class="petit">(tu peux aussi le taper)</span></label>
+    <div class="rangee" style="flex-wrap:nowrap"><input class="champ" id="f-code" inputmode="numeric" value="${esc(p.codeBarres || "")}" placeholder="ex. 3017620422003">
+      <button class="btn" data-action="chercher-code">🔎</button></div>
+    <label class="lib">📊 Valeurs nutritionnelles <span class="petit">(pour 100 g ou 100 ml)</span></label>
+    <div class="nut-saisie">${NUTRIMENTS.map(([k, lib, u]) => `<div><label>${lib} (${u})</label>
+      <input class="champ" type="number" inputmode="decimal" step="any" min="0" data-nut="${k}" value="${p.nutrition_100g && typeof p.nutrition_100g[k] === "number" ? p.nutrition_100g[k] : ""}" placeholder="non disponible"></div>`).join("")}</div>
+    ${p.marque ? `<p class="petit">Marque : ${esc(p.marque)}</p>` : ""}
     <div class="rangee" style="margin-top:18px">
       <button class="btn primaire" style="flex:1" data-action="sauver-produit" data-id="${p.id || ""}">💾 Enregistrer</button>
       ${p.id ? `<button class="btn" data-action="supprimer-produit" data-id="${p.id}">🗑️</button>` : ""}
@@ -640,7 +662,7 @@ function ouvrirProduit(idProduit) {
     if (LIEUX[i.stockage]) $("#f-lieu").value = i.stockage;
     $("#f-unite").value = normUnite(i.unite) === "piece" ? "pièce" : (i.unite || "g");
   });
-  if (!p.id) setTimeout(() => $("#f-nom").focus(), 150);
+  produitScanne = {};
 }
 function sauverProduit(idProduit) {
   const nom = $("#f-nom").value.trim();
@@ -649,12 +671,228 @@ function sauverProduit(idProduit) {
   const data = {
     nom, ingId: trouve ? trouve[0] : null,
     quantite: $("#f-qte").value === "" ? "" : Number($("#f-qte").value),
-    unite: $("#f-unite").value, categorie: $("#f-cat").value, lieu: $("#f-lieu").value, peremption: $("#f-date").value
+    unite: $("#f-unite").value, categorie: $("#f-cat").value, lieu: $("#f-lieu").value, peremption: $("#f-date").value,
+    codeBarres: $("#f-code").value.trim(), marque: produitScanne.marque || (etat.inventaire.find(x => x.id === idProduit) || {}).marque || ""
   };
+  // Valeurs nutritionnelles saisies ou scannées (vide = non disponible)
+  const nut = {}; let auMoinsUne = false;
+  document.querySelectorAll("[data-nut]").forEach(i => { const v = i.value === "" ? null : Number(i.value); nut[i.dataset.nut] = isFinite(v) ? v : null; if (v !== null) auMoinsUne = true; });
+  data.nutrition_100g = auMoinsUne ? nut : null;
   if (idProduit) Object.assign(etat.inventaire.find(x => x.id === idProduit), data);
   else etat.inventaire.push({ id: id(), ...data });
   sauver(); fermerModale(); afficher(); toast(idProduit ? "✏️ Produit modifié" : "✅ " + nom + " ajouté");
 }
+/* ================== SCAN : code-barres, date, tableau nutritionnel ==================
+   - Code-barres : lu sur la photo (bibliothèque ZXing, ou lecteur intégré du navigateur),
+     puis fiche produit sur Open Food Facts (base ouverte et gratuite, internet nécessaire).
+   - Date et tableau : lecture du texte de la photo (Tesseract, sur le téléphone).
+   Les bibliothèques sont chargées seulement au premier scan, puis gardées hors ligne. */
+let produitScanne = {};
+const statut = (m) => { const e = $("#scan-statut"); if (e) e.innerHTML = m; };
+const chargements = {};
+function chargerScript(src) {
+  return chargements[src] ||= new Promise((ok, ko) => {
+    const s = document.createElement("script"); s.src = src; s.onload = ok;
+    s.onerror = () => { delete chargements[src]; ko(new Error("chargement " + src)); };
+    document.head.appendChild(s);
+  });
+}
+/** Charge la photo en la réduisant (les photos d'iPhone font 12 Mpx). */
+async function photoVersCanvas(fichier, max = 1600) {
+  const url = URL.createObjectURL(fichier);
+  try {
+    const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; });
+    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const ctx = c.getContext("2d", { willReadFrequently: true });
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); // fond blanc (images transparentes)
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    return c;
+  } finally { URL.revokeObjectURL(url); }
+}
+/** Contraste renforcé en niveaux de gris : aide la lecture des dates imprimées. */
+function contraster(c) {
+  const ctx = c.getContext("2d", { willReadFrequently: true }), d = ctx.getImageData(0, 0, c.width, c.height), px = d.data;
+  for (let i = 0; i < px.length; i += 4) {
+    const g = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+    const v = Math.max(0, Math.min(255, (g - 128) * 1.6 + 128));
+    px[i] = px[i + 1] = px[i + 2] = v;
+  }
+  ctx.putImageData(d, 0, 0); return c;
+}
+
+/* ---------- Code-barres ---------- */
+async function lireCodeBarres(fichier) {
+  statut("⏳ Je cherche le code-barres…");
+  for (const max of [1600, 1000, 2400]) {
+    const photo = await photoVersCanvas(fichier, max);
+    // Marge blanche autour : ZXing a besoin d'une « zone de silence » autour des barres
+    const m = Math.round(Math.max(photo.width, photo.height) * 0.08), c = document.createElement("canvas");
+    c.width = photo.width + 2 * m; c.height = photo.height + 2 * m;
+    const cx = c.getContext("2d", { willReadFrequently: true }); cx.fillStyle = "#fff"; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(photo, m, m);
+    if ("BarcodeDetector" in window) {
+      try {
+        const r = await new BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e"] }).detect(c);
+        if (r[0]) return r[0].rawValue;
+      } catch (e) { }
+    }
+    await chargerScript("lib/zxing.min.js");
+    const Z = window.ZXing, hints = new Map();
+    hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E]);
+    hints.set(Z.DecodeHintType.TRY_HARDER, true);
+    const lecteur = new Z.MultiFormatReader(); lecteur.setHints(hints);
+    for (const bin of [Z.HybridBinarizer, Z.GlobalHistogramBinarizer]) {
+      try {
+        const src = new Z.HTMLCanvasElementLuminanceSource(c);
+        return lecteur.decode(new Z.BinaryBitmap(new bin(src))).getText();
+      } catch (e) { }
+    }
+  }
+  return null;
+}
+const CATEGORIES_OFF = [[/frozen|surgel/, "surgele"], [/beverage|boisson|drink|water|juice/, "boissons"],
+  [/fruit|vegetable|legume/, "fruits-legumes"], [/meat|fish|seafood|viande|poisson|poultr|ham/, "viande-poisson"],
+  [/dair|chees|yogurt|milk|fromage|lait|cream|egg|butter/, "frais"]];
+/** Fiche produit Open Food Facts → remplit le formulaire. */
+async function chercherProduit(code) {
+  code = String(code || "").replace(/\D/g, "");
+  if (code.length < 8) { statut("⚠️ Code-barres trop court"); return; }
+  $("#f-code").value = code;
+  statut("⏳ Recherche du produit " + code + " sur Open Food Facts…");
+  try {
+    const rep = await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,product_name_fr,generic_name_fr,brands,product_quantity,product_quantity_unit,quantity,categories_tags,nutriments`);
+    const j = await rep.json();
+    if (j.status !== 1 || !j.product) { statut("🤷 Produit inconnu d'Open Food Facts. Remplis la fiche à la main, ou prends en photo le tableau nutritionnel 🏷️."); return; }
+    const pr = j.product, n = pr.nutriments || {};
+    const nom = (pr.product_name_fr || pr.product_name || pr.generic_name_fr || "").trim();
+    if (nom) $("#f-nom").value = nom;
+    produitScanne.marque = (pr.brands || "").split(",")[0].trim();
+    const q = Number(pr.product_quantity), u = String(pr.product_quantity_unit || "g").toLowerCase();
+    if (q > 0) { $("#f-qte").value = q; $("#f-unite").value = u === "ml" ? "ml" : u === "cl" ? "cl" : u === "l" ? "L" : u === "kg" ? "kg" : "g"; }
+    const tags = (pr.categories_tags || []).join(" ");
+    const cat = (CATEGORIES_OFF.find(([re]) => re.test(tags)) || [null, "epicerie"])[1];
+    $("#f-cat").value = cat;
+    $("#f-lieu").value = cat === "surgele" ? "congelateur" : ["frais", "viande-poisson"].includes(cat) ? "frigo" : "placard";
+    const champs = { kcal: n["energy-kcal_100g"] ?? (n["energy_100g"] ? n["energy_100g"] / 4.184 : undefined), proteines: n.proteins_100g, glucides: n.carbohydrates_100g,
+      sucres: n.sugars_100g, lipides: n.fat_100g, fibres: n.fiber_100g, sel: n.salt_100g };
+    let nb = 0;
+    for (const [k, v] of Object.entries(champs)) {
+      const i = document.querySelector(`[data-nut="${k}"]`);
+      if (i && typeof v === "number" && isFinite(v)) { i.value = Math.round(v * 100) / 100; nb++; }
+    }
+    statut(`✅ ${esc(nom || "Produit trouvé")}${produitScanne.marque ? " (" + esc(produitScanne.marque) + ")" : ""} · ${nb}/7 valeurs nutritionnelles. Vérifie puis ajoute la date 📅.`);
+  } catch (e) {
+    statut("📴 Pas de connexion à Open Food Facts. Réessaie plus tard ou remplis à la main.");
+  }
+}
+
+/* ---------- Lecture de texte (date, tableau nutritionnel) ---------- */
+let ocrWorker = null;
+async function lireTexte(fichier, mode) {
+  statut("⏳ Préparation de la lecture (la 1re fois, quelques secondes)…");
+  await chargerScript("lib/tesseract/tesseract.min.js");
+  if (!ocrWorker) {
+    const base = new URL("lib/tesseract/", location.href).href;
+    ocrWorker = await Tesseract.createWorker("fra", 1, { workerPath: base + "worker.min.js", corePath: base, langPath: base, gzip: true });
+  }
+  statut("⏳ Lecture de la photo…");
+  const c = contraster(await photoVersCanvas(fichier, 1800));
+  // 4 = colonnes de texte (adapté aux tableaux), 11 = texte épars (adapté aux dates)
+  await ocrWorker.setParameters({ tessedit_pageseg_mode: mode || "11" });
+  const { data } = await ocrWorker.recognize(c);
+  return data.text || "";
+}
+const MOIS = { janv: 1, jan: 1, fevr: 2, fev: 2, feb: 2, mars: 3, mar: 3, avr: 4, apr: 4, mai: 5, may: 5, juin: 6, jun: 6, juil: 7, jul: 7, aout: 8, aou: 8, aug: 8, sept: 9, sep: 9, oct: 10, nov: 11, dec: 12 };
+/** Cherche une date de péremption plausible dans le texte lu. */
+function trouverDate(texte) {
+  // Le « O » lu à la place d'un zéro à côté d'un chiffre redevient « 0 »
+  const brut = texte.replace(/(\d)[oO]/g, "$10").replace(/[oO](\d)/g, "0$1");
+  const t = norm(brut);
+  const auj = aujourdhui(), candidates = [];
+  const ajoute = (j, m, a, pos, precision) => {
+    a = a < 100 ? 2000 + a : a;
+    if (!j) j = new Date(a, m, 0).getDate(); // « 05/2027 » (DDM) : dernier jour du mois
+    const d = new Date(a, m - 1, j);
+    if (d.getMonth() !== m - 1 || d.getDate() !== j) return;
+    const ecart = (d - auj) / 864e5;
+    if (ecart < -60 || ecart > 5 * 365) return;
+    candidates.push({ d, pos, precision });
+  };
+  let r;
+  const reNum = /(\d{1,2})\s?[\/.\-]\s?(\d{1,2})\s?[\/.\-]\s?(\d{2,4})/g;
+  while ((r = reNum.exec(brut))) ajoute(+r[1], +r[2], +r[3], r.index, 3);
+  const reMoisAn = /(^|[^\d\/.\-])(\d{1,2})\s?[\/.\-]\s?(20\d{2})(?![\d\/.\-])/g;
+  while ((r = reMoisAn.exec(brut))) ajoute(0, +r[2], +r[3], r.index, 2);
+  const reTexte = /(\d{1,2})?\s?(janv|jan|fevr|fev|feb|mars|mar|avr|apr|mai|may|juin|jun|juil|jul|aout|aou|aug|sept|sep|oct|nov|dec)[a-z]*\.?\s?(\d{2,4})/g;
+  while ((r = reTexte.exec(t))) ajoute(r[1] ? +r[1] : 0, MOIS[r[2]], +r[3], r.index, r[1] ? 3 : 2);
+  const reJourMois = /(^|[^\d\/.\-])(\d{1,2})\s?[\/.\-]\s?(\d{1,2})(?![\d\/.\-])/g;
+  while ((r = reJourMois.exec(brut))) {
+    const a = auj.getFullYear(), j = +r[2], m = +r[3];
+    const d = new Date(a, m - 1, j);
+    ajoute(j, m, d < new Date(auj.getTime() - 30 * 864e5) ? a + 1 : a, r.index, 1);
+  }
+  if (!candidates.length) return null;
+  // Priorité aux dates les plus complètes, puis à celles qui suivent « à consommer », « DLC », « DDM »…
+  const mots = [...norm(texte).matchAll(/consommer|dlc|ddm|avant|exp|best|limite/g)].map(x => x.index);
+  candidates.sort((a, b) => b.precision - a.precision || (mots.length ? Math.min(...mots.map(m => Math.abs(a.pos - m))) - Math.min(...mots.map(m => Math.abs(b.pos - m))) : 0));
+  return dateISO(candidates[0].d);
+}
+/** Extrait les valeurs d'un tableau nutritionnel (pour 100 g). */
+function lireTableau(texte) {
+  const lignes = texte.split(/\n/).map(l => norm(l.replace(/(\d),(\d)/g, "$1.$2")).replace(/(\d) (\d)/g, "$1.$2")).filter(Boolean);
+  const nombre = l => {
+    const m = l.match(/(\d+(?:\.\d+)?)\s*(g\b|mg\b)?/);
+    if (!m) return null;
+    let t = m[1];
+    // Erreur de lecture fréquente : le « g » collé au nombre est lu « 9 » (« 30,99 » pour « 30,9 g »)
+    if (!m[2] && t.length > 1 && t.endsWith("9")) t = t.slice(0, -1);
+    if (!t.includes(".") && t.length > 1 && t.startsWith("0")) t = "0." + t.slice(1); // « 0107 » pour « 0,107 »
+    let v = parseFloat(t);
+    // Plus de 100 g pour 100 g est impossible : la virgule a été perdue (« 575 » pour « 57,5 »)
+    if (!t.includes(".") && v > 100) v = v / 10;
+    return v;
+  };
+  const res = {};
+  for (const l of lignes) {
+    const sansDont = !/\bdont\b/.test(l);
+    if (/kcal/.test(l) && res.kcal === undefined) { const m = l.match(/(\d+(?:\.\d+)?)\s*kcal/); if (m) res.kcal = parseFloat(m[1]); }
+    else if (/(matieres grasses|lipides|graisses)/.test(l) && sansDont && res.lipides === undefined) res.lipides = nombre(l);
+    else if (/glucides/.test(l) && sansDont && res.glucides === undefined) res.glucides = nombre(l);
+    else if (/sucres/.test(l) && res.sucres === undefined) res.sucres = nombre(l);
+    else if (/fibres/.test(l) && res.fibres === undefined) res.fibres = nombre(l);
+    else if (/proteines/.test(l) && res.proteines === undefined) res.proteines = nombre(l);
+    else if (/\bsel\b/.test(l) && res.sel === undefined) res.sel = nombre(l);
+  }
+  // kcal parfois sur la ligne suivant « Énergie » : « 1046 kJ / 250 kcal » est déjà géré ci-dessus
+  return res;
+}
+async function scanner(type, fichier) {
+  try {
+    if (type === "code") {
+      const code = await lireCodeBarres(fichier);
+      if (!code) { statut("🔍 Code-barres illisible. Rapproche-toi, avec de la lumière, ou tape les chiffres ci-dessous."); return; }
+      await chercherProduit(code);
+    } else if (type === "date") {
+      const texte = await lireTexte(fichier);
+      const d = trouverDate(texte);
+      if (d) { $("#f-date").value = d; statut(`📅 Date lue : <b>${new Date(d + "T00:00").toLocaleDateString("fr-FR")}</b>. Vérifie qu'elle est juste.`); }
+      else statut("🤷 Je n'ai pas trouvé de date. Cadre bien la date, en gros plan, ou saisis-la à la main.");
+    } else if (type === "nutri") {
+      const v = lireTableau(await lireTexte(fichier, "4"));
+      let nb = 0;
+      for (const [k, x] of Object.entries(v)) {
+        const i = document.querySelector(`[data-nut="${k}"]`);
+        if (i && typeof x === "number" && isFinite(x)) { i.value = x; nb++; }
+      }
+      statut(nb ? `🏷️ ${nb}/7 valeurs lues. Vérifie-les (la lecture peut se tromper sur un chiffre).` : "🤷 Tableau illisible. Prends-le bien à plat, en gros plan, ou essaie le code-barres 📷.");
+    }
+  } catch (e) {
+    console.warn(e);
+    statut("⚠️ Le scan n'a pas marché (" + esc(e.message || e) + "). Vérifie ta connexion pour le premier usage.");
+  }
+}
+
 /** Ajoute quelques produits du catalogue pour tester l'appli. */
 function remplirExemple() {
   // On prend les 4 recettes compatibles les plus simples et on met leurs ingrédients en stock
@@ -1135,6 +1373,7 @@ document.addEventListener("click", async e => {
       if (await confirmer("Retirer cette personne ?", "Retirer")) { etat.profils = etat.profils.filter(p => p.id !== idEl); sauver(); afficher(); } break;
     case "equip": { const l = etat.reglages.equipement, v = el.dataset.valeur; etat.reglages.equipement = l.includes(v) ? l.filter(x => x !== v) : [...l, v]; sauver(); afficher(); break; }
     case "exporter": exporter(); break;
+    case "chercher-code": chercherProduit($("#f-code").value); break;
     case "kcal-jour": {
       const p = etat.profils.find(x => x.id === idEl), d = dateISO(new Date());
       const c = (etat.journal[d] ||= {})[p.id] ||= {};
@@ -1182,6 +1421,7 @@ document.addEventListener("change", e => {
     }
     sauver(); afficher();
   } else if (el.id === "import" && el.files[0]) importer(el.files[0]);
+  else if (el.dataset.scan && el.files[0]) { scanner(el.dataset.scan, el.files[0]); el.value = ""; }
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target.id === "c-nom") ajouterArticleManuel();
