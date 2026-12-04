@@ -284,7 +284,7 @@ mark{background:var(--orange-clair);color:inherit;border-radius:4px;padding:0 1p
 .modale .entete{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .modale .entete h2{margin:0;flex:1}
 .modale .entete .croix{width:36px;height:36px;border-radius:50%;background:#F5EDE4;color:var(--encre);font-size:15px;padding:0;flex:none}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + var(--safe-b));z-index:60;
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + var(--safe-b));z-index:75;
   background:var(--encre);color:#fff;padding:11px 18px;border-radius:18px;font-weight:800;font-size:14px;
   max-width:90%;text-align:center;box-shadow:var(--ombre-forte);animation:toast .3s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes toast{from{transform:translate(-50%,16px);opacity:0}}
@@ -294,6 +294,50 @@ mark{background:var(--orange-clair);color:inherit;border-radius:4px;padding:0 1p
 .profil-ligne:last-child{border-bottom:0}
 .stepper{display:inline-flex;align-items:center;gap:8px}
 .stepper b{min-width:22px;text-align:center}
+
+/* ---------- Mode cuisine (plein écran) ---------- */
+#cuisine{position:fixed;inset:0;z-index:65;background:var(--creme);display:flex;flex-direction:column;
+  padding:calc(var(--safe-t) + 10px) 16px calc(14px + var(--safe-b));animation:apparait-fond .2s ease-out}
+#cuisine .cuisine-haut{display:flex;align-items:center;gap:10px}
+#cuisine .rond{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#F5EDE4;color:var(--encre);font-size:16px;font-weight:900;cursor:pointer}
+#cuisine .cuisine-titre{flex:1;min-width:0;display:flex;flex-direction:column}
+#cuisine .cuisine-titre b{font-family:var(--titre);font-size:17px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cuisine .cuisine-titre span{font-size:13px;color:var(--gris);font-weight:800}
+#cuisine .verrou{border:0;font:inherit;font-size:11px;font-weight:900;padding:7px 10px;border-radius:999px;background:#F5EDE4;color:var(--gris);white-space:nowrap;cursor:pointer}
+#cuisine .verrou.ok{background:var(--orange-clair);color:#6B4400}
+#cuisine .cuisine-progres{height:8px;border-radius:8px;background:#F3EADF;margin:12px 0 4px;overflow:hidden}
+#cuisine .cuisine-progres span{display:block;height:100%;background:var(--tomate);border-radius:8px;transition:width .35s ease-out}
+#cuisine .cuisine-corps{flex:1;overflow:auto;padding:14px 2px 10px;animation:glisse .3s ease-out}
+@keyframes glisse{from{opacity:0;transform:translateX(24px)}}
+#cuisine .etape-num{width:62px;height:62px;border-radius:22px;background:var(--peche);font-family:var(--titre);font-size:32px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+#cuisine .etape-texte{font-size:clamp(22px,6.4vw,30px);line-height:1.38;font-weight:700;margin:0}
+#cuisine .duree{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:14px;background:var(--vert-clair);color:#24561F;
+  font:inherit;font-size:.9em;font-weight:900;padding:2px 10px;margin:2px 0;cursor:pointer;box-shadow:0 3px 0 #B5D99A}
+#cuisine .duree:active{transform:translateY(2px);box-shadow:none}
+#cuisine .ensuite{margin-top:26px;padding:12px 14px;border-radius:18px;background:#fff;box-shadow:var(--ombre);font-size:15px;color:var(--gris)}
+#cuisine .ensuite span{display:block;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:var(--tomate);margin-bottom:2px}
+#cuisine .mise-en-place{list-style:none;padding:0;margin:12px 0 0;background:#fff;border-radius:22px;box-shadow:var(--ombre)}
+#cuisine .mise-en-place li{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1.5px solid var(--trait);font-size:18px;cursor:pointer}
+#cuisine .mise-en-place li:last-child{border-bottom:0}
+#cuisine .mise-en-place .case{width:28px;height:28px;flex:none;border-radius:9px;border:2px solid #E4D6C7;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
+#cuisine .mise-en-place .nom{flex:1}
+#cuisine .mise-en-place li.fait .case{background:var(--bouton-vert);border-color:var(--bouton-vert)}
+#cuisine .mise-en-place li.fait .nom,#cuisine .mise-en-place li.fait b{color:var(--gris);text-decoration:line-through}
+#cuisine .minuteurs{display:grid;gap:8px}
+#cuisine .minuteurs:not(:empty){padding:6px 0 10px}
+#cuisine .minuteur{display:flex;align-items:center;gap:8px;background:var(--encre);color:#fff;border-radius:20px;padding:8px 8px 8px 16px;animation:monte .25s ease-out}
+#cuisine .minuteur .info{flex:1;min-width:0;display:flex;flex-direction:column}
+#cuisine .minuteur .info span{font-size:12px;color:#E9DCCF;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cuisine .minuteur .info b{font-family:var(--titre);font-size:28px;line-height:1.05;font-variant-numeric:tabular-nums}
+#cuisine .minuteur .rond{background:rgba(255,255,255,.14);color:#fff}
+#cuisine .minuteur.pause{opacity:.7}
+#cuisine .minuteur.sonne{background:var(--bouton);animation:sonne .6s ease-in-out infinite alternate}
+@keyframes sonne{from{transform:scale(1)}to{transform:scale(1.03)}}
+#cuisine.alarme{animation:clignote 1s step-end infinite}
+@keyframes clignote{50%{background:var(--tomate-clair)}}
+#cuisine .cuisine-bas{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
+#cuisine .btn.grand{min-height:62px;font-size:18px;border-radius:20px;white-space:nowrap;padding:10px 12px}
 
 /* Moins d'animations si l'iPhone le demande (Accessibilité › Mouvement) */
 @media (prefers-reduced-motion: reduce){
@@ -1799,6 +1843,7 @@ function ouvrirRecette(idR) {
     <h3>📊 Nutrition</h3>${tabNut}
     <div style="display:grid;gap:10px;margin-top:16px">
       ${a.manquants.length ? `<button class="btn jaune plein" data-action="ajouter-manquants" data-id="${esc(r.id)}">🛒 Ajouter les ${a.manquants.length} manquant(s) aux courses</button>` : ""}
+      ${(r.etapes || []).length ? `<button class="btn primaire plein" data-action="cuisine-ouvrir" data-id="${esc(r.id)}">🔥 Mode cuisine : pas à pas, minuteurs</button>` : ""}
       <button class="btn vert plein" data-action="cuisine" data-id="${esc(r.id)}">👩‍🍳 J'ai cuisiné ce plat</button>
     </div>`);
 }
@@ -2863,6 +2908,185 @@ function toast(msg) {
 }
 
 /* =========================================================
+   MODE CUISINE : plein écran, une étape à la fois, écran qui reste
+   allumé et minuteurs détectés dans le texte des étapes.
+   ========================================================= */
+let cuisine = null; // { r, i, coches, minuteurs, verrou, tic, audio, debutX }
+/** Repère les durées dans une étape : « 10 min », « 12 à 15 min », « 1 h 30 », « 30 s ». */
+const RE_DUREE = /(\d+(?:[,.]\d+)?)(?:\s*(?:à|-)\s*(\d+(?:[,.]\d+)?))?\s*(min(?:utes?)?|h(?:eures?)?|s(?:econdes?)?)(?![a-zà-ÿ])(?:\s*(\d{1,2})(?![\d]))?/gi;
+function secondesDuree(n, unite, minutesEnPlus) {
+  const v = parseFloat(String(n).replace(",", "."));
+  const u = unite.toLowerCase()[0];
+  if (u === "h") return Math.round(v * 3600 + (Number(minutesEnPlus) || 0) * 60);
+  if (u === "s") return Math.round(v);
+  return Math.round(v * 60);
+}
+/** Texte de l'étape avec un bouton minuteur sur chaque durée trouvée. */
+function etapeAvecMinuteurs(texte, numero) {
+  return esc(texte).replace(RE_DUREE, (tout, a, b, unite, mPlus) => {
+    const sec = secondesDuree(a, unite, unite.toLowerCase()[0] === "h" ? mPlus : 0);
+    if (!sec || sec > 6 * 3600) return tout;
+    const lib = `Étape ${numero} · ${tout.trim()}`;
+    return `<button class="duree" data-action="cuisine-minuteur" data-sec="${sec}" data-lib="${esc(lib)}">⏱️ ${tout.trim()}</button>`;
+  });
+}
+const fmtChrono = s => { s = Math.max(0, Math.ceil(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); };
+
+/** Garde l'écran allumé (API Wake Lock, iPhone avec iOS 16.4 ou plus). */
+async function garderEcranAllume() {
+  if (!cuisine || !("wakeLock" in navigator) || document.visibilityState !== "visible") return majVerrou();
+  try {
+    cuisine.verrou = await navigator.wakeLock.request("screen");
+    cuisine.verrou.addEventListener("release", () => { if (cuisine) { cuisine.verrou = null; majVerrou(); } });
+  } catch (e) { cuisine.verrou = null; }
+  majVerrou();
+}
+function majVerrou() {
+  const el = $("#cuisine .verrou");
+  if (!el || !cuisine) return;
+  const ok = !!cuisine.verrou;
+  el.classList.toggle("ok", ok);
+  el.textContent = ok ? "☀️ Écran allumé" : "💡 Garder allumé";
+  el.setAttribute("aria-label", ok ? "L'écran reste allumé" : "Garder l'écran allumé");
+}
+document.addEventListener("visibilitychange", () => { if (cuisine && document.visibilityState === "visible") { garderEcranAllume(); ticMinuteurs(); } });
+
+function ouvrirCuisine(idR) {
+  const r = BASE.recettes.find(x => String(x.id) === String(idR));
+  if (!r) return;
+  fermerModale();
+  cuisine = { r, i: 0, coches: new Set(), minuteurs: cuisine && cuisine.r.id === r.id ? cuisine.minuteurs : [], verrou: null, tic: null, audio: null };
+  let zone = $("#cuisine");
+  if (!zone) {
+    zone = document.createElement("div"); zone.id = "cuisine";
+    document.body.appendChild(zone);
+    // Glisser à gauche / à droite pour changer d'étape
+    zone.addEventListener("touchstart", e => { if (cuisine) cuisine.debutX = e.touches[0].clientX; }, { passive: true });
+    zone.addEventListener("touchend", e => {
+      if (!cuisine || cuisine.debutX == null || e.target.closest(".minuteurs, .mise-en-place")) return;
+      const dx = e.changedTouches[0].clientX - cuisine.debutX; cuisine.debutX = null;
+      if (Math.abs(dx) > 70) allerEtape(cuisine.i + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+  zone.hidden = false;
+  document.body.style.overflow = "hidden";
+  rendreCuisine();
+  garderEcranAllume();
+  clearInterval(cuisine.tic);
+  cuisine.tic = setInterval(ticMinuteurs, 500);
+}
+function fermerCuisine() {
+  if (!cuisine) return;
+  const idR = cuisine.r.id;
+  clearInterval(cuisine.tic);
+  if (cuisine.verrou) cuisine.verrou.release().catch(() => {});
+  arreterSonnerie();
+  cuisine = null;
+  $("#cuisine").hidden = true; $("#cuisine").innerHTML = "";
+  document.body.style.overflow = "";
+  return idR;
+}
+function allerEtape(i) {
+  const n = (cuisine.r.etapes || []).length;
+  cuisine.i = Math.max(0, Math.min(n, i));
+  rendreCuisine();
+}
+/** Dessine l'écran : étape 0 = mise en place des ingrédients, puis une étape par écran. */
+function rendreCuisine() {
+  const { r, i } = cuisine, etapes = r.etapes || [], n = etapes.length, ech = echelle(r);
+  const corps = i === 0
+    ? `<div class="etape-num">🧺</div><h2>Prépare tes ingrédients</h2>
+       <p class="petit">Pour ${String(Math.round(portionsAServir() * 10) / 10).replace(".", ",")} portion(s). Touche un ingrédient quand il est prêt.</p>
+       <ul class="mise-en-place">${(r.ingredients || []).map((ri, k) => `<li class="${cuisine.coches.has(k) ? "fait" : ""}" data-action="cuisine-coche" data-k="${k}">
+         <span class="case">${cuisine.coches.has(k) ? "✓" : ""}</span><span class="nom">${esc(nomIng(ri))}${ri.optionnel ? " <i>(facultatif)</i>" : ""}</span><b>${esc(fmtQte(Number(ri.quantite) * ech, ri.unite))}</b></li>`).join("")}</ul>`
+    : `<div class="etape-num">${i}</div><p class="etape-texte">${etapeAvecMinuteurs(etapes[i - 1], i)}</p>
+       ${i < n ? `<p class="ensuite"><span>Ensuite</span>${esc(etapes[i])}</p>` : ""}`;
+  $("#cuisine").innerHTML = `
+    <div class="cuisine-haut">
+      <button class="rond" data-action="cuisine-fermer" aria-label="Quitter le mode cuisine">✕</button>
+      <div class="cuisine-titre"><b>${esc(r.nom)}</b><span>${i === 0 ? "Mise en place" : `Étape ${i} sur ${n}`}</span></div>
+      <button class="verrou" data-action="cuisine-verrou"></button>
+    </div>
+    <div class="cuisine-progres"><span style="width:${n ? i / n * 100 : 0}%"></span></div>
+    <div class="cuisine-corps" data-etape="${i}">${corps}</div>
+    <div class="minuteurs"></div>
+    <div class="cuisine-bas">
+      <button class="btn grand" data-action="cuisine-prec" ${i === 0 ? "disabled" : ""}>‹ Précédent</button>
+      ${i < n ? `<button class="btn primaire grand" data-action="cuisine-suiv">${i === 0 ? "C'est parti ›" : "Suivant ›"}</button>`
+              : `<button class="btn vert grand" data-action="cuisine-fin">✅ C'est prêt !</button>`}
+    </div>`;
+  majVerrou(); ticMinuteurs(true);
+}
+
+/* ---------- Minuteurs (basés sur l'heure de fin : justes même si l'iPhone se met en veille) ---------- */
+function lancerMinuteur(sec, lib) {
+  debloquerSon();
+  cuisine.minuteurs.push({ id: id(), lib, total: sec, fin: Date.now() + sec * 1000, reste: null, sonne: false });
+  ticMinuteurs(true);
+}
+function ticMinuteurs(forcer) {
+  if (!cuisine) return;
+  const zone = $("#cuisine .minuteurs");
+  let sonne = false;
+  cuisine.minuteurs.forEach(m => {
+    const r = m.reste != null ? m.reste : (m.fin - Date.now()) / 1000;
+    if (r <= 0 && !m.sonne && m.reste == null) { m.sonne = true; }
+    if (m.sonne) sonne = true;
+    m.affiche = m.sonne ? "C'est l'heure !" : fmtChrono(r);
+  });
+  if (sonne) demarrerSonnerie(); else arreterSonnerie();
+  if (!zone) return;
+  const ids = cuisine.minuteurs.map(m => m.id + (m.sonne ? "!" : "") + (m.reste != null ? "p" : "")).join();
+  if (forcer || zone.dataset.ids !== ids) {
+    zone.dataset.ids = ids;
+    zone.innerHTML = cuisine.minuteurs.map(m => `<div class="minuteur ${m.sonne ? "sonne" : ""} ${m.reste != null ? "pause" : ""}">
+      <div class="info"><span>${esc(m.lib)}</span><b data-chrono="${m.id}">${m.affiche}</b></div>
+      ${m.sonne ? `<button class="btn mini" data-action="cuisine-stop" data-id="${m.id}">OK</button>`
+        : `<button class="rond" data-action="cuisine-pause" data-id="${m.id}" aria-label="${m.reste != null ? "Reprendre" : "Pause"}">${m.reste != null ? "▶" : "❚❚"}</button>
+           <button class="rond" data-action="cuisine-stop" data-id="${m.id}" aria-label="Arrêter">✕</button>`}</div>`).join("");
+  } else cuisine.minuteurs.forEach(m => { const b = zone.querySelector(`[data-chrono="${m.id}"]`); if (b) b.textContent = m.affiche; });
+}
+function pauseMinuteur(idM) {
+  const m = cuisine.minuteurs.find(x => x.id === idM); if (!m) return;
+  if (m.reste != null) { m.fin = Date.now() + m.reste * 1000; m.reste = null; }
+  else m.reste = Math.max(0, (m.fin - Date.now()) / 1000);
+  ticMinuteurs(true);
+}
+function arreterMinuteur(idM) { cuisine.minuteurs = cuisine.minuteurs.filter(x => x.id !== idM); ticMinuteurs(true); }
+
+/* Sonnerie : petits « bip » générés (pas de fichier son). iPhone : le son doit être
+   débloqué par un toucher, d'où debloquerSon() au lancement du minuteur. Le bouton
+   latéral silencieux de l'iPhone coupe aussi ce son : l'écran clignote en plus. */
+function debloquerSon() {
+  try {
+    if (!cuisine.audio) cuisine.audio = new (window.AudioContext || window.webkitAudioContext)();
+    if (cuisine.audio.state === "suspended") cuisine.audio.resume();
+  } catch (e) {}
+}
+let sonnerie = null;
+function demarrerSonnerie() {
+  if (sonnerie || !cuisine) return;
+  const bip = () => {
+    const ctx = cuisine && cuisine.audio; if (!ctx) return;
+    [0, .18, .36].forEach(t => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.0001, ctx.currentTime + t); g.gain.exponentialRampToValueAtTime(0.4, ctx.currentTime + t + .02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t + .15);
+      o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + .16);
+    });
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+  };
+  bip(); sonnerie = setInterval(bip, 1400);
+  $("#cuisine") && $("#cuisine").classList.add("alarme");
+}
+function arreterSonnerie() {
+  clearInterval(sonnerie); sonnerie = null;
+  $("#cuisine") && $("#cuisine").classList.remove("alarme");
+}
+
+/* =========================================================
    ÉVÉNEMENTS (un seul écouteur délégué)
    ========================================================= */
 document.addEventListener("click", async e => {
@@ -2891,6 +3115,16 @@ document.addEventListener("click", async e => {
     case "invites": etat.invites = Math.max(0, Math.min(12, etat.invites + Number(el.dataset.delta))); sauver(); afficher(); break;
     case "mode": etat.reglages.mode = el.dataset.valeur; sauver(); afficher(); break;
     case "recette": ouvrirRecette(idEl); break;
+    case "cuisine-ouvrir": ouvrirCuisine(idEl); break;
+    case "cuisine-fermer": { const idR = fermerCuisine(); if (idR) ouvrirRecette(idR); break; }
+    case "cuisine-suiv": allerEtape(cuisine.i + 1); break;
+    case "cuisine-prec": allerEtape(cuisine.i - 1); break;
+    case "cuisine-coche": { const k = Number(el.dataset.k); cuisine.coches.has(k) ? cuisine.coches.delete(k) : cuisine.coches.add(k); rendreCuisine(); break; }
+    case "cuisine-minuteur": lancerMinuteur(Number(el.dataset.sec), el.dataset.lib); break;
+    case "cuisine-pause": pauseMinuteur(idEl); break;
+    case "cuisine-stop": arreterMinuteur(idEl); break;
+    case "cuisine-verrou": garderEcranAllume(); break;
+    case "cuisine-fin": { const idR = fermerCuisine(); jaiCuisine(idR); break; }
     case "ajouter-manquants": ajouterManquants(idEl); break;
     case "cuisine": jaiCuisine(idEl); break;
     case "ajouter-article": ajouterArticleManuel(); break;
