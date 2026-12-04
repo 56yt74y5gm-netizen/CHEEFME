@@ -1,8 +1,9 @@
-# Liste de courses partagée : mise en place (une seule fois, ~5 min)
+# Partage du foyer : mise en place (une seule fois, ~5 min)
 
-CHEEFME synchronise **uniquement la liste de courses** entre deux téléphones, grâce à une petite base
-**Firebase Realtime Database** gratuite (offre « Spark », sans carte bancaire). Le stock, les réglages et le
-suivi restent sur chaque téléphone. Aucune clé n'est mise dans le code publié : l'adresse de la base et le
+CHEEFME synchronise **toutes les données du foyer** entre vos téléphones (stock, courses, menu de la semaine,
+recettes perso, favoris et notes, profils, objectifs, consos, poids, réglages), grâce à une petite base
+**Firebase Realtime Database** gratuite (offre « Spark », sans carte bancaire). Seuls les rappels de calendrier
+restent propres à chaque téléphone. Aucune clé n'est mise dans le code publié : l'adresse de la base et le
 code du foyer passent d'un téléphone à l'autre par un QR code.
 
 ## 1. Créer la base (sur ordinateur, c'est plus confortable)
@@ -19,7 +20,7 @@ code du foyer passent d'un téléphone à l'autre par un QR code.
       "$foyer": {
         ".read": "$foyer.length >= 20",
         ".write": "$foyer.length >= 20",
-        "courses": { "$article": { ".validate": "newData.hasChild('maj')" } },
+        "donnees": { "$doc": { ".validate": "newData.hasChild('maj')" } },
         "$autre": { ".validate": false }
       }
     }
@@ -33,15 +34,17 @@ code du foyer passent d'un téléphone à l'autre par un QR code.
    `https://cheefme-xxxx-default-rtdb.europe-west1.firebasedatabase.app`.
 
 ## 2. Dans CHEEFME, sur ton iPhone
-⚙️ Réglages › **Liste de courses partagée** › **Créer la liste partagée** › colle l'adresse › **Créer et inviter**.
+⚙️ Réglages › **Partager avec le foyer** › **Créer le partage** › colle l'adresse › **Créer et inviter**.
 Un QR code s'affiche.
 
 ## 3. Sur l'iPhone de l'autre personne
-CHEEFME › ⚙️ Réglages › **Rejoindre une liste** › **Scanner le QR code** (ou coller le code reçu par message).
-Les deux listes sont fusionnées, puis tout ce que l'un ajoute, coche ou range apparaît chez l'autre en quelques secondes.
+CHEEFME › ⚙️ Réglages › **Rejoindre un foyer** › **Scanner le QR code** (ou coller le code reçu par message).
+Les données du foyer s'installent sur ce téléphone ; ce qu'il avait en plus (produits, articles, consos…) y est
+ajouté sans doublons (même produit, même personne). Ensuite, tout ce que l'un fait apparaît chez l'autre en quelques secondes.
 
 ## Bon à savoir
 - Hors ligne (au fond du magasin), la liste marche normalement ; les changements partent dès que le réseau revient.
-- Si deux personnes modifient le même article en même temps, la modification la plus récente gagne.
-- « Arrêter le partage » garde la liste sur le téléphone mais ne la synchronise plus. « Tout effacer » arrête aussi le partage sans vider la liste de l'autre.
-- Garde le code d'invitation pour le foyer : qui l'a peut lire et modifier la liste de courses.
+- Si deux personnes modifient la même chose (le même produit, le même réglage) en même temps, la modification la plus récente gagne. Modifier deux choses différentes ne pose aucun problème.
+- « Arrêter le partage » garde les données sur le téléphone mais ne les synchronise plus. « Tout effacer » arrête aussi le partage sans rien effacer chez l'autre.
+- Garde le code d'invitation pour le foyer : qui l'a peut lire et modifier vos données CHEEFME.
+- Tu avais déjà collé les règles de la version « courses seules » ? Recolle celles ci-dessus (la ligne `courses` devient `donnees`) puis **Publier**.
