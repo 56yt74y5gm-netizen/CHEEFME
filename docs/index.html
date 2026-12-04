@@ -212,6 +212,8 @@ table.nut td.nd{color:var(--gris);font-style:italic;font-size:12px}
 #scanner .consigne{position:relative;z-index:2;align-self:center;margin-top:16px;background:rgba(0,0,0,.6);padding:6px 12px;border-radius:12px;font-weight:700;font-size:14px;text-align:center}
 #scanner .cadre{position:absolute;z-index:2;left:7%;right:7%;top:38%;height:22%;border:4px solid #fff;border-radius:26px;
   box-shadow:0 0 0 9999px rgba(0,0,0,.45);transition:border-color .2s}
+#scanner .cadre.carre{left:50%;width:70vmin;height:70vmin;right:auto;top:50%;transform:translate(-50%,-50%)}
+#scanner .cadre.carre::after{display:none}
 #scanner .cadre.trouve{border-color:var(--vert)}
 #scanner .cadre::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:3px;border-radius:3px;background:var(--tomate);animation:balaye 1.6s ease-in-out infinite}
 @keyframes balaye{0%,100%{top:15%}50%{top:85%}}
@@ -335,7 +337,7 @@ mark{background:var(--orange-clair);color:inherit;border-radius:4px;padding:0 1p
    Tout est stocké localement (localStorage) sur le téléphone.
    ========================================================= */
 
-const VERSION_APPLI = "2.6.0";
+const VERSION_APPLI = "2.7.0";
 const CLE_DONNEES = "cheefme_donnees_v1";   // inventaire, courses, réglages
 const CLE_RECETTES = "cheefme_recettes_v1"; // dernière base de recettes téléchargée
 
@@ -894,6 +896,7 @@ function chargerEtat() {
 function sauver() {
   try { localStorage.setItem(CLE_DONNEES, JSON.stringify(etat)); }
   catch (e) { toast("⚠️ Impossible d'enregistrer (mémoire pleine ?)"); }
+  detecterChangements(); // liste de courses partagée : envoie ce qui a changé
 }
 
 /* =========================================================
@@ -1331,10 +1334,10 @@ async function ouvrirScanner(mode) {
   if (scan) return;
   const zone = document.createElement("div");
   zone.id = "scanner";
-  zone.innerHTML = `<div class="haut"><span style="width:34px">${DESSINS.toque}</span><b>${mode === "conso" ? "Scanner ce que tu consommes" : "Scanner un produit"}</b><button class="croix" style="color:var(--encre);font-size:22px" data-action="fermer-scanner">✕</button></div>
+  zone.innerHTML = `<div class="haut"><span style="width:34px">${DESSINS.toque}</span><b>${mode === "conso" ? "Scanner ce que tu consommes" : mode === "qr" ? "Scanner l'invitation" : "Scanner un produit"}</b><button class="croix" style="color:var(--encre);font-size:22px" data-action="fermer-scanner">✕</button></div>
     <video playsinline muted autoplay></video>
-    <div class="consigne">Place le code-barres dans le cadre</div>
-    <div class="cadre"></div>
+    <div class="consigne">${mode === "qr" ? "Place le QR code dans le cadre" : "Place le code-barres dans le cadre"}</div>
+    <div class="cadre${mode === "qr" ? " carre" : ""}"></div>
     <button class="lampe" data-action="lampe" hidden>⚡</button>
     <div id="scan-bas" class="bas"></div>`;
   document.body.appendChild(zone);
@@ -1383,7 +1386,9 @@ async function boucleScan() {
   if (!scan.pause && v.readyState >= 2 && v.videoWidth) {
     try {
       const code = await decoderImage(v);
-      if (code && codeValide(code)) {
+      if (scan.mode === "qr") { // invitation à une liste partagée
+        if (code && lireInvitation(code)) { fermerScanner(); modaleRejoindrePartage(code); rejoindrePartage(code); return; }
+      } else if (code && codeValide(code)) {
         // On attend deux lectures identiques de suite pour éviter les erreurs
         scan.vus = code === scan.dernier ? scan.vus + 1 : 1;
         scan.dernier = code;
@@ -1396,22 +1401,22 @@ async function boucleScan() {
 let canvasScan = null;
 async function decoderImage(v) {
   // Recadrage sur la bande centrale (là où est le cadre)
-  const w = v.videoWidth, h = v.videoHeight;
-  const cw = Math.round(w * 0.9), ch = Math.round(h * 0.45);
+  const w = v.videoWidth, h = v.videoHeight, qr = scan.mode === "qr";
+  const cw = Math.round(qr ? Math.min(w, h) * 0.9 : w * 0.9), ch = Math.round(qr ? Math.min(w, h) * 0.9 : h * 0.45);
   canvasScan ||= document.createElement("canvas");
   const k = Math.min(1, 1000 / cw);
   canvasScan.width = Math.round(cw * k); canvasScan.height = Math.round(ch * k);
   const ctx = canvasScan.getContext("2d", { willReadFrequently: true });
   ctx.drawImage(v, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, canvasScan.width, canvasScan.height);
   if ("BarcodeDetector" in window) {
-    scan.detecteur ||= new BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e"] });
+    scan.detecteur ||= new BarcodeDetector({ formats: qr ? ["qr_code"] : ["ean_13", "ean_8", "upc_a", "upc_e"] });
     const r = await scan.detecteur.detect(canvasScan);
     return r[0] ? r[0].rawValue : null;
   }
   const Z = window.ZXing;
   if (!scan.lecteur) {
     const hints = new Map();
-    hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E]);
+    hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, qr ? [Z.BarcodeFormat.QR_CODE] : [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E]);
     scan.lecteur = new Z.MultiFormatReader(); scan.lecteur.setHints(hints);
   }
   try { return scan.lecteur.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(canvasScan)))).getText(); }
@@ -2384,6 +2389,308 @@ function dicteeClavier() {
   setTimeout(() => $("#dictee") && $("#dictee").focus(), 150);
 }
 
+/* ================== LISTE DE COURSES PARTAGÉE ==================
+   Synchronise UNIQUEMENT la liste de courses entre les téléphones d'un même foyer
+   (stock, réglages, suivi restent sur chaque téléphone).
+   Service : Firebase Realtime Database (offre gratuite « Spark »), par son API REST, sans bibliothèque :
+   - réception en direct par EventSource (flux text/event-stream de Firebase),
+   - envoi par requêtes PATCH.
+   Rien de secret n'est dans le code publié : l'adresse de la base et le code du foyer sont saisis
+   dans l'appli, puis transmis à l'autre téléphone par un QR code ou un code d'invitation.
+   Hors ligne : la liste reste utilisable ; les changements attendent dans partage.attente
+   et partent dès que le réseau revient.
+   Fusion : chaque article porte une date de modification (maj), la plus récente gagne.
+   Un article supprimé laisse une « pierre tombale » { suppr: true, maj } pour que la suppression
+   se propage ; elles sont nettoyées au bout de 30 jours.
+   Les changements sont détectés à chaque sauver() en comparant la liste à ce qui a été vu
+   (partage.vu) : aucune fonction de la liste de courses n'a besoin de savoir que le partage existe. */
+const CLE_PARTAGE = "cheefme_partage_v1";
+const CHAMPS_ARTICLE = ["nom", "ingId", "quantite", "unite", "rayon", "coche"];
+const DUREE_TOMBE = 30 * 864e5;
+let partage = chargerPartage();      // { url, foyer, vu: {id: {h, maj} | {suppr, maj}}, attente: {id: article|null} }
+let fluxPartage = null, envoiEnCours = false, relance = null;
+let reseauPartage = "connexion";     // "connexion" | "ok" | "erreur"
+function chargerPartage() {
+  try {
+    const p = JSON.parse(localStorage.getItem(CLE_PARTAGE));
+    if (p && p.url && p.foyer) return { vu: {}, attente: {}, ...p };
+  } catch (e) { }
+  return null;
+}
+function sauverPartage() {
+  try { partage ? localStorage.setItem(CLE_PARTAGE, JSON.stringify(partage)) : localStorage.removeItem(CLE_PARTAGE); } catch (e) { }
+}
+/** Empreinte du contenu d'un article (pour savoir s'il a changé). */
+const empreinte = c => JSON.stringify(CHAMPS_ARTICLE.map(k => c[k] ?? null));
+/** Copie d'un article limitée aux champs partagés (sans les valeurs vides null). */
+function articlePartage(c) {
+  const o = {};
+  CHAMPS_ARTICLE.forEach(k => { if (c[k] !== undefined && c[k] !== null) o[k] = c[k]; });
+  return o;
+}
+const adressePartage = () => `${partage.url}/foyers/${partage.foyer}/courses.json`;
+
+/** Appelée après chaque sauver() : repère les articles ajoutés, modifiés ou supprimés. */
+function detecterChangements() {
+  if (!partage) return;
+  const vu = partage.vu, maintenant = Date.now(), presents = new Set();
+  let n = 0;
+  for (const c of etat.courses) {
+    presents.add(c.id);
+    const h = empreinte(c), v = vu[c.id];
+    if (v && !v.suppr && v.h === h) continue;
+    const maj = Math.max(maintenant, (v ? v.maj : 0) + 1);
+    vu[c.id] = { h, maj };
+    partage.attente[c.id] = { ...articlePartage(c), maj }; n++;
+  }
+  for (const k in vu) {
+    if (presents.has(k) || vu[k].suppr) continue;
+    const maj = Math.max(maintenant, vu[k].maj + 1);
+    vu[k] = { suppr: true, maj };
+    partage.attente[k] = { suppr: true, maj }; n++;
+  }
+  if (n) { sauverPartage(); envoyerPartage(); }
+}
+
+/** Envoie les changements en attente (un seul PATCH pour tout le lot). */
+async function envoyerPartage() {
+  clearTimeout(relance);
+  if (!partage || envoiEnCours || !Object.keys(partage.attente).length) return majIndicateurPartage();
+  if (navigator.onLine === false) return majIndicateurPartage();
+  envoiEnCours = true;
+  const lot = { ...partage.attente }, foyer = partage.foyer;
+  let ok = false;
+  try {
+    const r = await fetch(adressePartage(), { method: "PATCH", body: JSON.stringify(lot) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    ok = true;
+    if (partage && partage.foyer === foyer) {
+      // On retire seulement ce qui n'a pas été modifié pendant l'envoi
+      for (const k in lot) if (partage.attente[k] === lot[k]) delete partage.attente[k];
+      sauverPartage();
+    }
+  } catch (e) {
+    relance = setTimeout(envoyerPartage, 20000); // nouvel essai dans 20 s
+  } finally { envoiEnCours = false; }
+  if (ok && partage && Object.keys(partage.attente).length) envoyerPartage();
+  majIndicateurPartage();
+}
+
+/** Traite un message du flux Firebase. type : "put" (remplace) ou "patch" (complète). */
+function recevoirPartage(type, chemin, data) {
+  const morceaux = String(chemin || "/").split("/").filter(Boolean);
+  if (morceaux.length === 0) appliquerPartage(data || {}, type === "put");
+  else if (morceaux.length === 1) appliquerPartage({ [morceaux[0]]: data }, false);
+  else { fermerFlux(); connecterFlux(); } // modification d'un seul champ (CHEEFME n'en fait pas) : on relit tout
+}
+/** Fusionne des articles reçus. complet = la liste entière du foyer (à la connexion). */
+function appliquerPartage(lot, complet) {
+  if (!partage) return;
+  const vu = partage.vu, maintenant = Date.now();
+  let change = false;
+  for (const [k, r] of Object.entries(lot)) {
+    if (!r || typeof r !== "object" || !r.maj) continue;
+    if (vu[k] && vu[k].maj >= r.maj) continue;                 // on a déjà aussi récent
+    const att = partage.attente[k];
+    if (att && att.maj >= r.maj) continue;                     // notre changement local est plus récent
+    delete partage.attente[k];
+    const i = etat.courses.findIndex(c => c.id === k);
+    if (r.suppr) {
+      if (i >= 0) etat.courses.splice(i, 1);
+      vu[k] = { suppr: true, maj: r.maj };
+    } else {
+      const c = { id: k, coche: false, quantite: "", unite: "", rayon: "autre", ingId: null, ...articlePartage(r) };
+      if (i >= 0) etat.courses[i] = c; else etat.courses.push(c);
+      vu[k] = { h: empreinte(c), maj: r.maj };
+    }
+    change = true;
+  }
+  if (complet) {
+    for (const k in vu) {
+      // Article déjà partagé, absent de la base et sans changement local : supprimé ailleurs depuis longtemps
+      if (!(k in lot) && !partage.attente[k]) {
+        const i = etat.courses.findIndex(c => c.id === k);
+        if (i >= 0) { etat.courses.splice(i, 1); change = true; }
+        delete vu[k];
+      }
+      // Nettoyage des pierres tombales de plus de 30 jours
+      else if (vu[k].suppr && maintenant - vu[k].maj > DUREE_TOMBE) { delete vu[k]; partage.attente[k] = null; }
+    }
+  }
+  sauverPartage();
+  if (change) {
+    sauver();
+    if (onglet === "courses") {
+      // On garde ce que la personne est en train de taper
+      const saisie = $("#c-nom"), texte = saisie ? saisie.value : "", focus = saisie && document.activeElement === saisie;
+      afficher();
+      if (texte && $("#c-nom")) $("#c-nom").value = texte;
+      if (focus && $("#c-nom")) $("#c-nom").focus();
+    } else {
+      const nc = etat.courses.filter(c => !c.coche).length;
+      $("#pastille-courses").hidden = !nc; $("#pastille-courses").textContent = nc;
+    }
+  }
+  if (complet) envoyerPartage();
+}
+
+/** Ouvre le flux en direct (EventSource se reconnecte tout seul après une coupure). */
+function connecterFlux() {
+  if (!partage || fluxPartage || !window.EventSource) return;
+  reseauPartage = "connexion"; majIndicateurPartage();
+  const es = new EventSource(adressePartage());
+  fluxPartage = es;
+  const traiter = type => ev => {
+    if (fluxPartage !== es) return;
+    try { const d = JSON.parse(ev.data); recevoirPartage(type, d.path, d.data); } catch (e) { console.warn("Partage", e); }
+    reseauPartage = "ok"; majIndicateurPartage();
+  };
+  es.addEventListener("put", traiter("put"));
+  es.addEventListener("patch", traiter("patch"));
+  es.addEventListener("cancel", () => { fermerFlux(); reseauPartage = "erreur"; majIndicateurPartage(); });
+  es.onerror = () => {
+    if (fluxPartage !== es) return;
+    if (es.readyState === 2) { fluxPartage = null; reseauPartage = "erreur"; setTimeout(connecterFlux, 30000); }
+    else reseauPartage = "connexion";
+    majIndicateurPartage();
+  };
+}
+function fermerFlux() { if (fluxPartage) { fluxPartage.close(); fluxPartage = null; } }
+
+/** Petite ligne d'état affichée en haut de la liste de courses. */
+function textePartage() {
+  if (!partage) return "";
+  const n = Object.keys(partage.attente).length;
+  if (navigator.onLine === false) return `👫 Liste partagée · 📴 hors ligne${n ? ` · ${n} changement(s) à envoyer` : ""}`;
+  if (reseauPartage === "erreur") return `👫 Liste partagée · ⚠️ connexion impossible, nouvel essai bientôt${n ? ` · ${n} en attente` : ""}`;
+  if (reseauPartage === "connexion" || n) return `👫 Liste partagée · ⏳ synchronisation…`;
+  return `👫 Liste partagée · ✅ à jour`;
+}
+function majIndicateurPartage() { const e = $("#partage-etat"); if (e) e.textContent = textePartage(); }
+
+/* ---------- Création, invitation, appairage ---------- */
+/** Code du foyer : 24 caractères aléatoires (impossible à deviner, il sert de clé d'accès). */
+function nouveauFoyer() {
+  const a = "abcdefghijkmnpqrstuvwxyz23456789", t = new Uint8Array(24);
+  crypto.getRandomValues(t);
+  return Array.from(t, x => a[x % a.length]).join("");
+}
+/** Nettoie l'adresse collée depuis la console Firebase. */
+function normaliserBase(texte) {
+  const m = String(texte || "").trim().match(/^(?:https?:\/\/)?([a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:firebasedatabase\.app|firebaseio\.com))/i);
+  return m ? "https://" + m[1].toLowerCase() : null;
+}
+const codeInvitation = () => `cheefme:${partage.url.replace("https://", "")}#${partage.foyer}`;
+/** Lit un code d'invitation (seul, ou au milieu d'un message ou d'un lien). */
+function lireInvitation(texte) {
+  const m = String(texte || "").match(/cheefme:([a-z0-9.-]+\.(?:firebasedatabase\.app|firebaseio\.com))(?:#|%23)([a-z0-9]{20,})/i);
+  return m ? { url: "https://" + m[1].toLowerCase(), foyer: m[2].toLowerCase() } : null;
+}
+/** Vérifie que la base répond et accepte ce foyer. Renvoie un message d'erreur, ou "" si tout va bien. */
+async function testerBase(url, foyer) {
+  try {
+    const r = await fetch(`${url}/foyers/${foyer}/courses.json?shallow=true`);
+    if (r.status === 401 || r.status === 403) return "La base refuse l'accès : vérifie que tu as bien collé les règles du guide (onglet Règles, puis Publier).";
+    if (r.status === 404) return "Cette base n'existe pas : vérifie l'adresse.";
+    if (!r.ok) return "La base a répondu une erreur (" + r.status + ").";
+    return "";
+  } catch (e) { return "Impossible de joindre la base : vérifie l'adresse et ta connexion."; }
+}
+/** Branche ce téléphone sur un foyer. Les articles déjà présents de part et d'autre sont fusionnés. */
+function brancherFoyer(url, foyer) {
+  fermerFlux();
+  partage = { url, foyer, vu: {}, attente: {} };
+  sauverPartage();
+  detecterChangements(); // envoie la liste locale (fusion)
+  connecterFlux();       // reçoit la liste du foyer
+}
+function modaleCreerPartage() {
+  ouvrirModale(`<div class="entete"><h2>👫 Créer la liste partagée</h2><button class="croix" data-action="fermer">✕</button></div>
+    <p class="petit" style="color:var(--encre)">Colle l'adresse de ta base <b>Firebase Realtime Database</b> (gratuite, à créer une seule fois, voir le guide). Elle ressemble à :<br><code style="word-break:break-all">https://cheefme-xxxx-default-rtdb.europe-west1.firebasedatabase.app</code></p>
+    <input class="champ" id="p-base" placeholder="https://…firebasedatabase.app" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="petit" id="p-statut" style="margin:8px 0;color:var(--encre)"></div>
+    <button class="btn primaire plein" data-action="partage-valider-creation">✨ Créer et inviter</button>`);
+}
+async function validerCreationPartage() {
+  const url = normaliserBase($("#p-base").value), st = $("#p-statut");
+  if (!url) { st.textContent = "⚠️ Ce n'est pas une adresse Firebase (…firebasedatabase.app ou …firebaseio.com)."; return; }
+  const foyer = nouveauFoyer();
+  st.textContent = "⏳ Vérification de la base…";
+  const err = await testerBase(url, foyer);
+  if (err) { st.textContent = "⚠️ " + err; return; }
+  brancherFoyer(url, foyer);
+  afficher(); modaleInvitation(); toast("👫 Liste partagée créée");
+}
+/** Affiche le QR code et le code d'invitation à transmettre à l'autre téléphone. */
+async function modaleInvitation() {
+  if (!partage) return;
+  const code = codeInvitation();
+  ouvrirModale(`<div class="entete"><h2>📨 Inviter quelqu'un</h2><button class="croix" data-action="fermer">✕</button></div>
+    <p class="petit" style="color:var(--encre)">Sur l'autre iPhone, ouvre CHEEFME › ⚙️ Réglages › <b>Rejoindre une liste</b>, puis scanne ce QR code. Tu peux aussi lui envoyer le code par message.</p>
+    <div id="p-qr" style="display:flex;justify-content:center;background:#fff;border-radius:18px;padding:10px;min-height:120px;align-items:center">⏳</div>
+    <textarea class="champ" readonly rows="3" style="margin-top:10px;font-size:13px;word-break:break-all">${esc(code)}</textarea>
+    <button class="btn primaire plein" style="margin-top:10px" data-action="partage-envoyer-code">📤 Envoyer le code</button>
+    <p class="petit">🔒 Garde ce code pour le foyer : toute personne qui l'a peut lire et modifier la liste de courses.</p>`);
+  try {
+    await chargerScript("lib/zxing.min.js");
+    const svg = new window.ZXing.BrowserQRCodeSvgWriter().write(code, 240, 240);
+    const z = $("#p-qr"); if (z) { z.innerHTML = ""; z.appendChild(svg); }
+  } catch (e) { const z = $("#p-qr"); if (z) z.textContent = "QR indisponible hors ligne : envoie le code ci-dessous."; }
+}
+async function envoyerCodeInvitation() {
+  const code = codeInvitation();
+  const texte = "Rejoins ma liste de courses CHEEFME : ouvre l'appli › Réglages › Rejoindre une liste, puis colle ce code :\n" + code;
+  if (navigator.share) { navigator.share({ text: texte }).catch(() => { }); return; }
+  try { await navigator.clipboard.writeText(code); toast("📋 Code copié"); } catch (e) { toast("Sélectionne le code et copie-le"); }
+}
+function modaleRejoindrePartage(prerempli) {
+  ouvrirModale(`<div class="entete"><h2>👫 Rejoindre une liste</h2><button class="croix" data-action="fermer">✕</button></div>
+    <p class="petit" style="color:var(--encre)">Sur le téléphone qui a créé la liste : ⚙️ Réglages › <b>Inviter</b>. Scanne son QR code, ou colle le code reçu par message.</p>
+    <button class="btn primaire plein" data-action="partage-scanner">📷 Scanner le QR code</button>
+    <textarea class="champ" id="p-code" rows="3" style="margin-top:10px;font-size:13px" placeholder="cheefme:…#…" autocapitalize="off" spellcheck="false">${esc(prerempli || "")}</textarea>
+    <div class="petit" id="p-statut" style="margin:8px 0;color:var(--encre)"></div>
+    <button class="btn vert plein" data-action="partage-valider-code">✅ Rejoindre avec ce code</button>
+    <p class="petit">Tes articles actuels seront ajoutés à la liste commune.</p>`);
+}
+async function rejoindrePartage(texte) {
+  const inv = lireInvitation(texte), st = $("#p-statut");
+  const dire = m => st ? (st.textContent = m) : toast(m);
+  if (!inv) { dire("⚠️ Code non reconnu. Il commence par « cheefme: »."); return; }
+  if (partage && partage.foyer === inv.foyer) { fermerModale(); toast("👫 Tu es déjà dans cette liste"); return; }
+  if (partage && !(await confirmer("Quitter ta liste partagée actuelle pour rejoindre celle-ci ?", "Rejoindre"))) return;
+  dire("⏳ Connexion à la liste…");
+  const err = await testerBase(inv.url, inv.foyer);
+  if (err) { if (!$("#p-statut")) modaleRejoindrePartage(texte); $("#p-statut").textContent = "⚠️ " + err; return; }
+  brancherFoyer(inv.url, inv.foyer);
+  fermerModale(); allerA("courses"); toast("👫 Liste partagée rejointe !");
+}
+async function quitterPartage() {
+  if (!(await confirmer("Arrêter le partage sur ce téléphone ? Ta liste reste ici, mais elle ne se mettra plus à jour avec l'autre téléphone.", "Arrêter"))) return;
+  fermerFlux(); partage = null; sauverPartage(); afficher(); toast("Partage arrêté sur ce téléphone");
+}
+/** Carte des réglages. */
+function cartePartage() {
+  if (!partage) return `<div class="carte"><h3 style="margin-top:0">👫 Liste de courses partagée</h3>
+    <p class="petit">Partage ta liste de courses avec une autre personne : ce que l'un ajoute ou coche apparaît chez l'autre en quelques secondes, même au magasin. Le stock et les réglages restent sur chaque téléphone.</p>
+    <div style="display:grid;gap:8px">
+      <button class="btn primaire plein" data-action="partage-creer">✨ Créer la liste partagée</button>
+      <button class="btn plein" data-action="partage-rejoindre">📷 Rejoindre une liste</button></div></div>`;
+  return `<div class="carte"><h3 style="margin-top:0">👫 Liste de courses partagée</h3>
+    <p class="petit" id="partage-etat" style="color:var(--encre)">${esc(textePartage())}</p>
+    <div style="display:grid;gap:8px">
+      <button class="btn primaire plein" data-action="partage-inviter">📨 Inviter (QR code ou code)</button>
+      <button class="btn plein" data-action="partage-rejoindre">🔁 Rejoindre une autre liste</button>
+      <button class="btn plein" data-action="partage-quitter">🚪 Arrêter le partage sur ce téléphone</button></div></div>`;
+}
+// Reprise de la synchronisation quand le réseau revient ou que l'appli revient au premier plan
+addEventListener("online", () => { if (partage) { connecterFlux(); envoyerPartage(); } });
+addEventListener("offline", majIndicateurPartage);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible" || !partage) return;
+  if (!fluxPartage || fluxPartage.readyState === 2) { fermerFlux(); connecterFlux(); }
+  envoyerPartage();
+});
+
 /* ================== ONGLET COURSES ================== */
 function ajouterCourse(c) {
   const exist = etat.courses.find(x => !x.coche && (c.ingId ? x.ingId === c.ingId : normNom(x.nom) === normNom(c.nom)) && normUnite(x.unite) === normUnite(c.unite));
@@ -2393,6 +2700,7 @@ function ajouterCourse(c) {
 }
 function vueCourses() {
   let h = `<h2>🛒 Liste de courses</h2>
+    ${partage ? `<div class="petit" id="partage-etat" style="margin:-4px 2px 10px">${esc(textePartage())}</div>` : ""}
     <div class="carte"><div class="rangee" style="flex-wrap:nowrap">
       <button class="btn jaune micro" data-action="dicter" aria-label="Dicter">🎤</button>
       <input class="champ" id="c-nom" list="catalogue-c" placeholder="Ajouter un article…" autocomplete="off">
@@ -2490,6 +2798,7 @@ function vueReglages() {
     <p class="petit">Toute recette contenant ces mots est retirée des suggestions.</p></div>
   <div class="carte"><h3 style="margin-top:0">⏰ Alerte péremption</h3>
     <select class="champ" data-reglage="joursAlerte">${[1, 2, 3, 4, 5, 7].map(j => `<option value="${j}" ${j === Number(g.joursAlerte) ? "selected" : ""}>Prévenir ${j} jour${j > 1 ? "s" : ""} avant</option>`).join("")}</select></div>
+  ${cartePartage()}
   <div class="carte"><h3 style="margin-top:0">💾 Mes données</h3>
     <p class="petit">Tout est enregistré sur ce téléphone. Fais une sauvegarde de temps en temps, ou pour copier ton stock sur un autre téléphone.</p>
     <div class="rangee"><button class="btn" data-action="exporter">📤 Exporter</button>
@@ -2520,7 +2829,9 @@ async function importer(fichier) {
     if (!d || !Array.isArray(d.inventaire) || !d.reglages) throw new Error("format");
     if (!(await confirmer(`Remplacer tes données par cette sauvegarde (${d.inventaire.length} produits) ?`, "Oui, importer"))) return;
     localStorage.setItem(CLE_DONNEES, JSON.stringify(d));
-    etat = chargerEtat(); sauver(); afficher(); toast("✅ Sauvegarde importée");
+    // Liste partagée : les articles importés s'ajoutent à la liste commune (sans en supprimer)
+    if (partage) { partage.vu = {}; partage.attente = {}; fermerFlux(); }
+    etat = chargerEtat(); sauver(); afficher(); connecterFlux(); toast("✅ Sauvegarde importée");
   } catch (e) { toast("❌ Ce fichier n'est pas une sauvegarde CHEEFME"); }
 }
 
@@ -2643,8 +2954,17 @@ document.addEventListener("click", async e => {
     case "stop-dictee": if (reconnaissance) try { reconnaissance.abort(); } catch (e) { } fermerModale(); break;
     case "valider-dictee": ajouterDepuisTexte($("#dictee").value); break;
     case "maj-recettes": majRecettes(true); break;
+    case "partage-creer": modaleCreerPartage(); break;
+    case "partage-valider-creation": validerCreationPartage(); break;
+    case "partage-inviter": modaleInvitation(); break;
+    case "partage-envoyer-code": envoyerCodeInvitation(); break;
+    case "partage-rejoindre": modaleRejoindrePartage(); break;
+    case "partage-scanner": fermerModale(); ouvrirScanner("qr"); break;
+    case "partage-valider-code": rejoindrePartage($("#p-code").value); break;
+    case "partage-quitter": quitterPartage(); break;
     case "reinitialiser":
       if (await confirmer("Effacer <b>tout</b> ton stock, tes courses et tes réglages sur ce téléphone ?", "Tout effacer")) {
+        fermerFlux(); partage = null; sauverPartage(); // on quitte le partage sans vider la liste de l'autre téléphone
         localStorage.removeItem(CLE_DONNEES); etat = etatParDefaut(); sauver(); allerA("reglages");
       } break;
   }
@@ -2695,6 +3015,9 @@ chargerBase();
 afficher();
 majEntete();
 majRecettes(false); // nouvelles recettes si internet
+// Liste de courses partagée : connexion au foyer, et invitation reçue par lien (…#cheefme:…)
+if (partage) { connecterFlux(); detecterChangements(); envoyerPartage(); }
+if (lireInvitation(decodeURIComponent(location.hash))) { modaleRejoindrePartage(decodeURIComponent(location.hash).slice(1)); history.replaceState(null, "", location.pathname); }
 // Demande au navigateur de ne pas effacer les données
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
 // Mode hors ligne + installation
