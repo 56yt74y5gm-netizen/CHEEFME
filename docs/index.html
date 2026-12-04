@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CHEEFME</title>
+<meta name="description" content="CHEEFME : ton stock de cuisine, des idées de plats et ta liste de courses.">
+<meta name="theme-color" content="#FF5A3C">
+<!-- iPhone : installation sur l'écran d'accueil -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CHEEFME">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+/* =========================================================
+   STYLE : épuré mais "cartoon" (contours épais, ombres décalées)
+   ========================================================= */
+:root{
+  --tomate:#FF5A3C; --tomate-clair:#FFE1D9;
+  --orange:#FFB020; --orange-clair:#FFF0C9;
+  --vert:#2FB36B;   --vert-clair:#D8F6E4;
+  --creme:#FFF6E9;  --encre:#2B2118; --gris:#7A6B5D;
+  --rayon:18px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color:var(--encre); background:var(--creme);
+  background-image: radial-gradient(#f3dcc0 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  min-height:100vh; font-size:16px; line-height:1.35;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px} /* évite le zoom auto d'iOS */
+
+/* ---------- En-tête ---------- */
+header{
+  position:sticky; top:0; z-index:20;
+  padding: calc(var(--safe-t) + 10px) 16px 10px;
+  background:var(--creme); border-bottom:2.5px solid var(--encre);
+  display:flex; align-items:center; gap:10px;
+}
+header .logo{width:40px;height:40px;flex:none}
+header h1{margin:0;font-size:24px;font-weight:900;letter-spacing:.5px;color:var(--tomate);
+  text-shadow:2px 2px 0 var(--encre)}
+header .sous-titre{font-size:12px;color:var(--gris);font-weight:700}
+header .deco{margin-left:auto;display:flex;gap:4px}
+header .deco svg{width:26px;height:26px}
+
+main{padding:14px 14px calc(96px + var(--safe-b)); max-width:640px; margin:0 auto}
+
+/* ---------- Barre d'onglets ---------- */
+nav.tabs{
+  position:fixed; left:0; right:0; bottom:0; z-index:30;
+  display:flex; background:#fff; border-top:2.5px solid var(--encre);
+  padding:6px 6px calc(6px + var(--safe-b));
+}
+nav.tabs button{
+  flex:1; border:0; background:none; padding:6px 2px; border-radius:14px;
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  font-size:11px; font-weight:800; color:var(--gris); position:relative;
+}
+nav.tabs button .ico{font-size:22px;line-height:1}
+nav.tabs button.actif{background:var(--orange-clair);color:var(--encre);outline:2px solid var(--encre)}
+nav.tabs .pastille{position:absolute;top:2px;right:18%;background:var(--tomate);color:#fff;
+  border:2px solid var(--encre);border-radius:10px;font-size:10px;padding:0 5px;min-width:18px}
+
+/* ---------- Composants ---------- */
+.carte{background:#fff;border:2.5px solid var(--encre);border-radius:var(--rayon);
+  box-shadow:3px 3px 0 var(--encre);padding:14px;margin-bottom:14px}
+h2{font-size:20px;font-weight:900;margin:6px 0 12px;display:flex;align-items:center;gap:8px}
+h3{font-size:17px;font-weight:900;margin:18px 0 8px}
+.petit{font-size:13px;color:var(--gris)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:2.5px solid var(--encre);border-radius:14px;background:#fff;
+  box-shadow:2px 2px 0 var(--encre);padding:10px 14px;font-weight:800;cursor:pointer;
+  transition:transform .06s;
+}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn.primaire{background:var(--tomate);color:#fff}
+.btn.vert{background:var(--vert);color:#fff}
+.btn.jaune{background:var(--orange)}
+.btn.plein{width:100%}
+.btn.mini{padding:5px 10px;font-size:14px;border-radius:11px}
+.btn:disabled{opacity:.45}
+.rangee{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.puces{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.puces::-webkit-scrollbar{display:none}
+.puce{flex:none;border:2px solid var(--encre);border-radius:999px;background:#fff;
+  padding:5px 11px;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer}
+.puce.on{background:var(--encre);color:#fff}
+.champ{width:100%;border:2.5px solid var(--encre);border-radius:12px;padding:10px 12px;background:#fff}
+label.lib{display:block;font-weight:800;font-size:14px;margin:10px 0 4px}
+.grille2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.badge{display:inline-block;border:2px solid var(--encre);border-radius:9px;padding:1px 7px;
+  font-size:12px;font-weight:800;background:#fff;white-space:nowrap}
+.badge.rouge{background:var(--tomate);color:#fff}
+.badge.orange{background:var(--orange)}
+.badge.vert{background:var(--vert-clair)}
+.vide{text-align:center;padding:26px 10px;color:var(--gris)}
+.vide svg{width:90px;height:90px;display:block;margin:0 auto 8px}
+
+/* ---------- Stock ---------- */
+.alerte{background:var(--tomate-clair);border:2.5px solid var(--encre);border-radius:14px;
+  padding:10px 12px;margin-bottom:12px;font-weight:800;box-shadow:2px 2px 0 var(--encre)}
+.produit{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:2px dashed #eadbc8;cursor:pointer}
+.produit:last-child{border-bottom:0}
+.produit .emo{font-size:26px;width:36px;text-align:center}
+.produit .nom{font-weight:800}
+.produit .info{flex:1;min-width:0}
+.fab{position:fixed;right:18px;bottom:calc(84px + var(--safe-b));z-index:25;width:60px;height:60px;
+  border-radius:50%;font-size:32px;padding:0;background:var(--tomate);color:#fff}
+
+/* ---------- Recettes ---------- */
+.recette{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.recette .emo{font-size:38px;width:54px;height:54px;flex:none;display:flex;align-items:center;justify-content:center;
+  background:var(--orange-clair);border:2.5px solid var(--encre);border-radius:16px}
+.recette .titre{font-weight:900;font-size:17px}
+.recette .meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.manque{font-size:13px;margin-top:6px;color:#9a3b25;font-weight:700}
+.utilise{font-size:13px;margin-top:4px;color:#1f7a49;font-weight:700}
+.section-niveau{font-size:18px;font-weight:900;margin:20px 0 10px;padding:6px 12px;border-radius:12px;
+  border:2.5px solid var(--encre);display:inline-block;box-shadow:2px 2px 0 var(--encre)}
+.niv-ok{background:var(--vert-clair)} .niv-presque{background:var(--orange-clair)} .niv-idee{background:var(--tomate-clair)}
+ol.etapes{padding-left:22px} ol.etapes li{margin-bottom:8px}
+ul.ingr{list-style:none;padding:0;margin:0}
+ul.ingr li{padding:6px 0;border-bottom:2px dashed #eadbc8;display:flex;gap:8px}
+table.nut{width:100%;border-collapse:collapse;font-size:14px}
+table.nut th,table.nut td{border-bottom:2px dashed #eadbc8;padding:6px 4px;text-align:right}
+table.nut th:first-child,table.nut td:first-child{text-align:left}
+table.nut td.nd{color:var(--gris);font-style:italic;font-size:12px}
+
+/* ---------- Courses ---------- */
+.article{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:2px dashed #eadbc8}
+.article:last-child{border-bottom:0}
+.article input[type=checkbox]{width:24px;height:24px;accent-color:var(--vert);flex:none}
+.article.coche .nom{text-decoration:line-through;color:var(--gris)}
+.article .nom{flex:1;font-weight:700}
+.croix{border:0;background:none;font-size:18px;color:var(--gris);padding:4px 8px;cursor:pointer}
+
+/* ---------- Fenêtres modales ---------- */
+.fond{position:fixed;inset:0;background:rgba(43,33,24,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.modale{background:var(--creme);width:100%;max-width:640px;max-height:92vh;overflow:auto;
+  border:2.5px solid var(--encre);border-bottom:0;border-radius:24px 24px 0 0;
+  padding:18px 16px calc(20px + var(--safe-b));animation:monte .18s ease-out}
+@keyframes monte{from{transform:translateY(40px);opacity:.3}to{transform:none;opacity:1}}
+.modale .entete{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.modale .entete h2{margin:0;flex:1}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + var(--safe-b));z-index:60;
+  background:var(--encre);color:#fff;padding:10px 16px;border-radius:14px;font-weight:800;font-size:14px;
+  max-width:90%;text-align:center;box-shadow:3px 3px 0 var(--tomate)}
+.install{background:var(--vert-clair)}
+.profil-ligne{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;
+  padding:10px 0;border-bottom:2px dashed #eadbc8}
+.profil-ligne:last-child{border-bottom:0}
+.stepper{display:inline-flex;align-items:center;gap:8px}
+.stepper b{min-width:22px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <span id="logo" class="logo"></span>
+  <div>
+    <h1>CHEEFME</h1>
+    <div class="sous-titre">Ton frigo a des idées</div>
+  </div>
+  <div class="deco" id="deco"></div>
+</header>
+
+<main id="vue"></main>
+
+<button class="btn fab" id="fab" aria-label="Ajouter un produit" hidden>+</button>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="stock"><span class="ico">🧺</span>Stock<span class="pastille" id="pastille-stock" hidden></span></button>
+  <button data-tab="idees"><span class="ico">🍳</span>Idées</button>
+  <button data-tab="courses"><span class="ico">🛒</span>Courses<span class="pastille" id="pastille-courses" hidden></span></button>
+  <button data-tab="reglages"><span class="ico">⚙️</span>Réglages</button>
+</nav>
+
+<div id="modale-zone"></div>
+
+<!-- Base de recettes intégrée (copie de recettes.json au moment de la publication).
+     L'appli recharge recettes.json en ligne à chaque ouverture pour avoir les nouveautés. -->
+<script id="base-recettes" type="application/json">{"version":"2026-12-04","avertissement":"Valeurs nutritionnelles estimées par portion, calculées à partir de la table de composition Ciqual 2025 de l'ANSES (aliments crus, sans tenir compte des pertes à la cuisson ni du sel de l'eau de cuisson des pâtes et du riz). Les valeurs « traces » ou sous le seuil de détection comptent pour 0. Une valeur absente de la table est indiquée « non disponible ».","source":"ANSES, Table de composition nutritionnelle des aliments Ciqual 2025 (ciqual.anses.fr)","ingredients":{"blanc-poulet":{"nom":"Blanc de poulet","rayon":"boucherie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"36017","ciqual_nom":"Poulet, filet sans peau cru","nutrition_100g":{"kcal":110.0,"proteines":23.4,"glucides":0.0,"sucres":0.0,"lipides":1.5,"fibres":0.0,"sel":0.11}},"haut-cuisse-poulet":{"nom":"Haut de cuisse de poulet désossé","rayon":"boucherie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"36019","ciqual_nom":"Poulet, haut de cuisse, viande crue","nutrition_100g":{"kcal":116.0,"proteines":19.7,"glucides":0.0,"sucres":0.0,"lipides":4.12,"fibres":0.0,"sel":0.24}},"steak-hache-5":{"nom":"Bœuf haché 5 % MG","rayon":"boucherie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"6250","ciqual_nom":"Boeuf, steak haché 5% MG cru","nutrition_100g":{"kcal":130.0,"proteines":21.9,"glucides":0.3,"sucres":0.0,"lipides":4.59,"fibres":0.0,"sel":0.097}},"steak-hache-15":{"nom":"Bœuf haché 15 % MG","rayon":"boucherie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"6254","ciqual_nom":"Boeuf, steak haché 15% MG cru","nutrition_100g":{"kcal":215.0,"proteines":20.2,"glucides":0.47,"sucres":0.0,"lipides":14.8,"fibres":0.0,"sel":0.1}},"escalope-dinde":{"nom":"Escalope de dinde","rayon":"boucherie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"36304","ciqual_nom":"Dinde, escalope crue","nutrition_100g":{"kcal":108.0,"proteines":23.7,"glucides":0.0,"sucres":0.0,"lipides":1.48,"fibres":0.0,"sel":0.28}},"filet-mignon-porc":{"nom":"Filet mignon de porc","rayon":"boucherie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"28204","ciqual_nom":"Porc, filet mignon cru","nutrition_100g":{"kcal":123.0,"proteines":21.2,"glucides":0.4,"sucres":0.0,"lipides":4.09,"fibres":0.0,"sel":0.11}},"jambon-blanc":{"nom":"Jambon blanc","rayon":"boucherie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"28900","ciqual_nom":"Jambon cuit, supérieur","nutrition_100g":{"kcal":113.0,"proteines":21.0,"glucides":0.76,"sucres":0.69,"lipides":2.83,"fibres":0.0,"sel":1.87}},"lardons":{"nom":"Lardons fumés","rayon":"boucherie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"28502","ciqual_nom":"Poitrine de porc en salaison, fumée, crue","nutrition_100g":{"kcal":303.0,"proteines":15.6,"glucides":0.79,"sucres":0.75,"lipides":26.1,"fibres":1.0,"sel":2.41}},"saumon":{"nom":"Pavé de saumon","rayon":"poissonnerie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"26036","ciqual_nom":"Saumon, élevage, cru","nutrition_100g":{"kcal":193.0,"proteines":20.5,"glucides":0.0,"sucres":0.0,"lipides":12.4,"fibres":0.0,"sel":0.16}},"cabillaud":{"nom":"Dos de cabillaud","rayon":"poissonnerie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"26043","ciqual_nom":"Cabillaud, cru","nutrition_100g":{"kcal":77.4,"proteines":18.1,"glucides":0.0,"sucres":0.0,"lipides":0.57,"fibres":0.0,"sel":0.23}},"crevettes":{"nom":"Crevettes décortiquées crues","rayon":"surgeles","stockage":"congelateur","unite":"g","basique":false,"ciqual_code":"10038","ciqual_nom":"Crevette, surgelée, crue","nutrition_100g":{"kcal":105.0,"proteines":23.4,"glucides":0.74,"sucres":0.0,"lipides":0.9,"fibres":0.0,"sel":0.6}},"thon-naturel":{"nom":"Thon au naturel (égoutté)","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"26039","ciqual_nom":"Thon, au naturel, appertisé, égoutté","nutrition_100g":{"kcal":143.0,"proteines":26.8,"glucides":0.0,"sucres":0.0,"lipides":3.94,"fibres":0.0,"sel":0.74}},"oeuf":{"nom":"Œuf","rayon":"cremerie","stockage":"frigo","unite":"piece","g_par_piece":50,"basique":false,"ciqual_code":"22000","ciqual_nom":"Oeuf cru","nutrition_100g":{"kcal":140.0,"proteines":12.8,"glucides":0.06,"sucres":0.06,"lipides":9.83,"fibres":0.0,"sel":0.31}},"fromage-blanc-0":{"nom":"Fromage blanc 0 %","rayon":"cremerie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"19644","ciqual_nom":"Fromage blanc, nature, 0% MG","nutrition_100g":{"kcal":48.4,"proteines":7.34,"glucides":4.22,"sucres":3.29,"lipides":0.0,"fibres":0.042,"sel":0.09}},"yaourt-grec":{"nom":"Yaourt à la grecque nature","rayon":"cremerie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"19860","ciqual_nom":"Yaourt à la grecque nature","nutrition_100g":{"kcal":103.0,"proteines":3.02,"glucides":3.73,"sucres":3.11,"lipides":8.16,"fibres":0.071,"sel":0.08}},"yaourt-nature":{"nom":"Yaourt nature","rayon":"cremerie","stockage":"frigo","unite":"piece","g_par_piece":125,"basique":false,"ciqual_code":"19593","ciqual_nom":"Yaourt ou lait fermenté, nature","nutrition_100g":{"kcal":50.1,"proteines":3.83,"glucides":4.26,"sucres":4.0,"lipides":1.68,"fibres":0.0,"sel":0.1}},"feta":{"nom":"Feta","rayon":"cremerie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"12060","ciqual_nom":"Fromage type feta, au lait de vache 100%","nutrition_100g":{"kcal":273.0,"proteines":15.4,"glucides":1.22,"sucres":0.84,"lipides":22.6,"fibres":0.0,"sel":2.51}},"mozzarella":{"nom":"Mozzarella","rayon":"cremerie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"19590","ciqual_nom":"Mozzarella au lait de vache","nutrition_100g":{"kcal":227.0,"proteines":16.5,"glucides":0.7,"sucres":0.7,"lipides":17.7,"fibres":0.0,"sel":0.6}},"emmental-rape":{"nom":"Emmental râpé","rayon":"cremerie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"12118","ciqual_nom":"Emmental ou emmenthal, râpé","nutrition_100g":{"kcal":368.0,"proteines":27.6,"glucides":0.58,"sucres":0.0,"lipides":28.2,"fibres":0.042,"sel":0.68}},"parmesan":{"nom":"Parmesan","rayon":"cremerie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"12120","ciqual_nom":"Parmesan","nutrition_100g":{"kcal":411.0,"proteines":31.1,"glucides":1.14,"sucres":0.0,"lipides":31.0,"fibres":0.0,"sel":1.57}},"lait-demi-ecreme":{"nom":"Lait demi-écrémé","rayon":"cremerie","stockage":"frigo","unite":"ml","densite":1.03,"basique":false,"ciqual_code":"19033","ciqual_nom":"Lait demi-écrémé (aliment moyen)","nutrition_100g":{"kcal":47.5,"proteines":3.46,"glucides":4.97,"sucres":4.91,"lipides":1.55,"fibres":0.0,"sel":0.087}},"creme-legere":{"nom":"Crème fraîche légère liquide","rayon":"cremerie","stockage":"frigo","unite":"ml","densite":1.0,"basique":false,"ciqual_code":"19436","ciqual_nom":"Crème 12 à 20% MG, légère, fluide, rayon frais","nutrition_100g":{"kcal":173.0,"proteines":2.96,"glucides":4.3,"sucres":4.2,"lipides":16.0,"fibres":0.0,"sel":0.15}},"beurre":{"nom":"Beurre doux","rayon":"cremerie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"16400","ciqual_nom":"Beurre à 80% MG minimum, doux","nutrition_100g":{"kcal":753.0,"proteines":0.64,"glucides":0.71,"sucres":0.71,"lipides":83.0,"fibres":0.0,"sel":0.035}},"tofu":{"nom":"Tofu nature","rayon":"cremerie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"20904","ciqual_nom":"Tofu nature, préemballé","nutrition_100g":{"kcal":147.0,"proteines":13.4,"glucides":2.87,"sucres":0.57,"lipides":8.5,"fibres":0.0,"sel":0.025}},"pate-brisee":{"nom":"Pâte brisée","rayon":"cremerie","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"23414","ciqual_nom":"Pâte brisée, pur beurre, préemballée, crue","nutrition_100g":{"kcal":390.0,"proteines":5.93,"glucides":45.0,"sucres":2.5,"lipides":20.0,"fibres":2.0,"sel":1.69}},"riz-basmati":{"nom":"Riz basmati","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"9119","ciqual_nom":"Riz thaï ou basmati, cru","nutrition_100g":{"kcal":351.0,"proteines":7.08,"glucides":78.4,"sucres":0.0,"lipides":0.63,"fibres":1.06,"sel":0.032}},"pates":{"nom":"Pâtes sèches","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"9810","ciqual_nom":"Pâtes sèches, standard, crues","nutrition_100g":{"kcal":364.0,"proteines":12.0,"glucides":72.7,"sucres":2.58,"lipides":1.6,"fibres":2.91,"sel":0.016}},"quinoa":{"nom":"Quinoa","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"9340","ciqual_nom":"Quinoa, cru","nutrition_100g":{"kcal":358.0,"proteines":13.2,"glucides":58.1,"sucres":"non disponible","lipides":6.07,"fibres":7.0,"sel":0.013}},"semoule":{"nom":"Semoule (couscous)","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"9681","ciqual_nom":"Graine de couscous (semoule de blé dur précuite), à cuire","nutrition_100g":{"kcal":366.0,"proteines":12.3,"glucides":72.7,"sucres":3.5,"lipides":1.32,"fibres":4.5,"sel":0.018}},"vermicelles-riz":{"nom":"Vermicelles de riz","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"9900","ciqual_nom":"Vermicelles de riz sèches, crues","nutrition_100g":{"kcal":365.0,"proteines":7.44,"glucides":80.5,"sucres":0.0,"lipides":1.0,"fibres":1.2,"sel":0.03}},"lentilles-corail":{"nom":"Lentilles corail","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"20535","ciqual_nom":"Lentille corail, sèche","nutrition_100g":{"kcal":328.0,"proteines":27.7,"glucides":44.9,"sucres":1.29,"lipides":0.8,"fibres":15.4,"sel":0.0}},"pois-chiches":{"nom":"Pois chiches en conserve (égouttés)","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"20532","ciqual_nom":"Pois chiche, appertisé, égoutté","nutrition_100g":{"kcal":122.0,"proteines":6.74,"glucides":15.0,"sucres":0.5,"lipides":2.68,"fibres":5.45,"sel":0.54}},"haricots-rouges":{"nom":"Haricots rouges en conserve (égouttés)","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"20524","ciqual_nom":"Haricot rouge, appertisé, égoutté","nutrition_100g":{"kcal":108.0,"proteines":8.31,"glucides":13.0,"sucres":1.0,"lipides":0.97,"fibres":7.0,"sel":0.68}},"mais":{"nom":"Maïs doux en conserve (égoutté)","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"20066","ciqual_nom":"Maïs doux, appertisé, égoutté","nutrition_100g":{"kcal":105.0,"proteines":2.66,"glucides":18.3,"sucres":2.37,"lipides":1.68,"fibres":3.1,"sel":0.59}},"tomates-pelees":{"nom":"Tomates pelées en conserve","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"20137","ciqual_nom":"Tomate, pelée, appertisée, au jus, non égouttée","nutrition_100g":{"kcal":21.8,"proteines":0.79,"glucides":3.15,"sucres":2.55,"lipides":0.25,"fibres":1.9,"sel":0.025}},"concentre-tomate":{"nom":"Concentré de tomate","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"20068","ciqual_nom":"Tomate, concentré, appertisé","nutrition_100g":{"kcal":99.2,"proteines":4.4,"glucides":17.1,"sucres":13.3,"lipides":0.53,"fibres":4.2,"sel":0.27}},"lait-coco":{"nom":"Lait de coco","rayon":"epicerie","stockage":"placard","unite":"ml","densite":1.0,"basique":false,"ciqual_code":"18041","ciqual_nom":"Lait de coco","nutrition_100g":{"kcal":199.0,"proteines":1.94,"glucides":4.29,"sucres":2.5,"lipides":19.2,"fibres":0.75,"sel":0.068}},"flocons-avoine":{"nom":"Flocons d'avoine","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"32140","ciqual_nom":"Flocons d'avoine","nutrition_100g":{"kcal":369.0,"proteines":10.6,"glucides":57.7,"sucres":1.04,"lipides":7.82,"fibres":11.2,"sel":0.011}},"tortilla-ble":{"nom":"Tortilla de blé","rayon":"boulangerie","stockage":"placard","unite":"piece","g_par_piece":40,"basique":false,"ciqual_code":"7815","ciqual_nom":"Tortilla souple (à garnir), à base de blé","nutrition_100g":{"kcal":320.0,"proteines":8.01,"glucides":53.0,"sucres":2.12,"lipides":7.48,"fibres":2.89,"sel":1.41}},"pain-complet":{"nom":"Pain complet","rayon":"boulangerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"7110","ciqual_nom":"Pain complet ou intégral (à la farine T150)","nutrition_100g":{"kcal":234.0,"proteines":8.66,"glucides":41.2,"sucres":2.41,"lipides":1.7,"fibres":7.3,"sel":1.17}},"pain-burger":{"nom":"Pain à burger","rayon":"boulangerie","stockage":"placard","unite":"piece","g_par_piece":60,"basique":false,"ciqual_code":"7259","ciqual_nom":"Pain pour burger ou hot dog (bun), préemballé","nutrition_100g":{"kcal":283.0,"proteines":8.21,"glucides":47.2,"sucres":6.46,"lipides":4.9,"fibres":3.5,"sel":1.13}},"chapelure":{"nom":"Chapelure","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"7500","ciqual_nom":"Chapelure","nutrition_100g":{"kcal":365.0,"proteines":9.41,"glucides":74.3,"sucres":4.29,"lipides":1.6,"fibres":5.4,"sel":0.72}},"beurre-cacahuete":{"nom":"Beurre de cacahuète","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"15202","ciqual_nom":"Beurre de cacahuète ou pâte d'arachide","nutrition_100g":{"kcal":643.0,"proteines":22.2,"glucides":17.3,"sucres":10.5,"lipides":51.4,"fibres":5.0,"sel":1.07}},"miel":{"nom":"Miel","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"31008","ciqual_nom":"Miel","nutrition_100g":{"kcal":331.0,"proteines":0.65,"glucides":82.1,"sucres":81.1,"lipides":0.0,"fibres":0.0,"sel":0.01}},"chocolat-noir":{"nom":"Chocolat noir","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"31005","ciqual_nom":"Chocolat noir 50 % de cacao environ, tablette","nutrition_100g":{"kcal":521.0,"proteines":5.98,"glucides":53.0,"sucres":46.3,"lipides":29.6,"fibres":8.31,"sel":0.035}},"pesto":{"nom":"Pesto","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"11179","ciqual_nom":"Sauce pesto, préemballée","nutrition_100g":{"kcal":370.0,"proteines":3.94,"glucides":6.6,"sucres":3.2,"lipides":35.4,"fibres":2.5,"sel":2.64}},"moutarde":{"nom":"Moutarde","rayon":"epicerie","stockage":"placard","unite":"g","basique":false,"ciqual_code":"11013","ciqual_nom":"Moutarde","nutrition_100g":{"kcal":151.0,"proteines":6.92,"glucides":4.33,"sucres":1.73,"lipides":11.2,"fibres":0.0,"sel":6.3}},"sauce-soja":{"nom":"Sauce soja","rayon":"epicerie","stockage":"placard","unite":"ml","densite":1.1,"basique":false,"ciqual_code":"11104","ciqual_nom":"Sauce soja, préemballée","nutrition_100g":{"kcal":39.9,"proteines":7.25,"glucides":1.72,"sucres":0.0,"lipides":0.0,"fibres":0.9,"sel":13.1}},"bouillon-cube":{"nom":"Bouillon cube (volaille ou légumes)","rayon":"epicerie","stockage":"placard","unite":"piece","g_par_piece":10,"basique":false,"ciqual_code":"11174","ciqual_nom":"Bouillon de volaille, déshydraté","nutrition_100g":{"kcal":193.0,"proteines":13.0,"glucides":17.0,"sucres":4.0,"lipides":8.0,"fibres":0.5,"sel":56.4}},"levure-chimique":{"nom":"Levure chimique","rayon":"epicerie","stockage":"placard","unite":"g","basique":true,"ciqual_code":"11046","ciqual_nom":"Levure chimique ou poudre à lever","nutrition_100g":{"kcal":108.0,"proteines":0.1,"glucides":26.9,"sucres":0.0,"lipides":0.0,"fibres":0.2,"sel":"non disponible"}},"farine":{"nom":"Farine de blé","rayon":"epicerie","stockage":"placard","unite":"g","basique":true,"ciqual_code":"9435","ciqual_nom":"Farine de blé tendre ou froment T65","nutrition_100g":{"kcal":346.0,"proteines":10.0,"glucides":71.5,"sucres":1.5,"lipides":1.0,"fibres":3.5,"sel":0.03}},"sucre":{"nom":"Sucre","rayon":"epicerie","stockage":"placard","unite":"g","basique":true,"ciqual_code":"31016","ciqual_nom":"Sucre blanc","nutrition_100g":{"kcal":399.0,"proteines":0.0,"glucides":99.7,"sucres":99.7,"lipides":0.0,"fibres":0.0,"sel":0.0054}},"huile-olive":{"nom":"Huile d'olive","rayon":"epicerie","stockage":"placard","unite":"ml","densite":0.92,"basique":true,"ciqual_code":"17270","ciqual_nom":"Huile d'olive vierge extra","nutrition_100g":{"kcal":899.0,"proteines":0.25,"glucides":0.0,"sucres":0.0,"lipides":99.9,"fibres":0.0,"sel":0.0}},"sel":{"nom":"Sel","rayon":"epicerie","stockage":"placard","unite":"g","basique":true,"ciqual_code":"11058","ciqual_nom":"Sel blanc alimentaire, iodé, non fluoré (marin, ignigène ou gemme)","nutrition_100g":{"kcal":0.0,"proteines":0.0,"glucides":0.0,"sucres":0.0,"lipides":0.0,"fibres":0.0,"sel":97.8}},"poivre":{"nom":"Poivre","rayon":"epicerie","stockage":"placard","unite":"g","basique":true,"ciqual_code":"11015","ciqual_nom":"Poivre noir, poudre","nutrition_100g":{"kcal":331.0,"proteines":13.3,"glucides":39.9,"sucres":0.64,"lipides":7.5,"fibres":25.3,"sel":0.036}},"curry":{"nom":"Curry en poudre","rayon":"epicerie","stockage":"placard","unite":"g","basique":true,"ciqual_code":"11005","ciqual_nom":"Curry, poudre","nutrition_100g":{"kcal":301.0,"proteines":14.5,"glucides":2.63,"sucres":2.63,"lipides":14.0,"fibres":53.2,"sel":0.13}},"cumin":{"nom":"Cumin","rayon":"epicerie","stockage":"placard","unite":"g","basique":true,"ciqual_code":"11042","ciqual_nom":"Cumin, graine","nutrition_100g":{"kcal":427.0,"proteines":17.8,"glucides":33.7,"sucres":2.25,"lipides":22.3,"fibres":10.5,"sel":0.42}},"paprika":{"nom":"Paprika","rayon":"epicerie","stockage":"placard","unite":"g","basique":true,"ciqual_code":"11049","ciqual_nom":"Paprika, poudre","nutrition_100g":{"kcal":318.0,"proteines":14.1,"glucides":18.8,"sucres":10.3,"lipides":12.9,"fibres":34.9,"sel":0.17}},"herbes-provence":{"nom":"Herbes de Provence","rayon":"epicerie","stockage":"placard","unite":"g","basique":true,"ciqual_code":"11060","ciqual_nom":"Herbes de Provence, séchées","nutrition_100g":{"kcal":283.0,"proteines":11.5,"glucides":23.1,"sucres":"non disponible","lipides":7.2,"fibres":40.1,"sel":0.088}},"cannelle":{"nom":"Cannelle","rayon":"epicerie","stockage":"placard","unite":"g","basique":true,"ciqual_code":"11025","ciqual_nom":"Cannelle, poudre","nutrition_100g":{"kcal":243.0,"proteines":3.99,"glucides":27.5,"sucres":2.17,"lipides":1.24,"fibres":53.1,"sel":0.025}},"oignon":{"nom":"Oignon","rayon":"fruits_legumes","stockage":"placard","unite":"piece","g_par_piece":100,"basique":false,"ciqual_code":"20034","ciqual_nom":"Oignon, cru","nutrition_100g":{"kcal":39.0,"proteines":1.1,"glucides":6.25,"sucres":4.8,"lipides":0.62,"fibres":1.7,"sel":0.098}},"ail":{"nom":"Ail (gousse)","rayon":"fruits_legumes","stockage":"placard","unite":"piece","g_par_piece":5,"basique":false,"ciqual_code":"11000","ciqual_nom":"Ail, cru","nutrition_100g":{"kcal":109.0,"proteines":5.31,"glucides":18.6,"sucres":1.2,"lipides":0.0,"fibres":5.8,"sel":0.023}},"gingembre":{"nom":"Gingembre frais","rayon":"fruits_legumes","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"11074","ciqual_nom":"Gingembre, racine fraîche","nutrition_100g":{"kcal":33.3,"proteines":1.1,"glucides":3.4,"sucres":1.0,"lipides":1.1,"fibres":2.7,"sel":0.016}},"persil":{"nom":"Persil frais","rayon":"fruits_legumes","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"11014","ciqual_nom":"Persil, frais","nutrition_100g":{"kcal":42.5,"proteines":2.97,"glucides":4.1,"sucres":0.85,"lipides":0.63,"fibres":4.3,"sel":0.59}},"tomate":{"nom":"Tomate","rayon":"fruits_legumes","stockage":"frigo","unite":"piece","g_par_piece":120,"basique":false,"ciqual_code":"20276","ciqual_nom":"Tomate ronde, crue","nutrition_100g":{"kcal":17.5,"proteines":0.5,"glucides":3.42,"sucres":3.0,"lipides":0.0,"fibres":1.0,"sel":0.0}},"courgette":{"nom":"Courgette","rayon":"fruits_legumes","stockage":"frigo","unite":"piece","g_par_piece":250,"basique":false,"ciqual_code":"20020","ciqual_nom":"Courgette, chair et peau, crue","nutrition_100g":{"kcal":16.7,"proteines":1.21,"glucides":1.75,"sucres":1.74,"lipides":0.32,"fibres":1.0,"sel":0.02}},"poivron":{"nom":"Poivron","rayon":"fruits_legumes","stockage":"frigo","unite":"piece","g_par_piece":150,"basique":false,"ciqual_code":"20041","ciqual_nom":"Poivron, vert, jaune ou rouge, cru","nutrition_100g":{"kcal":22.6,"proteines":0.8,"glucides":3.5,"sucres":1.5,"lipides":0.27,"fibres":1.5,"sel":0.021}},"carotte":{"nom":"Carotte","rayon":"fruits_legumes","stockage":"frigo","unite":"piece","g_par_piece":100,"basique":false,"ciqual_code":"20009","ciqual_nom":"Carotte, crue","nutrition_100g":{"kcal":30.2,"proteines":0.78,"glucides":5.16,"sucres":4.85,"lipides":0.0,"fibres":2.9,"sel":0.12}},"brocoli":{"nom":"Brocoli","rayon":"fruits_legumes","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"20057","ciqual_nom":"Brocoli, cru","nutrition_100g":{"kcal":31.9,"proteines":2.9,"glucides":2.15,"sucres":1.7,"lipides":0.36,"fibres":2.6,"sel":0.075}},"champignons":{"nom":"Champignons de Paris","rayon":"fruits_legumes","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"20056","ciqual_nom":"Champignon de Paris ou champignon de couche, cru","nutrition_100g":{"kcal":21.0,"proteines":2.11,"glucides":1.83,"sucres":1.55,"lipides":0.36,"fibres":1.0,"sel":0.098}},"poireau":{"nom":"Poireau","rayon":"fruits_legumes","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"20039","ciqual_nom":"Poireau, cru","nutrition_100g":{"kcal":30.4,"proteines":1.5,"glucides":4.55,"sucres":3.9,"lipides":0.3,"fibres":1.8,"sel":0.05}},"salade":{"nom":"Salade verte","rayon":"fruits_legumes","stockage":"frigo","unite":"g","basique":false,"ciqual_code":"20031","ciqual_nom":"Laitue, crue","nutrition_100g":{"kcal":14.7,"proteines":1.35,"glucides":1.22,"sucres":0.73,"lipides":0.2,"fibres":1.1,"sel":0.021}},"concombre":{"nom":"Concombre","rayon":"fruits_legumes","stockage":"frigo","unite":"piece","g_par_piece":300,"basique":false,"ciqual_code":"20019","ciqual_nom":"Concombre, chair et peau, cru","nutrition_100g":{"kcal":16.8,"proteines":0.65,"glucides":2.87,"sucres":1.67,"lipides":0.11,"fibres":0.5,"sel":0.012}},"avocat":{"nom":"Avocat (chair)","rayon":"fruits_legumes","stockage":"placard","unite":"piece","g_par_piece":150,"basique":false,"ciqual_code":"13004","ciqual_nom":"Avocat, chair sans peau, sans noyau, cru","nutrition_100g":{"kcal":203.0,"proteines":1.56,"glucides":0.0,"sucres":0.4,"lipides":20.6,"fibres":3.6,"sel":0.015}},"citron":{"nom":"Citron (jus)","rayon":"fruits_legumes","stockage":"frigo","unite":"piece","g_par_piece":40,"basique":false,"ciqual_code":"2007","ciqual_nom":"Jus de citron, fait maison","nutrition_100g":{"kcal":28.6,"proteines":0.35,"glucides":2.52,"sucres":2.52,"lipides":0.24,"fibres":0.3,"sel":0.0065}},"pomme-de-terre":{"nom":"Pomme de terre","rayon":"fruits_legumes","stockage":"placard","unite":"g","basique":false,"ciqual_code":"4008","ciqual_nom":"Pomme de terre, sans peau, crue","nutrition_100g":{"kcal":80.0,"proteines":2.02,"glucides":16.2,"sucres":0.78,"lipides":0.09,"fibres":2.2,"sel":0.0}},"patate-douce":{"nom":"Patate douce","rayon":"fruits_legumes","stockage":"placard","unite":"g","basique":false,"ciqual_code":"4101","ciqual_nom":"Patate douce, crue","nutrition_100g":{"kcal":81.2,"proteines":1.57,"glucides":17.1,"sucres":4.18,"lipides":0.05,"fibres":3.0,"sel":0.14}},"banane":{"nom":"Banane","rayon":"fruits_legumes","stockage":"placard","unite":"piece","g_par_piece":120,"basique":false,"ciqual_code":"13005","ciqual_nom":"Banane, chair sans peau, crue","nutrition_100g":{"kcal":87.6,"proteines":1.06,"glucides":19.7,"sucres":15.6,"lipides":0.0,"fibres":2.7,"sel":0.0}},"pomme":{"nom":"Pomme","rayon":"fruits_legumes","stockage":"frigo","unite":"piece","g_par_piece":150,"basique":false,"ciqual_code":"13039","ciqual_nom":"Pomme, chair et peau, crue","nutrition_100g":{"kcal":54.0,"proteines":0.25,"glucides":11.6,"sucres":10.6,"lipides":0.25,"fibres":1.4,"sel":0.0037}},"framboises":{"nom":"Framboises","rayon":"surgeles","stockage":"congelateur","unite":"g","basique":false,"ciqual_code":"13015","ciqual_nom":"Framboise, crue","nutrition_100g":{"kcal":47.9,"proteines":1.19,"glucides":5.83,"sucres":5.4,"lipides":0.8,"fibres":4.3,"sel":0.0}},"epinards":{"nom":"Épinards surgelés","rayon":"surgeles","stockage":"congelateur","unite":"g","basique":false,"ciqual_code":"20083","ciqual_nom":"Epinard, haché ou purée ou en branches, surgelé, cru","nutrition_100g":{"kcal":28.0,"proteines":3.32,"glucides":1.0,"sucres":0.83,"lipides":0.54,"fibres":2.95,"sel":0.14}},"haricots-verts":{"nom":"Haricots verts surgelés","rayon":"surgeles","stockage":"congelateur","unite":"g","basique":false,"ciqual_code":"20070","ciqual_nom":"Haricot vert, surgelé, cru","nutrition_100g":{"kcal":33.1,"proteines":1.79,"glucides":4.76,"sucres":2.21,"lipides":0.21,"fibres":2.6,"sel":0.0075}},"petits-pois":{"nom":"Petits pois surgelés","rayon":"surgeles","stockage":"congelateur","unite":"g","basique":false,"ciqual_code":"20084","ciqual_nom":"Petits pois, surgelés, crus","nutrition_100g":{"kcal":77.9,"proteines":5.86,"glucides":9.5,"sucres":3.75,"lipides":0.4,"fibres":6.45,"sel":0.18}}},"recettes":[{"id":"poulet-curry-coco","nom":"Poulet curry coco et riz basmati","emoji":"🍛","categorie":"proteine","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":20,"temps_total":30,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"blanc-poulet","quantite":400,"unite":"g","optionnel":false,"basique":false},{"id":"riz-basmati","quantite":160,"unite":"g","optionnel":false,"basique":false},{"id":"lait-coco","quantite":200,"unite":"ml","optionnel":false,"basique":false},{"id":"tomates-pelees","quantite":200,"unite":"g","optionnel":false,"basique":false},{"id":"oignon","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"ail","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"curry","quantite":6,"unite":"g","optionnel":false,"basique":true},{"id":"huile-olive","quantite":10,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":2,"unite":"g","optionnel":false,"basique":true}],"etapes":["Lance le riz dans une casserole d'eau bouillante salée (environ 11 min), puis égoutte.","Coupe le poulet en dés, émince l'oignon et l'ail.","Dans une sauteuse, fais revenir l'oignon et l'ail 3 min dans l'huile, ajoute le poulet et fais-le dorer 5 min.","Saupoudre de curry, mélange 1 min, puis verse les tomates et le lait de coco. Sale.","Laisse mijoter 10 min à feu doux et sers avec le riz."],"nutrition_portion":{"kcal":794,"proteines_g":56.3,"glucides_g":73.8,"sucres_g":7.6,"lipides_g":28.3,"fibres_g":6.1,"sel_g":1.37},"tags":["poulet","riz","épicé doux"]},{"id":"pates-bolognaise","nom":"Pâtes à la bolognaise","emoji":"🍝","categorie":"proteine","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":25,"temps_total":35,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"pates","quantite":220,"unite":"g","optionnel":false,"basique":false},{"id":"steak-hache-15","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"tomates-pelees","quantite":400,"unite":"g","optionnel":false,"basique":false},{"id":"concentre-tomate","quantite":20,"unite":"g","optionnel":false,"basique":false},{"id":"oignon","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"carotte","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"ail","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"herbes-provence","quantite":2,"unite":"g","optionnel":false,"basique":true},{"id":"huile-olive","quantite":10,"unite":"ml","optionnel":false,"basique":true},{"id":"parmesan","quantite":20,"unite":"g","optionnel":false,"basique":false},{"id":"sel","quantite":2,"unite":"g","optionnel":false,"basique":true}],"etapes":["Hache l'oignon, l'ail et la carotte.","Fais-les revenir 5 min dans l'huile, puis ajoute la viande et fais-la dorer en l'émiettant.","Ajoute les tomates, le concentré, les herbes et le sel. Laisse mijoter 15 min à couvert.","Pendant ce temps, fais cuire les pâtes selon le paquet.","Sers les pâtes nappées de sauce, avec le parmesan."],"nutrition_portion":{"kcal":899,"proteines_g":49.8,"glucides_g":95.2,"sucres_g":14.1,"lipides_g":32.6,"fibres_g":10.3,"sel_g":1.49},"tags":["bœuf","pâtes","classique"]},{"id":"chili-con-carne","nom":"Chili con carne et riz","emoji":"🌶️","categorie":"proteine","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":25,"temps_total":35,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"steak-hache-5","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"haricots-rouges","quantite":250,"unite":"g","optionnel":false,"basique":false},{"id":"tomates-pelees","quantite":400,"unite":"g","optionnel":false,"basique":false},{"id":"poivron","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"oignon","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"ail","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"cumin","quantite":3,"unite":"g","optionnel":false,"basique":true},{"id":"paprika","quantite":3,"unite":"g","optionnel":false,"basique":true},{"id":"riz-basmati","quantite":150,"unite":"g","optionnel":false,"basique":false},{"id":"huile-olive","quantite":10,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":2,"unite":"g","optionnel":false,"basique":true}],"etapes":["Émince l'oignon, l'ail et le poivron.","Fais-les revenir 5 min dans l'huile, ajoute la viande et fais-la dorer.","Ajoute les épices, les tomates et les haricots rincés. Sale et laisse mijoter 20 min.","Fais cuire le riz pendant ce temps et sers ensemble."],"nutrition_portion":{"kcal":729,"proteines_g":51.9,"glucides_g":88.8,"sucres_g":10.1,"lipides_g":14.7,"fibres_g":16.1,"sel_g":2.12},"tags":["bœuf","haricots rouges","épicé"]},{"id":"saumon-patate-douce-four","nom":"Saumon rôti, patate douce et haricots verts","emoji":"🐟","categorie":"proteine","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":30,"temps_total":40,"difficulte":1,"equipement":["four","plaques"],"ingredients":[{"id":"saumon","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"patate-douce","quantite":500,"unite":"g","optionnel":false,"basique":false},{"id":"haricots-verts","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"citron","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"herbes-provence","quantite":2,"unite":"g","optionnel":false,"basique":true},{"id":"huile-olive","quantite":15,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":2,"unite":"g","optionnel":false,"basique":true}],"etapes":["Préchauffe le four à 200 °C.","Coupe la patate douce en cubes, mélange-la avec l'huile, les herbes et un peu de sel, puis enfourne 15 min.","Ajoute les pavés de saumon sur la plaque, arrose de citron, sale et prolonge de 12 à 15 min.","Pendant ce temps, fais cuire les haricots verts 8 min à l'eau bouillante salée."],"nutrition_portion":{"kcal":613,"proteines_g":37.6,"glucides_g":50.6,"sucres_g":14.3,"lipides_g":26.1,"fibres_g":11.9,"sel_g":1.58},"tags":["poisson","oméga-3"]},{"id":"poulet-airfryer-pommes-de-terre","nom":"Poulet paprika et pommes de terre à l'airfryer","emoji":"🍗","categorie":"proteine","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":25,"temps_total":35,"difficulte":1,"equipement":["airfryer"],"ingredients":[{"id":"haut-cuisse-poulet","quantite":400,"unite":"g","optionnel":false,"basique":false},{"id":"pomme-de-terre","quantite":600,"unite":"g","optionnel":false,"basique":false},{"id":"paprika","quantite":4,"unite":"g","optionnel":false,"basique":true},{"id":"ail","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"herbes-provence","quantite":2,"unite":"g","optionnel":false,"basique":true},{"id":"huile-olive","quantite":15,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":2,"unite":"g","optionnel":false,"basique":true}],"etapes":["Coupe les pommes de terre en quartiers et le poulet en gros morceaux.","Mélange le tout avec l'huile, le paprika, l'ail écrasé, les herbes et le sel.","Mets les pommes de terre dans l'airfryer à 200 °C pendant 10 min.","Ajoute le poulet et poursuis 15 min en secouant le panier à mi-cuisson."],"nutrition_portion":{"kcal":546,"proteines_g":46.0,"glucides_g":49.7,"sucres_g":2.6,"lipides_g":15.7,"fibres_g":7.8,"sel_g":1.46},"tags":["poulet","croustillant"]},{"id":"omelette-jambon-fromage","nom":"Omelette jambon fromage et tartines","emoji":"🍳","categorie":"proteine","type":"plat","portions":2,"temps_preparation":5,"temps_cuisson":8,"temps_total":13,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"oeuf","quantite":6,"unite":"piece","optionnel":false,"basique":false},{"id":"jambon-blanc","quantite":120,"unite":"g","optionnel":false,"basique":false},{"id":"emmental-rape","quantite":60,"unite":"g","optionnel":false,"basique":false},{"id":"beurre","quantite":10,"unite":"g","optionnel":false,"basique":false},{"id":"pain-complet","quantite":100,"unite":"g","optionnel":false,"basique":false},{"id":"salade","quantite":80,"unite":"g","optionnel":false,"basique":false}],"etapes":["Bats les œufs (inutile de saler : le jambon et le fromage le sont déjà), ajoute le jambon coupé en lanières et le fromage.","Fais fondre le beurre dans une poêle, verse les œufs et laisse cuire 5 à 6 min à feu moyen.","Plie l'omelette et sers avec la salade et le pain."],"nutrition_portion":{"kcal":549,"proteines_g":45.0,"glucides_g":21.8,"sucres_g":2.0,"lipides_g":30.0,"fibres_g":4.1,"sel_g":2.39},"tags":["œufs","rapide"]},{"id":"pates-carbonara","nom":"Pâtes carbonara","emoji":"🍝","categorie":"proteine","type":"plat","portions":2,"temps_preparation":5,"temps_cuisson":12,"temps_total":17,"difficulte":2,"equipement":["plaques"],"ingredients":[{"id":"pates","quantite":220,"unite":"g","optionnel":false,"basique":false},{"id":"lardons","quantite":150,"unite":"g","optionnel":false,"basique":false},{"id":"oeuf","quantite":3,"unite":"piece","optionnel":false,"basique":false},{"id":"parmesan","quantite":50,"unite":"g","optionnel":false,"basique":false},{"id":"poivre","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Fais cuire les pâtes dans l'eau bouillante salée. Garde une louche d'eau de cuisson.","Fais dorer les lardons à sec dans une poêle.","Bats les œufs avec le parmesan et beaucoup de poivre.","Hors du feu, mélange les pâtes égouttées avec les lardons, puis les œufs et un peu d'eau de cuisson pour une sauce crémeuse."],"nutrition_portion":{"kcal":837,"proteines_g":42.3,"glucides_g":81.1,"sucres_g":3.4,"lipides_g":36.5,"fibres_g":4.1,"sel_g":2.45},"tags":["pâtes","lardons","calorique"]},{"id":"bowl-poulet-avocat","nom":"Bowl poulet, riz, avocat et maïs","emoji":"🥑","categorie":"proteine","type":"plat","portions":2,"temps_preparation":15,"temps_cuisson":15,"temps_total":30,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"blanc-poulet","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"riz-basmati","quantite":150,"unite":"g","optionnel":false,"basique":false},{"id":"avocat","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"mais","quantite":140,"unite":"g","optionnel":false,"basique":false},{"id":"tomate","quantite":2,"unite":"piece","optionnel":false,"basique":false},{"id":"citron","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"sauce-soja","quantite":20,"unite":"ml","optionnel":false,"basique":false},{"id":"huile-olive","quantite":10,"unite":"ml","optionnel":false,"basique":true}],"etapes":["Fais cuire le riz.","Coupe le poulet en lamelles et fais-le dorer 8 min dans l'huile, puis déglace avec la sauce soja.","Coupe l'avocat et les tomates, égoutte le maïs.","Répartis le riz dans deux bols, ajoute le poulet et les crudités, arrose de citron."],"nutrition_portion":{"kcal":726,"proteines_g":44.9,"glucides_g":76.4,"sucres_g":6.1,"lipides_g":24.0,"fibres_g":7.0,"sel_g":2.06},"tags":["poulet","bowl","frais"]},{"id":"wraps-poulet","nom":"Wraps au poulet et sauce fromage blanc","emoji":"🌯","categorie":"proteine","type":"plat","portions":2,"temps_preparation":15,"temps_cuisson":10,"temps_total":25,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"tortilla-ble","quantite":4,"unite":"piece","optionnel":false,"basique":false},{"id":"blanc-poulet","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"emmental-rape","quantite":40,"unite":"g","optionnel":false,"basique":false},{"id":"salade","quantite":60,"unite":"g","optionnel":false,"basique":false},{"id":"tomate","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"fromage-blanc-0","quantite":100,"unite":"g","optionnel":false,"basique":false},{"id":"citron","quantite":0.5,"unite":"piece","optionnel":false,"basique":false},{"id":"paprika","quantite":3,"unite":"g","optionnel":false,"basique":true},{"id":"huile-olive","quantite":10,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Coupe le poulet en lamelles, assaisonne de paprika et de sel, et fais-le dorer 8 min dans l'huile.","Mélange le fromage blanc avec le jus de citron pour la sauce.","Tartine les tortillas de sauce, ajoute salade, tomate, poulet et fromage.","Roule bien serré et coupe en deux."],"nutrition_portion":{"kcal":583,"proteines_g":51.7,"glucides_g":47.6,"sucres_g":5.8,"lipides_g":18.7,"fibres_g":3.8,"sel_g":1.97},"tags":["poulet","à emporter"]},{"id":"gratin-pates-jambon","nom":"Gratin de pâtes au jambon","emoji":"🧀","categorie":"proteine","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":25,"temps_total":35,"difficulte":1,"equipement":["plaques","four"],"ingredients":[{"id":"pates","quantite":200,"unite":"g","optionnel":false,"basique":false},{"id":"jambon-blanc","quantite":150,"unite":"g","optionnel":false,"basique":false},{"id":"creme-legere","quantite":200,"unite":"ml","optionnel":false,"basique":false},{"id":"lait-demi-ecreme","quantite":100,"unite":"ml","optionnel":false,"basique":false},{"id":"emmental-rape","quantite":80,"unite":"g","optionnel":false,"basique":false},{"id":"poivre","quantite":1,"unite":"g","optionnel":false,"basique":true},{"id":"sel","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Préchauffe le four à 200 °C et fais cuire les pâtes 2 min de moins que sur le paquet.","Mélange les pâtes égouttées avec le jambon en dés, la crème, le lait, le sel et le poivre.","Verse dans un plat, couvre d'emmental et enfourne 15 min jusqu'à ce que ce soit gratiné."],"nutrition_portion":{"kcal":795,"proteines_g":43.6,"glucides_g":80.6,"sucres_g":9.8,"lipides_g":31.8,"fibres_g":3.1,"sel_g":2.37},"tags":["gratin","réconfort"]},{"id":"hachis-parmentier","nom":"Hachis parmentier","emoji":"🥔","categorie":"proteine","type":"plat","portions":2,"temps_preparation":20,"temps_cuisson":40,"temps_total":60,"difficulte":2,"equipement":["plaques","four"],"ingredients":[{"id":"pomme-de-terre","quantite":600,"unite":"g","optionnel":false,"basique":false},{"id":"steak-hache-5","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"oignon","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"lait-demi-ecreme","quantite":100,"unite":"ml","optionnel":false,"basique":false},{"id":"beurre","quantite":20,"unite":"g","optionnel":false,"basique":false},{"id":"emmental-rape","quantite":40,"unite":"g","optionnel":false,"basique":false},{"id":"sel","quantite":3,"unite":"g","optionnel":false,"basique":true}],"etapes":["Fais cuire les pommes de terre épluchées 20 min à l'eau salée.","Fais revenir l'oignon haché, puis la viande, 8 min. Sale.","Écrase les pommes de terre avec le beurre et le lait chaud.","Dans un plat, mets la viande, puis la purée, puis le fromage. Enfourne 15 min à 200 °C."],"nutrition_portion":{"kcal":628,"proteines_g":46.8,"glucides_g":54.9,"sucres_g":7.3,"lipides_g":22.2,"fibres_g":7.5,"sel_g":1.85},"tags":["bœuf","réconfort"]},{"id":"porridge-proteine","nom":"Porridge protéiné banane et cacahuète","emoji":"🥣","categorie":"equilibre","type":"petit_dej","portions":2,"temps_preparation":5,"temps_cuisson":3,"temps_total":8,"difficulte":1,"equipement":["micro_ondes"],"ingredients":[{"id":"flocons-avoine","quantite":80,"unite":"g","optionnel":false,"basique":false},{"id":"lait-demi-ecreme","quantite":300,"unite":"ml","optionnel":false,"basique":false},{"id":"fromage-blanc-0","quantite":150,"unite":"g","optionnel":false,"basique":false},{"id":"banane","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"beurre-cacahuete","quantite":30,"unite":"g","optionnel":false,"basique":false},{"id":"miel","quantite":10,"unite":"g","optionnel":false,"basique":false}],"etapes":["Mélange les flocons et le lait dans un grand bol.","Chauffe 2 min 30 au micro-ondes en remuant à mi-parcours.","Ajoute le fromage blanc, la banane en rondelles, le beurre de cacahuète et le miel."],"nutrition_portion":{"kcal":423,"proteines_g":19.1,"glucides_g":52.4,"sucres_g":25.5,"lipides_g":13.2,"fibres_g":6.9,"sel_g":0.37},"tags":["petit-déjeuner","avoine"],"moment":"petit_dej"},{"id":"oeufs-brouilles-avocat","nom":"Œufs brouillés, toast et avocat","emoji":"🥑","categorie":"equilibre","type":"petit_dej","portions":2,"temps_preparation":5,"temps_cuisson":5,"temps_total":10,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"oeuf","quantite":5,"unite":"piece","optionnel":false,"basique":false},{"id":"pain-complet","quantite":120,"unite":"g","optionnel":false,"basique":false},{"id":"avocat","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"beurre","quantite":10,"unite":"g","optionnel":false,"basique":false},{"id":"sel","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Fais griller le pain.","Bats les œufs avec le sel et fais-les cuire doucement dans le beurre en remuant sans arrêt.","Écrase l'avocat sur les tartines et ajoute les œufs par-dessus."],"nutrition_portion":{"kcal":505,"proteines_g":22.4,"glucides_g":24.8,"sucres_g":1.9,"lipides_g":32.9,"fibres_g":7.1,"sel_g":1.59},"tags":["petit-déjeuner","brunch"],"moment":"petit_dej"},{"id":"riz-cantonais","nom":"Riz cantonais maison","emoji":"🍚","categorie":"proteine","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":20,"temps_total":30,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"riz-basmati","quantite":160,"unite":"g","optionnel":false,"basique":false},{"id":"oeuf","quantite":3,"unite":"piece","optionnel":false,"basique":false},{"id":"jambon-blanc","quantite":150,"unite":"g","optionnel":false,"basique":false},{"id":"petits-pois","quantite":150,"unite":"g","optionnel":false,"basique":false},{"id":"oignon","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"sauce-soja","quantite":15,"unite":"ml","optionnel":false,"basique":false},{"id":"huile-olive","quantite":15,"unite":"ml","optionnel":false,"basique":true}],"etapes":["Fais cuire le riz (l'idéal : du riz de la veille, bien froid).","Fais une omelette fine avec les œufs battus, puis coupe-la en lanières.","Fais revenir l'oignon et les petits pois 5 min dans l'huile, ajoute le jambon en dés et le riz.","Fais sauter 3 min avec la sauce soja, puis ajoute l'omelette."],"nutrition_portion":{"kcal":614,"proteines_g":36.6,"glucides_g":73.7,"sucres_g":5.8,"lipides_g":17.5,"fibres_g":6.6,"sel_g":2.93},"tags":["riz","anti-gaspi"]},{"id":"quesadillas-poulet","nom":"Quesadillas poulet et haricots rouges","emoji":"🫓","categorie":"proteine","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":15,"temps_total":25,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"tortilla-ble","quantite":4,"unite":"piece","optionnel":false,"basique":false},{"id":"blanc-poulet","quantite":250,"unite":"g","optionnel":false,"basique":false},{"id":"haricots-rouges","quantite":150,"unite":"g","optionnel":false,"basique":false},{"id":"emmental-rape","quantite":80,"unite":"g","optionnel":false,"basique":false},{"id":"poivron","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"paprika","quantite":3,"unite":"g","optionnel":false,"basique":true},{"id":"huile-olive","quantite":5,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Coupe le poulet et le poivron en petits dés, fais-les dorer 8 min dans l'huile avec le paprika et le sel.","Ajoute les haricots rincés et écrase-les un peu.","Garnis une tortilla, parsème de fromage, couvre d'une autre tortilla.","Fais dorer 2 min de chaque côté dans une poêle à sec, puis coupe en parts."],"nutrition_portion":{"kcal":664,"proteines_g":53.7,"glucides_g":55.3,"sucres_g":3.7,"lipides_g":22.6,"fibres_g":9.2,"sel_g":2.55},"tags":["poulet","tex-mex"]},{"id":"dinde-creme-champignons","nom":"Dinde à la crème et aux champignons, riz","emoji":"🍄","categorie":"proteine","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":20,"temps_total":30,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"escalope-dinde","quantite":400,"unite":"g","optionnel":false,"basique":false},{"id":"champignons","quantite":250,"unite":"g","optionnel":false,"basique":false},{"id":"creme-legere","quantite":150,"unite":"ml","optionnel":false,"basique":false},{"id":"oignon","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"riz-basmati","quantite":150,"unite":"g","optionnel":false,"basique":false},{"id":"persil","quantite":5,"unite":"g","optionnel":false,"basique":false},{"id":"huile-olive","quantite":10,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":2,"unite":"g","optionnel":false,"basique":true}],"etapes":["Fais cuire le riz.","Coupe la dinde en lanières et fais-la dorer 5 min dans l'huile, puis réserve.","Fais revenir l'oignon et les champignons émincés 8 min.","Remets la dinde, ajoute la crème et le sel, laisse épaissir 3 min. Parsème de persil."],"nutrition_portion":{"kcal":697,"proteines_g":58.2,"glucides_g":67.5,"sucres_g":7.5,"lipides_g":20.8,"fibres_g":3.0,"sel_g":1.86},"tags":["volaille","crème"]},{"id":"filet-mignon-moutarde","nom":"Filet mignon à la moutarde et pommes de terre rôties","emoji":"🥩","categorie":"proteine","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":35,"temps_total":45,"difficulte":2,"equipement":["four"],"ingredients":[{"id":"filet-mignon-porc","quantite":450,"unite":"g","optionnel":false,"basique":false},{"id":"moutarde","quantite":30,"unite":"g","optionnel":false,"basique":false},{"id":"creme-legere","quantite":100,"unite":"ml","optionnel":false,"basique":false},{"id":"pomme-de-terre","quantite":600,"unite":"g","optionnel":false,"basique":false},{"id":"herbes-provence","quantite":2,"unite":"g","optionnel":false,"basique":true},{"id":"huile-olive","quantite":15,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":2,"unite":"g","optionnel":false,"basique":true}],"etapes":["Préchauffe le four à 200 °C.","Coupe les pommes de terre en cubes, mélange avec l'huile, les herbes et le sel, enfourne 10 min.","Badigeonne le filet mignon de moutarde, pose-le au milieu des pommes de terre et enfourne 25 min.","Déglace le jus du plat avec la crème, tranche la viande et nappe de sauce."],"nutrition_portion":{"kcal":691,"proteines_g":56.4,"glucides_g":52.5,"sucres_g":4.7,"lipides_g":26.1,"fibres_g":7.0,"sel_g":2.25},"tags":["porc","dimanche"]},{"id":"shakshuka","nom":"Shakshuka (œufs à la tomate et au poivron)","emoji":"🍳","categorie":"equilibre","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":20,"temps_total":30,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"oeuf","quantite":4,"unite":"piece","optionnel":false,"basique":false},{"id":"tomates-pelees","quantite":400,"unite":"g","optionnel":false,"basique":false},{"id":"poivron","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"oignon","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"ail","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"cumin","quantite":2,"unite":"g","optionnel":false,"basique":true},{"id":"paprika","quantite":2,"unite":"g","optionnel":false,"basique":true},{"id":"feta","quantite":50,"unite":"g","optionnel":false,"basique":false},{"id":"pain-complet","quantite":100,"unite":"g","optionnel":false,"basique":false},{"id":"huile-olive","quantite":10,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Fais revenir l'oignon, l'ail et le poivron émincés 5 min dans l'huile.","Ajoute les épices, les tomates et le sel, laisse mijoter 10 min.","Creuse 4 puits, casse un œuf dans chacun, couvre et laisse cuire 5 à 6 min.","Émiette la feta par-dessus et sers avec le pain."],"nutrition_portion":{"kcal":457,"proteines_g":24.2,"glucides_g":34.0,"sucres_g":10.3,"lipides_g":22.3,"fibres_g":10.0,"sel_g":2.13},"tags":["œufs","végétarien","épicé doux"]},{"id":"pates-thon-tomate","nom":"Pâtes au thon et à la tomate","emoji":"🍝","categorie":"proteine","type":"plat","portions":2,"temps_preparation":5,"temps_cuisson":15,"temps_total":20,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"pates","quantite":220,"unite":"g","optionnel":false,"basique":false},{"id":"thon-naturel","quantite":200,"unite":"g","optionnel":false,"basique":false},{"id":"tomates-pelees","quantite":400,"unite":"g","optionnel":false,"basique":false},{"id":"oignon","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"ail","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"herbes-provence","quantite":2,"unite":"g","optionnel":false,"basique":true},{"id":"parmesan","quantite":20,"unite":"g","optionnel":false,"basique":false},{"id":"huile-olive","quantite":10,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":2,"unite":"g","optionnel":false,"basique":true}],"etapes":["Fais cuire les pâtes.","Fais revenir l'oignon et l'ail dans l'huile, ajoute les tomates, les herbes et le sel, laisse mijoter 10 min.","Ajoute le thon émietté 2 min avant la fin.","Mélange avec les pâtes et parsème de parmesan."],"nutrition_portion":{"kcal":695,"proteines_g":45.5,"glucides_g":90.2,"sucres_g":10.4,"lipides_g":14.3,"fibres_g":8.4,"sel_g":1.99},"tags":["poisson","placard","économique"]},{"id":"crevettes-ail-riz","nom":"Crevettes à l'ail, courgette et riz","emoji":"🍤","categorie":"equilibre","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":15,"temps_total":25,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"crevettes","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"riz-basmati","quantite":150,"unite":"g","optionnel":false,"basique":false},{"id":"courgette","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"ail","quantite":3,"unite":"piece","optionnel":false,"basique":false},{"id":"beurre","quantite":20,"unite":"g","optionnel":false,"basique":false},{"id":"citron","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"persil","quantite":5,"unite":"g","optionnel":false,"basique":false},{"id":"sel","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Fais cuire le riz.","Fais fondre le beurre, ajoute l'ail haché et la courgette en dés, fais revenir 5 min.","Ajoute les crevettes et fais-les cuire 3 à 4 min jusqu'à ce qu'elles soient roses.","Arrose de citron, parsème de persil, sale et sers sur le riz."],"nutrition_portion":{"kcal":532,"proteines_g":42.5,"glucides_g":64.2,"sucres_g":2.9,"lipides_g":10.6,"fibres_g":2.6,"sel_g":1.46},"tags":["fruits de mer","rapide"]},{"id":"pancakes-proteines","nom":"Pancakes protéinés avoine et banane","emoji":"🥞","categorie":"equilibre","type":"petit_dej","portions":2,"temps_preparation":10,"temps_cuisson":10,"temps_total":20,"difficulte":1,"equipement":["plaques","mixeur"],"ingredients":[{"id":"flocons-avoine","quantite":80,"unite":"g","optionnel":false,"basique":false},{"id":"oeuf","quantite":2,"unite":"piece","optionnel":false,"basique":false},{"id":"fromage-blanc-0","quantite":150,"unite":"g","optionnel":false,"basique":false},{"id":"banane","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"lait-demi-ecreme","quantite":50,"unite":"ml","optionnel":false,"basique":false},{"id":"levure-chimique","quantite":4,"unite":"g","optionnel":false,"basique":true},{"id":"huile-olive","quantite":5,"unite":"ml","optionnel":false,"basique":true},{"id":"miel","quantite":15,"unite":"g","optionnel":false,"basique":false}],"etapes":["Mixe les flocons, les œufs, le fromage blanc, la banane, le lait et la levure.","Huile légèrement une poêle chaude et verse de petites louches de pâte.","Retourne quand des bulles se forment (environ 2 min par face).","Sers avec le miel."],"nutrition_portion":{"kcal":366,"proteines_g":17.7,"glucides_g":46.1,"sucres_g":19.6,"lipides_g":10.7,"fibres_g":6.1,"sel_g":0.25},"tags":["petit-déjeuner","sucré"],"moment":"petit_dej"},{"id":"boulettes-airfryer-semoule","nom":"Boulettes de bœuf à l'airfryer, semoule et sauce yaourt","emoji":"🧆","categorie":"proteine","type":"plat","portions":2,"temps_preparation":15,"temps_cuisson":15,"temps_total":30,"difficulte":2,"equipement":["airfryer"],"ingredients":[{"id":"steak-hache-5","quantite":400,"unite":"g","optionnel":false,"basique":false},{"id":"chapelure","quantite":30,"unite":"g","optionnel":false,"basique":false},{"id":"oeuf","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"oignon","quantite":0.5,"unite":"piece","optionnel":false,"basique":false},{"id":"cumin","quantite":2,"unite":"g","optionnel":false,"basique":true},{"id":"semoule","quantite":150,"unite":"g","optionnel":false,"basique":false},{"id":"yaourt-grec","quantite":100,"unite":"g","optionnel":false,"basique":false},{"id":"concombre","quantite":0.5,"unite":"piece","optionnel":false,"basique":false},{"id":"sel","quantite":2,"unite":"g","optionnel":false,"basique":true}],"etapes":["Mélange la viande, la chapelure, l'œuf, l'oignon haché fin, le cumin et le sel. Forme 12 boulettes.","Fais-les cuire 12 min à 190 °C dans l'airfryer en secouant à mi-cuisson.","Verse 150 ml d'eau bouillante salée sur la semoule, couvre 5 min puis égraine.","Mélange le yaourt avec le concombre râpé pour la sauce."],"nutrition_portion":{"kcal":702,"proteines_g":60.1,"glucides_g":72.2,"sucres_g":7.3,"lipides_g":17.4,"fibres_g":5.1,"sel_g":1.45},"tags":["bœuf","oriental"]},{"id":"dhal-lentilles-corail","nom":"Dhal de lentilles corail au lait de coco","emoji":"🍲","categorie":"equilibre","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":25,"temps_total":35,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"lentilles-corail","quantite":160,"unite":"g","optionnel":false,"basique":false},{"id":"lait-coco","quantite":200,"unite":"ml","optionnel":false,"basique":false},{"id":"tomates-pelees","quantite":200,"unite":"g","optionnel":false,"basique":false},{"id":"oignon","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"ail","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"gingembre","quantite":10,"unite":"g","optionnel":false,"basique":false},{"id":"curry","quantite":5,"unite":"g","optionnel":false,"basique":true},{"id":"riz-basmati","quantite":100,"unite":"g","optionnel":false,"basique":false},{"id":"huile-olive","quantite":10,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":2,"unite":"g","optionnel":false,"basique":true}],"etapes":["Fais revenir l'oignon, l'ail et le gingembre hachés 3 min dans l'huile, ajoute le curry.","Ajoute les lentilles rincées, les tomates, le lait de coco et 300 ml d'eau. Sale.","Laisse cuire 20 min à feu doux en remuant, jusqu'à ce que les lentilles fondent.","Fais cuire le riz pendant ce temps et sers ensemble."],"nutrition_portion":{"kcal":731,"proteines_g":29.5,"glucides_g":86.4,"sucres_g":8.6,"lipides_g":25.7,"fibres_g":18.0,"sel_g":1.14},"tags":["végétarien","épicé doux"]},{"id":"frittata-pommes-de-terre","nom":"Frittata pommes de terre et oignon","emoji":"🥚","categorie":"equilibre","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":30,"temps_total":40,"difficulte":2,"equipement":["plaques","four"],"ingredients":[{"id":"oeuf","quantite":6,"unite":"piece","optionnel":false,"basique":false},{"id":"pomme-de-terre","quantite":400,"unite":"g","optionnel":false,"basique":false},{"id":"oignon","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"emmental-rape","quantite":40,"unite":"g","optionnel":false,"basique":false},{"id":"salade","quantite":80,"unite":"g","optionnel":false,"basique":false},{"id":"huile-olive","quantite":15,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":2,"unite":"g","optionnel":false,"basique":true}],"etapes":["Préchauffe le four à 180 °C.","Coupe les pommes de terre en fines rondelles et fais-les cuire 15 min à la poêle avec l'huile et l'oignon émincé.","Bats les œufs avec le sel et le fromage, verse sur les pommes de terre.","Termine 12 min au four (poêle allant au four ou plat). Sers avec la salade."],"nutrition_portion":{"kcal":531,"proteines_g":29.9,"glucides_g":36.2,"sucres_g":4.3,"lipides_g":27.8,"fibres_g":5.7,"sel_g":1.64},"tags":["œufs","végétarien"]},{"id":"burger-maison-frites-patate-douce","nom":"Burger maison et frites de patate douce","emoji":"🍔","categorie":"proteine","type":"plat","portions":2,"temps_preparation":15,"temps_cuisson":20,"temps_total":35,"difficulte":1,"equipement":["airfryer","plaques"],"ingredients":[{"id":"pain-burger","quantite":2,"unite":"piece","optionnel":false,"basique":false},{"id":"steak-hache-15","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"emmental-rape","quantite":40,"unite":"g","optionnel":false,"basique":false},{"id":"tomate","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"salade","quantite":30,"unite":"g","optionnel":false,"basique":false},{"id":"oignon","quantite":0.5,"unite":"piece","optionnel":false,"basique":false},{"id":"moutarde","quantite":10,"unite":"g","optionnel":false,"basique":false},{"id":"patate-douce","quantite":400,"unite":"g","optionnel":false,"basique":false},{"id":"huile-olive","quantite":10,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":2,"unite":"g","optionnel":false,"basique":true}],"etapes":["Coupe la patate douce en frites, mélange avec l'huile et un peu de sel, fais cuire 18 min à 200 °C dans l'airfryer.","Forme 2 steaks, sale et fais-les cuire 3 à 4 min par face à la poêle. Ajoute le fromage à la fin.","Toaste les pains, tartine de moutarde, ajoute salade, tomate, oignon et steak."],"nutrition_portion":{"kcal":800,"proteines_g":45.0,"glucides_g":67.4,"sucres_g":15.4,"lipides_g":36.2,"fibres_g":9.3,"sel_g":2.56},"tags":["bœuf","calorique","week-end"]},{"id":"tofu-saute-nouilles","nom":"Tofu sauté, brocoli et vermicelles de riz","emoji":"🥢","categorie":"equilibre","type":"plat","portions":2,"temps_preparation":15,"temps_cuisson":15,"temps_total":30,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"tofu","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"vermicelles-riz","quantite":120,"unite":"g","optionnel":false,"basique":false},{"id":"brocoli","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"carotte","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"sauce-soja","quantite":30,"unite":"ml","optionnel":false,"basique":false},{"id":"gingembre","quantite":5,"unite":"g","optionnel":false,"basique":false},{"id":"ail","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"miel","quantite":10,"unite":"g","optionnel":false,"basique":false},{"id":"huile-olive","quantite":15,"unite":"ml","optionnel":false,"basique":true}],"etapes":["Fais tremper les vermicelles 5 min dans l'eau bouillante, puis égoutte.","Coupe le tofu en dés et fais-le dorer 6 min dans l'huile.","Ajoute le brocoli en petits bouquets, la carotte en bâtonnets, l'ail et le gingembre, fais sauter 5 min.","Ajoute la sauce soja, le miel et les vermicelles, mélange 2 min."],"nutrition_portion":{"kcal":591,"proteines_g":30.7,"glucides_g":63.3,"sucres_g":9.9,"lipides_g":20.8,"fibres_g":6.4,"sel_g":2.39},"tags":["végétarien","asiatique"]},{"id":"quiche-lorraine","nom":"Quiche lorraine","emoji":"🥧","categorie":"equilibre","type":"plat","portions":4,"temps_preparation":15,"temps_cuisson":35,"temps_total":50,"difficulte":2,"equipement":["four"],"ingredients":[{"id":"pate-brisee","quantite":230,"unite":"g","optionnel":false,"basique":false},{"id":"lardons","quantite":150,"unite":"g","optionnel":false,"basique":false},{"id":"oeuf","quantite":3,"unite":"piece","optionnel":false,"basique":false},{"id":"creme-legere","quantite":200,"unite":"ml","optionnel":false,"basique":false},{"id":"lait-demi-ecreme","quantite":100,"unite":"ml","optionnel":false,"basique":false},{"id":"emmental-rape","quantite":50,"unite":"g","optionnel":false,"basique":false},{"id":"salade","quantite":120,"unite":"g","optionnel":false,"basique":false},{"id":"poivre","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Préchauffe le four à 190 °C et étale la pâte dans un moule.","Fais dorer les lardons à sec, puis répartis-les sur la pâte.","Bats les œufs avec la crème, le lait et le poivre, verse sur les lardons et ajoute le fromage.","Enfourne 35 min. Sers avec la salade."],"nutrition_portion":{"kcal":540,"proteines_g":20.3,"glucides_g":30.2,"sucres_g":5.3,"lipides_g":37.0,"fibres_g":1.9,"sel_g":2.18},"tags":["lardons","à préparer à l'avance"]},{"id":"pates-pesto-poulet","nom":"Pâtes au pesto et poulet","emoji":"🌿","categorie":"proteine","type":"plat","portions":2,"temps_preparation":5,"temps_cuisson":15,"temps_total":20,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"pates","quantite":200,"unite":"g","optionnel":false,"basique":false},{"id":"blanc-poulet","quantite":250,"unite":"g","optionnel":false,"basique":false},{"id":"pesto","quantite":60,"unite":"g","optionnel":false,"basique":false},{"id":"tomate","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"parmesan","quantite":20,"unite":"g","optionnel":false,"basique":false},{"id":"huile-olive","quantite":5,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Fais cuire les pâtes.","Fais dorer le poulet en dés 8 min dans l'huile, sale.","Mélange les pâtes égouttées avec le pesto, le poulet et la tomate en dés.","Parsème de parmesan."],"nutrition_portion":{"kcal":685,"proteines_g":45.8,"glucides_g":76.8,"sucres_g":5.3,"lipides_g":19.5,"fibres_g":4.3,"sel_g":1.59},"tags":["poulet","pâtes","rapide"]},{"id":"mug-cake-chocolat","nom":"Mug cake au chocolat","emoji":"🍫","categorie":"equilibre","type":"dessert","portions":1,"temps_preparation":3,"temps_cuisson":1,"temps_total":4,"difficulte":1,"equipement":["micro_ondes"],"ingredients":[{"id":"chocolat-noir","quantite":30,"unite":"g","optionnel":false,"basique":false},{"id":"beurre","quantite":10,"unite":"g","optionnel":false,"basique":false},{"id":"oeuf","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"farine","quantite":20,"unite":"g","optionnel":false,"basique":true},{"id":"sucre","quantite":10,"unite":"g","optionnel":false,"basique":true},{"id":"levure-chimique","quantite":2,"unite":"g","optionnel":false,"basique":true}],"etapes":["Fais fondre le chocolat et le beurre 30 s au micro-ondes dans un grand mug.","Ajoute l'œuf, le sucre, la farine et la levure, mélange bien.","Cuis 1 min à 1 min 10 au micro-ondes (800 W). Le cœur doit rester fondant."],"nutrition_portion":{"kcal":413,"proteines_g":10.3,"glucides_g":40.8,"sucres_g":24.3,"lipides_g":22.3,"fibres_g":3.2,"sel_g":0.18},"tags":["dessert","express"]},{"id":"cabillaud-papillote","nom":"Cabillaud en papillote, courgette et pommes de terre","emoji":"🐟","categorie":"leger","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":25,"temps_total":35,"difficulte":1,"equipement":["four"],"ingredients":[{"id":"cabillaud","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"courgette","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"tomate","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"pomme-de-terre","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"citron","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"herbes-provence","quantite":2,"unite":"g","optionnel":false,"basique":true},{"id":"huile-olive","quantite":10,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Préchauffe le four à 200 °C. Coupe les pommes de terre en fines rondelles et fais-les précuire 5 min au micro-ondes ou à l'eau.","Sur deux feuilles de papier cuisson, répartis pommes de terre, courgette et tomate en rondelles.","Pose le cabillaud, arrose de citron et d'huile, ajoute les herbes et le sel.","Ferme les papillotes et enfourne 20 min."],"nutrition_portion":{"kcal":317,"proteines_g":32.2,"glucides_g":29.3,"sucres_g":5.6,"lipides_g":6.1,"fibres_g":5.6,"sel_g":0.86},"tags":["poisson","léger"]},{"id":"salade-poulet-crudites","nom":"Salade de poulet grillé et crudités","emoji":"🥗","categorie":"leger","type":"plat","portions":2,"temps_preparation":15,"temps_cuisson":10,"temps_total":25,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"blanc-poulet","quantite":250,"unite":"g","optionnel":false,"basique":false},{"id":"salade","quantite":150,"unite":"g","optionnel":false,"basique":false},{"id":"tomate","quantite":2,"unite":"piece","optionnel":false,"basique":false},{"id":"concombre","quantite":0.5,"unite":"piece","optionnel":false,"basique":false},{"id":"carotte","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"mais","quantite":70,"unite":"g","optionnel":false,"basique":false},{"id":"moutarde","quantite":5,"unite":"g","optionnel":false,"basique":false},{"id":"huile-olive","quantite":15,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Fais griller le poulet 8 à 10 min à la poêle avec un filet d'huile, puis coupe-le en lamelles.","Coupe les tomates et le concombre, râpe la carotte.","Prépare la vinaigrette : moutarde, reste d'huile, sel et un peu d'eau ou de vinaigre.","Mélange la salade, les crudités, le maïs et le poulet."],"nutrition_portion":{"kcal":300,"proteines_g":32.9,"glucides_g":16.3,"sucres_g":8.7,"lipides_g":9.9,"fibres_g":4.9,"sel_g":1.08},"tags":["poulet","salade"]},{"id":"soupe-poireaux-pommes-de-terre","nom":"Soupe poireaux pommes de terre","emoji":"🥣","categorie":"leger","type":"entree","portions":2,"temps_preparation":10,"temps_cuisson":25,"temps_total":35,"difficulte":1,"equipement":["plaques","mixeur"],"ingredients":[{"id":"poireau","quantite":400,"unite":"g","optionnel":false,"basique":false},{"id":"pomme-de-terre","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"oignon","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"bouillon-cube","quantite":0.5,"unite":"piece","optionnel":false,"basique":false},{"id":"creme-legere","quantite":40,"unite":"ml","optionnel":false,"basique":false},{"id":"huile-olive","quantite":5,"unite":"ml","optionnel":false,"basique":true}],"etapes":["Lave et émince les poireaux, épluche et coupe les pommes de terre.","Fais revenir l'oignon et les poireaux 5 min dans l'huile.","Ajoute les pommes de terre, le demi-cube et 800 ml d'eau, laisse cuire 20 min.","Mixe avec la crème."],"nutrition_portion":{"kcal":260,"proteines_g":7.5,"glucides_g":37.8,"sucres_g":12.3,"lipides_g":6.7,"fibres_g":7.8,"sel_g":1.59},"tags":["soupe","végétarien","hiver"]},{"id":"veloute-carottes-cumin","nom":"Velouté de carottes au cumin","emoji":"🥕","categorie":"leger","type":"entree","portions":2,"temps_preparation":10,"temps_cuisson":25,"temps_total":35,"difficulte":1,"equipement":["plaques","mixeur"],"ingredients":[{"id":"carotte","quantite":6,"unite":"piece","optionnel":false,"basique":false},{"id":"pomme-de-terre","quantite":150,"unite":"g","optionnel":false,"basique":false},{"id":"oignon","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"bouillon-cube","quantite":0.5,"unite":"piece","optionnel":false,"basique":false},{"id":"cumin","quantite":3,"unite":"g","optionnel":false,"basique":true},{"id":"fromage-blanc-0","quantite":60,"unite":"g","optionnel":false,"basique":false},{"id":"huile-olive","quantite":10,"unite":"ml","optionnel":false,"basique":true}],"etapes":["Épluche et coupe les carottes, la pomme de terre et l'oignon.","Fais-les revenir 5 min dans l'huile avec le cumin.","Couvre de 700 ml d'eau avec le demi-cube et laisse cuire 20 min.","Mixe, puis sers avec une cuillère de fromage blanc."],"nutrition_portion":{"kcal":237,"proteines_g":7.2,"glucides_g":33.0,"sucres_g":18.7,"lipides_g":5.5,"fibres_g":11.4,"sel_g":1.85},"tags":["soupe","végétarien"]},{"id":"poelee-crevettes-courgettes","nom":"Poêlée de crevettes, courgettes et quinoa","emoji":"🍤","categorie":"leger","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":15,"temps_total":25,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"crevettes","quantite":250,"unite":"g","optionnel":false,"basique":false},{"id":"courgette","quantite":2,"unite":"piece","optionnel":false,"basique":false},{"id":"quinoa","quantite":100,"unite":"g","optionnel":false,"basique":false},{"id":"ail","quantite":2,"unite":"piece","optionnel":false,"basique":false},{"id":"citron","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"persil","quantite":5,"unite":"g","optionnel":false,"basique":false},{"id":"huile-olive","quantite":10,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Fais cuire le quinoa 12 min dans 2 fois son volume d'eau salée.","Fais revenir les courgettes en dés et l'ail 6 min dans l'huile.","Ajoute les crevettes et fais-les cuire 3 à 4 min.","Arrose de citron, parsème de persil et sers sur le quinoa."],"nutrition_portion":{"kcal":406,"proteines_g":39.3,"glucides_g":35.9,"sucres_g":"non disponible","lipides_g":9.6,"fibres_g":6.5,"sel_g":1.31},"tags":["fruits de mer","léger"]},{"id":"salade-thon-pois-chiches","nom":"Salade thon et pois chiches","emoji":"🥗","categorie":"leger","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":0,"temps_total":10,"difficulte":1,"equipement":[],"ingredients":[{"id":"thon-naturel","quantite":140,"unite":"g","optionnel":false,"basique":false},{"id":"pois-chiches","quantite":250,"unite":"g","optionnel":false,"basique":false},{"id":"tomate","quantite":2,"unite":"piece","optionnel":false,"basique":false},{"id":"concombre","quantite":0.5,"unite":"piece","optionnel":false,"basique":false},{"id":"oignon","quantite":0.5,"unite":"piece","optionnel":false,"basique":false},{"id":"citron","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"persil","quantite":5,"unite":"g","optionnel":false,"basique":false},{"id":"huile-olive","quantite":15,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Rince et égoutte les pois chiches.","Coupe les tomates, le concombre et l'oignon (rouge si possible) en petits dés.","Mélange avec le thon émietté, le persil, le citron, l'huile et le sel."],"nutrition_portion":{"kcal":365,"proteines_g":28.7,"glucides_g":27.2,"sucres_g":7.2,"lipides_g":13.3,"fibres_g":9.0,"sel_g":1.73},"tags":["sans cuisson","placard"]},{"id":"omelette-epinards-feta","nom":"Omelette épinards et feta","emoji":"🥬","categorie":"leger","type":"plat","portions":2,"temps_preparation":5,"temps_cuisson":10,"temps_total":15,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"oeuf","quantite":5,"unite":"piece","optionnel":false,"basique":false},{"id":"epinards","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"feta","quantite":50,"unite":"g","optionnel":false,"basique":false},{"id":"huile-olive","quantite":5,"unite":"ml","optionnel":false,"basique":true},{"id":"poivre","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Fais décongeler et sécher les épinards 5 min à la poêle.","Bats les œufs avec le poivre (la feta est déjà salée).","Ajoute l'huile, verse les œufs sur les épinards, émiette la feta et laisse cuire 4 à 5 min."],"nutrition_portion":{"kcal":308,"proteines_g":24.9,"glucides_g":2.1,"sucres_g":1.5,"lipides_g":21.1,"fibres_g":4.6,"sel_g":1.23},"tags":["œufs","végétarien"]},{"id":"ratatouille-oeufs","nom":"Ratatouille express et œufs pochés","emoji":"🍆","categorie":"leger","type":"plat","portions":2,"temps_preparation":15,"temps_cuisson":25,"temps_total":40,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"courgette","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"poivron","quantite":2,"unite":"piece","optionnel":false,"basique":false},{"id":"tomates-pelees","quantite":400,"unite":"g","optionnel":false,"basique":false},{"id":"oignon","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"ail","quantite":2,"unite":"piece","optionnel":false,"basique":false},{"id":"herbes-provence","quantite":2,"unite":"g","optionnel":false,"basique":true},{"id":"oeuf","quantite":4,"unite":"piece","optionnel":false,"basique":false},{"id":"huile-olive","quantite":15,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":2,"unite":"g","optionnel":false,"basique":true}],"etapes":["Coupe la courgette, les poivrons et l'oignon en dés.","Fais-les revenir 8 min dans l'huile avec l'ail.","Ajoute les tomates, les herbes et le sel, laisse mijoter 15 min.","Casse les œufs sur la ratatouille, couvre et laisse cuire 5 min."],"nutrition_portion":{"kcal":328,"proteines_g":18.0,"glucides_g":18.1,"sucres_g":12.0,"lipides_g":18.4,"fibres_g":8.8,"sel_g":1.45},"tags":["légumes","végétarien"]},{"id":"taboule-quinoa-feta","nom":"Taboulé de quinoa à la feta","emoji":"🥙","categorie":"leger","type":"plat","portions":2,"temps_preparation":15,"temps_cuisson":12,"temps_total":27,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"quinoa","quantite":120,"unite":"g","optionnel":false,"basique":false},{"id":"concombre","quantite":0.5,"unite":"piece","optionnel":false,"basique":false},{"id":"tomate","quantite":2,"unite":"piece","optionnel":false,"basique":false},{"id":"feta","quantite":80,"unite":"g","optionnel":false,"basique":false},{"id":"persil","quantite":10,"unite":"g","optionnel":false,"basique":false},{"id":"citron","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"huile-olive","quantite":15,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Fais cuire le quinoa 12 min, égoutte et laisse refroidir.","Coupe le concombre et les tomates en petits dés, cisèle le persil.","Mélange avec le quinoa, la feta émiettée, le citron, l'huile et le sel."],"nutrition_portion":{"kcal":427,"proteines_g":15.4,"glucides_g":42.3,"sucres_g":"non disponible","lipides_g":19.7,"fibres_g":6.0,"sel_g":1.54},"tags":["végétarien","frais"]},{"id":"poulet-brocoli-soja","nom":"Poulet sauté au brocoli, sauce soja-miel","emoji":"🥦","categorie":"leger","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":15,"temps_total":25,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"blanc-poulet","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"brocoli","quantite":400,"unite":"g","optionnel":false,"basique":false},{"id":"riz-basmati","quantite":80,"unite":"g","optionnel":false,"basique":false},{"id":"ail","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"gingembre","quantite":5,"unite":"g","optionnel":false,"basique":false},{"id":"sauce-soja","quantite":25,"unite":"ml","optionnel":false,"basique":false},{"id":"miel","quantite":10,"unite":"g","optionnel":false,"basique":false},{"id":"huile-olive","quantite":10,"unite":"ml","optionnel":false,"basique":true}],"etapes":["Fais cuire le riz.","Fais dorer le poulet en dés 6 min dans l'huile.","Ajoute le brocoli en petits bouquets, l'ail et le gingembre, avec 3 cuillères d'eau. Couvre 5 min.","Ajoute la sauce soja et le miel, mélange 2 min et sers avec le riz."],"nutrition_portion":{"kcal":436,"proteines_g":44.9,"glucides_g":40.6,"sucres_g":7.5,"lipides_g":7.8,"fibres_g":6.0,"sel_g":2.13},"tags":["poulet","asiatique"]},{"id":"saumon-micro-ondes","nom":"Saumon vapeur au micro-ondes, haricots verts et pommes de terre","emoji":"🐟","categorie":"leger","type":"plat","portions":2,"temps_preparation":5,"temps_cuisson":12,"temps_total":17,"difficulte":1,"equipement":["micro_ondes"],"ingredients":[{"id":"saumon","quantite":240,"unite":"g","optionnel":false,"basique":false},{"id":"haricots-verts","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"pomme-de-terre","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"citron","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"herbes-provence","quantite":1,"unite":"g","optionnel":false,"basique":true},{"id":"sel","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Coupe les pommes de terre en petits cubes, mets-les avec les haricots dans un plat couvert avec 3 cuillères d'eau : 7 min au micro-ondes.","Pose le saumon dessus, arrose de citron, ajoute les herbes et le sel.","Couvre et cuis encore 4 à 5 min. Laisse reposer 1 min."],"nutrition_portion":{"kcal":408,"proteines_g":30.4,"glucides_g":32.1,"sucres_g":5.0,"lipides_g":15.4,"fibres_g":7.5,"sel_g":0.69},"tags":["poisson","express"]},{"id":"courgettes-farcies","nom":"Courgettes farcies au bœuf","emoji":"🫑","categorie":"leger","type":"plat","portions":2,"temps_preparation":15,"temps_cuisson":30,"temps_total":45,"difficulte":2,"equipement":["four","plaques"],"ingredients":[{"id":"courgette","quantite":2,"unite":"piece","optionnel":false,"basique":false},{"id":"steak-hache-5","quantite":250,"unite":"g","optionnel":false,"basique":false},{"id":"oignon","quantite":0.5,"unite":"piece","optionnel":false,"basique":false},{"id":"tomates-pelees","quantite":200,"unite":"g","optionnel":false,"basique":false},{"id":"mozzarella","quantite":60,"unite":"g","optionnel":false,"basique":false},{"id":"herbes-provence","quantite":2,"unite":"g","optionnel":false,"basique":true},{"id":"sel","quantite":2,"unite":"g","optionnel":false,"basique":true}],"etapes":["Préchauffe le four à 200 °C. Coupe les courgettes en deux et creuse-les.","Fais revenir l'oignon, la viande et la chair des courgettes hachée 6 min. Ajoute les tomates, les herbes et le sel.","Garnis les courgettes, couvre de mozzarella.","Enfourne 25 min."],"nutrition_portion":{"kcal":307,"proteines_g":36.5,"glucides_g":9.9,"sucres_g":8.3,"lipides_g":12.3,"fibres_g":5.2,"sel_g":1.38},"tags":["bœuf","légumes"]},{"id":"bowl-fromage-blanc-framboises","nom":"Bol fromage blanc, framboises et avoine","emoji":"🍓","categorie":"leger","type":"petit_dej","portions":2,"temps_preparation":5,"temps_cuisson":0,"temps_total":5,"difficulte":1,"equipement":[],"ingredients":[{"id":"fromage-blanc-0","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"framboises","quantite":150,"unite":"g","optionnel":false,"basique":false},{"id":"flocons-avoine","quantite":40,"unite":"g","optionnel":false,"basique":false},{"id":"miel","quantite":15,"unite":"g","optionnel":false,"basique":false}],"etapes":["Répartis le fromage blanc dans deux bols.","Ajoute les framboises (décongelées si besoin), les flocons et le miel."],"nutrition_portion":{"kcal":207,"proteines_g":14.1,"glucides_g":28.4,"sucres_g":15.3,"lipides_g":2.2,"fibres_g":5.5,"sel_g":0.14},"tags":["petit-déjeuner","sans cuisson"],"moment":"petit_dej"},{"id":"poulet-tandoori-airfryer","nom":"Poulet façon tandoori à l'airfryer, salade concombre","emoji":"🍗","categorie":"leger","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":15,"temps_total":25,"difficulte":1,"equipement":["airfryer"],"ingredients":[{"id":"blanc-poulet","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"yaourt-nature","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"curry","quantite":5,"unite":"g","optionnel":false,"basique":true},{"id":"paprika","quantite":3,"unite":"g","optionnel":false,"basique":true},{"id":"ail","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"citron","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"concombre","quantite":0.5,"unite":"piece","optionnel":false,"basique":false},{"id":"salade","quantite":100,"unite":"g","optionnel":false,"basique":false},{"id":"sel","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Mélange le yaourt, le curry, le paprika, l'ail écrasé, la moitié du citron et le sel.","Enrobe le poulet coupé en morceaux et laisse mariner au moins 10 min (idéalement 1 h au frigo).","Fais cuire 14 min à 190 °C à l'airfryer en retournant à mi-cuisson.","Sers avec la salade et le concombre arrosés du reste de citron."],"nutrition_portion":{"kcal":237,"proteines_g":39.4,"glucides_g":6.7,"sucres_g":4.9,"lipides_g":4.1,"fibres_g":3.0,"sel_g":0.74},"tags":["poulet","épicé doux"]},{"id":"dinde-citron-haricots-verts","nom":"Escalopes de dinde au citron et haricots verts","emoji":"🍋","categorie":"leger","type":"plat","portions":2,"temps_preparation":5,"temps_cuisson":15,"temps_total":20,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"escalope-dinde","quantite":300,"unite":"g","optionnel":false,"basique":false},{"id":"haricots-verts","quantite":400,"unite":"g","optionnel":false,"basique":false},{"id":"citron","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"ail","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"persil","quantite":5,"unite":"g","optionnel":false,"basique":false},{"id":"huile-olive","quantite":10,"unite":"ml","optionnel":false,"basique":true},{"id":"sel","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Fais cuire les haricots verts 8 min à l'eau bouillante salée.","Fais dorer les escalopes 3 à 4 min par face dans l'huile.","Ajoute l'ail haché et le citron dans la poêle, puis les haricots, et mélange 2 min.","Parsème de persil."],"nutrition_portion":{"kcal":279,"proteines_g":39.4,"glucides_g":10.6,"sucres_g":5.0,"lipides_g":7.3,"fibres_g":5.5,"sel_g":0.94},"tags":["volaille","rapide"]},{"id":"soupe-lentilles-carottes","nom":"Soupe de lentilles corail et carottes","emoji":"🍲","categorie":"leger","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":25,"temps_total":35,"difficulte":1,"equipement":["plaques","mixeur"],"ingredients":[{"id":"lentilles-corail","quantite":100,"unite":"g","optionnel":false,"basique":false},{"id":"carotte","quantite":2,"unite":"piece","optionnel":false,"basique":false},{"id":"oignon","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"tomates-pelees","quantite":200,"unite":"g","optionnel":false,"basique":false},{"id":"cumin","quantite":2,"unite":"g","optionnel":false,"basique":true},{"id":"bouillon-cube","quantite":0.5,"unite":"piece","optionnel":false,"basique":false},{"id":"huile-olive","quantite":5,"unite":"ml","optionnel":false,"basique":true}],"etapes":["Fais revenir l'oignon et les carottes en rondelles 5 min dans l'huile avec le cumin.","Ajoute les lentilles rincées, les tomates, le demi-cube et 700 ml d'eau.","Laisse cuire 20 min, puis mixe."],"nutrition_portion":{"kcal":265,"proteines_g":16.5,"glucides_g":34.6,"sucres_g":10.6,"lipides_g":3.7,"fibres_g":13.5,"sel_g":1.61},"tags":["végétarien","hiver"]},{"id":"pommes-cuites-cannelle","nom":"Pommes cuites à la cannelle et fromage blanc","emoji":"🍎","categorie":"leger","type":"dessert","portions":2,"temps_preparation":5,"temps_cuisson":5,"temps_total":10,"difficulte":1,"equipement":["micro_ondes"],"ingredients":[{"id":"pomme","quantite":2,"unite":"piece","optionnel":false,"basique":false},{"id":"cannelle","quantite":1,"unite":"g","optionnel":false,"basique":true},{"id":"miel","quantite":10,"unite":"g","optionnel":false,"basique":false},{"id":"fromage-blanc-0","quantite":100,"unite":"g","optionnel":false,"basique":false}],"etapes":["Coupe les pommes en quartiers et mets-les dans un bol avec la cannelle et le miel.","Couvre et cuis 4 à 5 min au micro-ondes.","Sers tiède avec le fromage blanc."],"nutrition_portion":{"kcal":123,"proteines_g":4.1,"glucides_g":23.8,"sucres_g":21.6,"lipides_g":0.4,"fibres_g":2.4,"sel_g":0.05},"tags":["dessert","fruit"]},{"id":"wrap-leger-dinde","nom":"Wrap léger dinde et crudités","emoji":"🌯","categorie":"leger","type":"plat","portions":2,"temps_preparation":10,"temps_cuisson":8,"temps_total":18,"difficulte":1,"equipement":["plaques"],"ingredients":[{"id":"tortilla-ble","quantite":2,"unite":"piece","optionnel":false,"basique":false},{"id":"escalope-dinde","quantite":200,"unite":"g","optionnel":false,"basique":false},{"id":"fromage-blanc-0","quantite":80,"unite":"g","optionnel":false,"basique":false},{"id":"salade","quantite":60,"unite":"g","optionnel":false,"basique":false},{"id":"carotte","quantite":1,"unite":"piece","optionnel":false,"basique":false},{"id":"concombre","quantite":0.3,"unite":"piece","optionnel":false,"basique":false},{"id":"paprika","quantite":2,"unite":"g","optionnel":false,"basique":true},{"id":"citron","quantite":0.5,"unite":"piece","optionnel":false,"basique":false},{"id":"sel","quantite":1,"unite":"g","optionnel":false,"basique":true}],"etapes":["Fais griller la dinde 6 à 8 min avec le paprika et le sel, coupe-la en lamelles.","Mélange le fromage blanc et le citron.","Tartine les tortillas, ajoute salade, carotte râpée, concombre et dinde, puis roule."],"nutrition_portion":{"kcal":288,"proteines_g":31.1,"glucides_g":27.6,"sucres_g":5.9,"lipides_g":4.7,"fibres_g":3.6,"sel_g":1.44},"tags":["volaille","à emporter"]}]}</script>
+
+<script>
+"use strict";
+/* =========================================================
+   CHEEFME - appli d'inventaire alimentaire
+   Tout est stocké localement (localStorage) sur le téléphone.
+   ========================================================= */
+
+const VERSION_APPLI = "1.0.0";
+const CLE_DONNEES = "cheefme_donnees_v1";   // inventaire, courses, réglages
+const CLE_RECETTES = "cheefme_recettes_v1"; // dernière base de recettes téléchargée
+
+/* ---------- Petits dessins (SVG maison, style cartoon) ---------- */
+const DESSINS = {
+  toque: `<svg viewBox="0 0 64 64"><path d="M17 41c-10-2-10-18 3-18 0-11 15-15 19-6 9-6 20 3 14 12 6 6 0 15-7 12z" fill="#fff" stroke="#2B2118" stroke-width="3.5" stroke-linejoin="round"/><rect x="17" y="40" width="30" height="13" rx="4" fill="#FF5A3C" stroke="#2B2118" stroke-width="3.5"/><path d="M26 40v-8M38 40v-8" stroke="#2B2118" stroke-width="3" stroke-linecap="round"/></svg>`,
+  poele: `<svg viewBox="0 0 64 64"><ellipse cx="27" cy="34" rx="20" ry="15" fill="#2B2118"/><ellipse cx="27" cy="32" rx="16" ry="11" fill="#FFB020" stroke="#2B2118" stroke-width="3"/><circle cx="27" cy="32" r="5" fill="#FFF0C9" stroke="#2B2118" stroke-width="2.5"/><path d="M46 28l14-6" stroke="#2B2118" stroke-width="6" stroke-linecap="round"/></svg>`,
+  carotte: `<svg viewBox="0 0 64 64"><path d="M38 22L14 54c-2 3 1 5 4 3l30-26z" fill="#FFB020" stroke="#2B2118" stroke-width="3.5" stroke-linejoin="round"/><path d="M40 24c2-8 8-12 14-12M42 26c6-4 12-4 16 0M40 22c-1-7 2-13 8-16" stroke="#2FB36B" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M26 42l4 3M21 48l3 2" stroke="#2B2118" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  fouet: `<svg viewBox="0 0 64 64"><path d="M32 6c-10 0-14 18-6 26h12c8-8 4-26-6-26z" fill="none" stroke="#2B2118" stroke-width="3"/><path d="M32 6v26M24 12c3 8 3 14 3 20M40 12c-3 8-3 14-3 20" stroke="#2B2118" stroke-width="2.5" fill="none"/><rect x="28" y="32" width="8" height="26" rx="4" fill="#FF5A3C" stroke="#2B2118" stroke-width="3"/></svg>`,
+  tomate: `<svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="20" fill="#FF5A3C" stroke="#2B2118" stroke-width="3.5"/><path d="M22 18c4 4 8 4 10 0 2 4 6 4 10 0-2 6-6 8-10 8s-8-2-10-8z" fill="#2FB36B" stroke="#2B2118" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="24" cy="32" rx="4" ry="6" fill="#fff" opacity=".6"/></svg>`
+};
+
+/* ---------- Listes de référence ---------- */
+const CATEGORIES = {
+  "fruits-legumes": "🥕 Fruits & légumes", "frais": "🥛 Frais", "viande-poisson": "🍗 Viande & poisson",
+  "epicerie": "🥫 Épicerie", "surgele": "🧊 Surgelé", "boissons": "🧃 Boissons", "autre": "📦 Autre"
+};
+const LIEUX = { frigo: "🧊 Frigo", congelateur: "❄️ Congélo", placard: "🗄️ Placard" };
+const UNITES = ["g", "kg", "ml", "cl", "L", "pièce", "paquet", "boîte", "pot", "botte"];
+const RAYONS = {
+  fruits_legumes: "🥕 Fruits & légumes", boucherie: "🥩 Boucherie", poissonnerie: "🐟 Poissonnerie",
+  cremerie: "🧀 Crèmerie", boulangerie: "🥖 Boulangerie", epicerie: "🥫 Épicerie",
+  surgeles: "🧊 Surgelés", boissons: "🧃 Boissons", autre: "🛒 Divers"
+};
+const RAYON_VERS_CATEGORIE = {
+  fruits_legumes: "fruits-legumes", boucherie: "viande-poisson", poissonnerie: "viande-poisson",
+  cremerie: "frais", boulangerie: "epicerie", epicerie: "epicerie", surgeles: "surgele", boissons: "boissons"
+};
+const EQUIPEMENTS = {
+  plaques: "🔥 Plaques", four: "♨️ Four", airfryer: "🌀 Airfryer", micro_ondes: "📡 Micro-ondes",
+  mixeur: "🥤 Mixeur", robot: "🤖 Robot cuiseur", autocuiseur: "🍲 Autocuiseur"
+};
+const OBJECTIFS = {
+  proteine: { libelle: "💪 Protéiné & copieux", coef: 1.3 },
+  equilibre: { libelle: "⚖️ Équilibré", coef: 1 },
+  leger: { libelle: "🥗 Léger", coef: 0.8 }
+};
+const NUTRIMENTS = [
+  ["kcal", "Énergie", "kcal"], ["proteines", "Protéines", "g"], ["glucides", "Glucides", "g"],
+  ["sucres", "dont sucres", "g"], ["lipides", "Lipides", "g"], ["fibres", "Fibres", "g"], ["sel", "Sel", "g"]
+];
+const TEMPS = [15, 20, 30, 45, 60, 90, 120, 999];
+
+/* ---------- Outils ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+/** Texte en minuscules sans accents ni ponctuation. */
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .replace(/[^a-z0-9]+/g, " ").trim();
+/** Comme norm(), et retire le pluriel simple ("tomates" -> "tomate"). */
+const normNom = s => norm(s).split(" ").map(m => m.length > 3 ? m.replace(/[sx]$/, "") : m).join(" ");
+/** Deux noms désignent-ils le même aliment ? ("Tomates cerises" ~ "tomate") */
+function memeAliment(a, b) {
+  const A = normNom(a), B = normNom(b);
+  if (!A || !B) return false;
+  if (A === B) return true;
+  return (" " + A + " ").includes(" " + B + " ") || (" " + B + " ").includes(" " + A + " ");
+}
+function aujourdhui() { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+function dateISO(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+/** Nombre de jours avant la date de péremption (négatif si dépassée, null si pas de date). */
+function joursRestants(date) {
+  if (!date) return null;
+  const d = new Date(date + "T00:00:00");
+  if (isNaN(d)) return null;
+  return Math.round((d - aujourdhui()) / 864e5);
+}
+function arrondir(q, unite) {
+  if (!isFinite(q)) return q;
+  const u = normUnite(unite);
+  if (u === "g" || u === "ml") return q >= 100 ? Math.round(q / 5) * 5 : Math.round(q);
+  if (u === "piece") return Math.max(0.5, Math.round(q * 2) / 2);
+  return Math.round(q * 100) / 100;
+}
+function fmtQte(q, unite) {
+  if (q === undefined || q === null || q === "" || !isFinite(q)) return "";
+  const v = arrondir(Number(q), unite);
+  const u = normUnite(unite) === "piece" ? (v > 1 ? "pièces" : "pièce") : unite;
+  return String(v).replace(".", ",") + " " + (u || "");
+}
+
+/* ---------- Unités et conversions ---------- */
+function normUnite(u) {
+  u = norm(u);
+  if (["piece", "pieces", "pce", "pc", "unite"].includes(u)) return "piece";
+  if (u === "litre" || u === "l") return "l";
+  return u;
+}
+/** Convertit une quantité en grammes (null si impossible : paquet, boîte…). */
+function versGrammes(q, unite, info) {
+  q = Number(q);
+  if (!isFinite(q)) return null;
+  const dens = (info && Number(info.densite)) || 1;
+  switch (normUnite(unite)) {
+    case "g": return q;
+    case "kg": return q * 1000;
+    case "ml": return q * dens;
+    case "cl": return q * 10 * dens;
+    case "l": return q * 1000 * dens;
+    case "piece": return info && info.g_par_piece ? q * info.g_par_piece : null;
+    default: return null;
+  }
+}
+/** Inverse de versGrammes. */
+function depuisGrammes(g, unite, info) {
+  const un = versGrammes(1, unite, info);
+  return un ? g / un : null;
+}
+
+/* =========================================================
+   DONNÉES UTILISATEUR (localStorage)
+   ========================================================= */
+function etatParDefaut() {
+  return {
+    version: 1,
+    profils: [{ id: "p1", nom: "Moi", emoji: "🧑‍🍳", objectif: "equilibre", coef: 1, actif: true }],
+    invites: 0,
+    reglages: {
+      tempsSemaine: 30, tempsWeekend: 60, mode: "semaine",
+      equipement: ["plaques", "four", "micro_ondes"],
+      regime: "omnivore", exclus: [], allergies: [], joursAlerte: 3
+    },
+    inventaire: [], courses: [], historique: [],
+    accueilVu: false, astuceInstallMasquee: false
+  };
+}
+let etat = chargerEtat();
+function chargerEtat() {
+  try {
+    const brut = JSON.parse(localStorage.getItem(CLE_DONNEES));
+    if (brut && brut.version) {
+      const def = etatParDefaut();
+      return { ...def, ...brut, reglages: { ...def.reglages, ...(brut.reglages || {}) } };
+    }
+  } catch (e) { console.warn("Données illisibles", e); }
+  return etatParDefaut();
+}
+function sauver() {
+  try { localStorage.setItem(CLE_DONNEES, JSON.stringify(etat)); }
+  catch (e) { toast("⚠️ Impossible d'enregistrer (mémoire pleine ?)"); }
+}
+
+/* =========================================================
+   BASE DE RECETTES (intégrée + mise à jour en ligne)
+   Format : voir FORMAT-recettes.md
+   ========================================================= */
+let BASE = { version: "0", ingredients: {}, recettes: [] };
+function baseValide(b) { return b && Array.isArray(b.recettes) && b.ingredients && typeof b.ingredients === "object"; }
+function chargerBase() {
+  let integree = null, locale = null;
+  try { integree = JSON.parse(document.getElementById("base-recettes").textContent); } catch (e) { }
+  try { locale = JSON.parse(localStorage.getItem(CLE_RECETTES)); } catch (e) { }
+  // On garde la plus récente des deux (comparaison des versions "AAAA-MM-JJ…")
+  const candidates = [integree, locale].filter(baseValide);
+  candidates.sort((a, b) => String(b.version).localeCompare(String(a.version)));
+  if (candidates[0]) BASE = candidates[0];
+}
+/** Télécharge recettes.json : appelé à l'ouverture et depuis les réglages. */
+async function majRecettes(manuel) {
+  try {
+    const rep = await fetch("recettes.json?t=" + Date.now(), { cache: "no-store" });
+    if (!rep.ok) throw new Error(rep.status);
+    const b = await rep.json();
+    if (!baseValide(b)) throw new Error("format");
+    if (String(b.version) !== String(BASE.version) || manuel) {
+      const nouveau = String(b.version) !== String(BASE.version);
+      BASE = b;
+      localStorage.setItem(CLE_RECETTES, JSON.stringify(b));
+      if (nouveau) toast("📚 Recettes mises à jour : " + b.recettes.length + " recettes");
+      else if (manuel) toast("✅ Tes recettes sont déjà à jour");
+      afficher();
+    }
+  } catch (e) {
+    if (manuel) toast("📴 Pas de connexion : je garde les recettes enregistrées");
+  }
+}
+const ING = idIng => BASE.ingredients[idIng] || null;
+const nomIng = ri => (ING(ri.id) && ING(ri.id).nom) || ri.nom || ri.id;
+const normEquip = e => String(e).replace(/-/g, "_");
+const tempsTotal = r => Number(r.temps_total) || (Number(r.temps_preparation) || 0) + (Number(r.temps_cuisson) || 0);
+
+/* =========================================================
+   LOGIQUE : stock disponible pour un ingrédient de recette
+   ========================================================= */
+/** Produits du stock qui correspondent à un ingrédient (les plus urgents d'abord). */
+function stockPour(idIng) {
+  const info = ING(idIng);
+  return etat.inventaire
+    .filter(p => p.ingId === idIng || (info && memeAliment(p.nom, info.nom)) || (!info && memeAliment(p.nom, idIng)))
+    .sort((a, b) => (joursRestants(a.peremption) ?? 9999) - (joursRestants(b.peremption) ?? 9999));
+}
+/** Nombre de portions à préparer = somme des coefficients des personnes à table + invités. */
+function portionsAServir() {
+  const p = etat.profils.filter(x => x.actif).reduce((s, x) => s + (Number(x.coef) || 1), 0) + (Number(etat.invites) || 0);
+  return p > 0 ? p : 1;
+}
+const echelle = r => portionsAServir() / (Number(r.portions) || 1);
+
+/** Vérifie si le stock couvre la quantité demandée. */
+function verifier(ri, ech) {
+  const info = ING(ri.id);
+  const besoin = Number(ri.quantite) * ech;
+  const produits = stockPour(ri.id);
+  if (!produits.length) return { ok: false, produits, besoin, manque: besoin };
+  if (!isFinite(besoin)) return { ok: true, produits, besoin, manque: 0 };
+  const besoinG = versGrammes(besoin, ri.unite, info);
+  if (besoinG === null) {
+    // Unité non convertible : on compare seulement les produits dans la même unité
+    const meme = produits.filter(p => normUnite(p.unite) === normUnite(ri.unite));
+    if (!meme.length) return { ok: true, produits, besoin, manque: 0 };
+    const total = meme.reduce((s, p) => s + Number(p.quantite || 0), 0);
+    return { ok: total >= besoin * 0.95, produits, besoin, manque: Math.max(0, besoin - total) };
+  }
+  let dispoG = 0, inconnu = false;
+  for (const p of produits) {
+    const g = versGrammes(p.quantite, p.unite, info);
+    if (g === null) inconnu = true; else dispoG += g;
+  }
+  if (inconnu) return { ok: true, produits, besoin, manque: 0 }; // ex. "1 paquet" : on suppose que ça suffit
+  const ok = dispoG >= besoinG * 0.95;
+  const manque = ok ? 0 : (depuisGrammes(besoinG - dispoG, ri.unite, info) ?? besoin);
+  return { ok, produits, besoin, manque };
+}
+
+/** Analyse complète d'une recette : manquants, produits utilisés, urgence. */
+function analyser(r) {
+  const ech = echelle(r), ja = etat.reglages.joursAlerte;
+  const manquants = [], utilises = new Map();
+  for (const ri of r.ingredients || []) {
+    if (ri.basique) continue;
+    const v = verifier(ri, ech);
+    v.produits.forEach(p => utilises.set(p.id, p));
+    if (!v.ok && !ri.optionnel) manquants.push({ ri, manque: v.manque });
+  }
+  let urgence = 0; const aPerimer = [];
+  for (const p of utilises.values()) {
+    const j = joursRestants(p.peremption);
+    if (j !== null && j <= ja) { urgence += (ja + 2 - Math.max(j, 0)) * 10; aPerimer.push(p); }
+  }
+  const niveau = manquants.length === 0 ? "ok" : manquants.length <= 3 ? "presque" : "idee";
+  return { r, manquants, utilises: [...utilises.values()], urgence, aPerimer, niveau };
+}
+
+/** La recette respecte-t-elle préférences, allergies, équipement et temps ? */
+function compatible(r) {
+  const g = etat.reglages;
+  const tmax = g.mode === "weekend" ? g.tempsWeekend : g.tempsSemaine;
+  if (tempsTotal(r) > tmax) return false;
+  if (!(r.equipement || []).every(e => g.equipement.includes(normEquip(e)))) return false;
+  const ingr = r.ingredients || [];
+  if (g.regime === "vegetarien" && !(r.tags || []).includes("vegetarien")) {
+    if (ingr.some(ri => ["boucherie", "poissonnerie"].includes((ING(ri.id) || {}).rayon))) return false;
+  }
+  // Exclusions et allergies : contrôle strict sur le nom de la recette et de chaque ingrédient
+  const interdits = [...g.exclus, ...g.allergies].map(normNom).filter(Boolean);
+  if (interdits.length) {
+    const texte = " " + normNom([r.nom, ...ingr.map(ri => nomIng(ri) + " " + ri.id)].join(" ")) + " ";
+    if (interdits.some(m => texte.includes(m))) return false;
+  }
+  return true;
+}
+
+/* ---------- Nutrition (estimations Ciqual, par portion standard) ---------- */
+function nutritionPortion(r) {
+  const np = r.nutrition_portion;
+  if (np && typeof np === "object") {
+    const res = {};
+    for (const [k] of NUTRIMENTS) { const v = np[k] ?? np[k + "_g"]; res[k] = typeof v === "number" ? v : null; }
+    return res;
+  }
+  // Sinon : calcul depuis les valeurs pour 100 g de chaque ingrédient
+  const res = {}; const portions = Number(r.portions) || 1;
+  for (const [k] of NUTRIMENTS) res[k] = 0;
+  for (const ri of r.ingredients || []) {
+    if (ri.optionnel) continue;
+    const info = ING(ri.id);
+    const g = versGrammes(ri.quantite, ri.unite, info);
+    for (const [k] of NUTRIMENTS) {
+      const v = info && info.nutrition_100g ? info.nutrition_100g[k] : null;
+      if (res[k] === null) continue;
+      if (g === null || typeof v !== "number") res[k] = null;
+      else res[k] += g * v / 100 / portions;
+    }
+  }
+  return res;
+}
+function fmtNut(v, coef, unite) {
+  if (typeof v !== "number") return null;
+  const x = v * coef;
+  return unite === "kcal" ? Math.round(x) + " kcal" : (Math.round(x * 10) / 10).toString().replace(".", ",") + " g";
+}
+
+/* =========================================================
+   AFFICHAGE
+   ========================================================= */
+let onglet = etat.accueilVu ? "idees" : "reglages";
+const filtres = { recherche: "", categorie: "", lieu: "", typeRecette: "" };
+
+function afficher() {
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("actif", b.dataset.tab === onglet));
+  $("#fab").hidden = onglet !== "stock";
+  const urg = etat.inventaire.filter(p => { const j = joursRestants(p.peremption); return j !== null && j <= etat.reglages.joursAlerte; }).length;
+  $("#pastille-stock").hidden = !urg; $("#pastille-stock").textContent = urg;
+  const nc = etat.courses.filter(c => !c.coche).length;
+  $("#pastille-courses").hidden = !nc; $("#pastille-courses").textContent = nc;
+  const vues = { stock: vueStock, idees: vueIdees, courses: vueCourses, reglages: vueReglages };
+  $("#vue").innerHTML = vues[onglet]();
+}
+function allerA(o) { onglet = o; afficher(); window.scrollTo(0, 0); }
+
+/* ---------- Astuce d'installation iPhone ---------- */
+function astuceInstall() {
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const installee = window.navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+  if (!ios || installee || etat.astuceInstallMasquee) return "";
+  return `<div class="carte install"><b>📲 Installe CHEEFME sur ton iPhone</b>
+    <div class="petit" style="color:var(--encre);margin-top:4px">Dans Safari, touche <b>Partager</b> (le carré avec la flèche ⬆️), puis <b>Sur l'écran d'accueil</b>.</div>
+    <button class="btn mini" style="margin-top:8px" data-action="masquer-astuce">OK, compris</button></div>`;
+}
+
+/* ================== ONGLET STOCK ================== */
+function badgePeremption(p) {
+  const j = joursRestants(p.peremption);
+  if (j === null) return "";
+  if (j < 0) return `<span class="badge rouge">Périmé</span>`;
+  if (j === 0) return `<span class="badge rouge">Aujourd'hui</span>`;
+  if (j <= etat.reglages.joursAlerte) return `<span class="badge orange">${j} j</span>`;
+  return `<span class="badge">${new Date(p.peremption + "T00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</span>`;
+}
+function vueStock() {
+  const ja = etat.reglages.joursAlerte;
+  const urgents = etat.inventaire.filter(p => { const j = joursRestants(p.peremption); return j !== null && j <= ja; });
+  const f = norm(filtres.recherche);
+  const liste = etat.inventaire
+    .filter(p => !f || norm(p.nom).includes(f))
+    .filter(p => !filtres.categorie || p.categorie === filtres.categorie)
+    .filter(p => !filtres.lieu || p.lieu === filtres.lieu)
+    .sort((a, b) => (joursRestants(a.peremption) ?? 9999) - (joursRestants(b.peremption) ?? 9999) || a.nom.localeCompare(b.nom));
+
+  let h = astuceInstall() + `<h2>🧺 Mon stock <span class="petit">(${etat.inventaire.length})</span></h2>`;
+  if (urgents.length) h += `<div class="alerte">⏰ ${urgents.length} produit${urgents.length > 1 ? "s" : ""} à utiliser vite : ${urgents.slice(0, 4).map(p => esc(p.nom)).join(", ")}${urgents.length > 4 ? "…" : ""}
+    <div style="margin-top:6px"><button class="btn mini jaune" data-action="aller" data-cible="idees">Voir les idées de plats</button></div></div>`;
+  h += `<input class="champ" type="search" placeholder="🔍 Rechercher un produit" value="${esc(filtres.recherche)}" data-input="recherche">
+    <div class="puces" style="margin-top:8px">${puce("lieu", "", "Partout")}${Object.entries(LIEUX).map(([k, v]) => puce("lieu", k, v)).join("")}</div>
+    <div class="puces">${puce("categorie", "", "Tout")}${Object.entries(CATEGORIES).map(([k, v]) => puce("categorie", k, v)).join("")}</div>`;
+  if (!etat.inventaire.length) {
+    return h + `<div class="carte vide">${DESSINS.poele}<b>Ton stock est vide</b><br>Ajoute tes produits avec le bouton <b>+</b>.<br><br>
+      <button class="btn jaune" data-action="exemple">✨ Remplir avec un exemple</button></div>`;
+  }
+  if (!liste.length) return h + `<div class="carte vide">Aucun produit ne correspond.</div>`;
+  h += `<div class="carte" style="padding:4px 12px">` + liste.map(p => `
+    <div class="produit" data-action="editer" data-id="${p.id}">
+      <div class="emo">${(CATEGORIES[p.categorie] || "📦").split(" ")[0]}</div>
+      <div class="info"><div class="nom">${esc(p.nom)}</div>
+        <div class="petit">${esc(fmtQte(p.quantite, p.unite))} · ${LIEUX[p.lieu] || ""}</div></div>
+      ${badgePeremption(p)}
+    </div>`).join("") + `</div>`;
+  return h;
+}
+function puce(filtre, valeur, libelle) {
+  return `<button class="puce ${filtres[filtre] === valeur ? "on" : ""}" data-action="filtre" data-filtre="${filtre}" data-valeur="${valeur}">${libelle}</button>`;
+}
+
+/** Formulaire d'ajout ou de modification d'un produit. */
+function ouvrirProduit(idProduit) {
+  const p = etat.inventaire.find(x => x.id === idProduit) ||
+    { id: null, nom: "", quantite: "", unite: "pièce", categorie: "frais", lieu: "frigo", peremption: "" };
+  const opts = (obj, val) => Object.entries(obj).map(([k, v]) => `<option value="${k}" ${k === val ? "selected" : ""}>${v}</option>`).join("");
+  const plusJ = n => dateISO(new Date(aujourdhui().getTime() + n * 864e5));
+  ouvrirModale(`
+    <div class="entete"><h2>${p.id ? "✏️ Modifier" : "➕ Ajouter un produit"}</h2><button class="croix" data-action="fermer">✕</button></div>
+    <label class="lib">Nom</label>
+    <input class="champ" id="f-nom" list="catalogue" value="${esc(p.nom)}" placeholder="ex. Blanc de poulet" autocomplete="off">
+    <datalist id="catalogue">${Object.values(BASE.ingredients).map(i => `<option value="${esc(i.nom)}">`).join("")}</datalist>
+    <div class="grille2">
+      <div><label class="lib">Quantité</label><input class="champ" id="f-qte" type="number" inputmode="decimal" min="0" step="any" value="${esc(p.quantite)}"></div>
+      <div><label class="lib">Unité</label><select class="champ" id="f-unite">${UNITES.map(u => `<option ${u === p.unite ? "selected" : ""}>${u}</option>`).join("")}</select></div>
+      <div><label class="lib">Catégorie</label><select class="champ" id="f-cat">${opts(CATEGORIES, p.categorie)}</select></div>
+      <div><label class="lib">Rangé où ?</label><select class="champ" id="f-lieu">${opts(LIEUX, p.lieu)}</select></div>
+    </div>
+    <label class="lib">À consommer avant le</label>
+    <input class="champ" id="f-date" type="date" value="${esc(p.peremption)}">
+    <div class="rangee" style="margin-top:8px">
+      ${[[2, "+2 j"], [5, "+5 j"], [7, "+1 sem"], [30, "+1 mois"]].map(([n, l]) => `<button class="puce" data-action="date-rapide" data-date="${plusJ(n)}">${l}</button>`).join("")}
+      <button class="puce" data-action="date-rapide" data-date="">Sans date</button>
+    </div>
+    <div class="rangee" style="margin-top:18px">
+      <button class="btn primaire" style="flex:1" data-action="sauver-produit" data-id="${p.id || ""}">💾 Enregistrer</button>
+      ${p.id ? `<button class="btn" data-action="supprimer-produit" data-id="${p.id}">🗑️</button>` : ""}
+    </div>`);
+  // Remplissage automatique depuis le catalogue quand le nom est reconnu
+  $("#f-nom").addEventListener("change", () => {
+    const info = Object.entries(BASE.ingredients).find(([, i]) => normNom(i.nom) === normNom($("#f-nom").value));
+    if (!info || p.id) return;
+    const [, i] = info;
+    $("#f-cat").value = RAYON_VERS_CATEGORIE[i.rayon] || "autre";
+    if (LIEUX[i.stockage]) $("#f-lieu").value = i.stockage;
+    $("#f-unite").value = normUnite(i.unite) === "piece" ? "pièce" : (i.unite || "g");
+  });
+  if (!p.id) setTimeout(() => $("#f-nom").focus(), 150);
+}
+function sauverProduit(idProduit) {
+  const nom = $("#f-nom").value.trim();
+  if (!nom) { toast("Donne un nom au produit 🙂"); return; }
+  const trouve = Object.entries(BASE.ingredients).find(([, i]) => normNom(i.nom) === normNom(nom));
+  const data = {
+    nom, ingId: trouve ? trouve[0] : null,
+    quantite: $("#f-qte").value === "" ? "" : Number($("#f-qte").value),
+    unite: $("#f-unite").value, categorie: $("#f-cat").value, lieu: $("#f-lieu").value, peremption: $("#f-date").value
+  };
+  if (idProduit) Object.assign(etat.inventaire.find(x => x.id === idProduit), data);
+  else etat.inventaire.push({ id: id(), ...data });
+  sauver(); fermerModale(); afficher(); toast(idProduit ? "✏️ Produit modifié" : "✅ " + nom + " ajouté");
+}
+/** Ajoute quelques produits du catalogue pour tester l'appli. */
+function remplirExemple() {
+  // On prend les 4 recettes compatibles les plus simples et on met leurs ingrédients en stock
+  const simples = BASE.recettes.filter(compatible)
+    .sort((a, b) => (a.ingredients || []).length - (b.ingredients || []).length).slice(0, 4);
+  const ajoutes = new Set();
+  simples.forEach(r => (r.ingredients || []).forEach(ri => {
+    const i = ING(ri.id);
+    if (ri.basique || !i || ajoutes.has(ri.id)) return;
+    ajoutes.add(ri.id);
+    const piece = normUnite(ri.unite) === "piece";
+    const n = ajoutes.size;
+    etat.inventaire.push({
+      id: id(), nom: i.nom, ingId: ri.id,
+      quantite: piece ? Math.max(4, Math.ceil(ri.quantite * 2)) : Math.max(250, Math.ceil(ri.quantite * 3 / 50) * 50),
+      unite: piece ? "pièce" : (normUnite(ri.unite) === "ml" ? "ml" : "g"),
+      categorie: RAYON_VERS_CATEGORIE[i.rayon] || "autre", lieu: LIEUX[i.stockage] ? i.stockage : "placard",
+      peremption: i.stockage === "placard" ? "" : dateISO(new Date(aujourdhui().getTime() + (1 + (n * 3) % 12) * 864e5))
+    });
+  }));
+  sauver(); afficher(); toast("✨ " + ajoutes.size + " produits d'exemple ajoutés");
+}
+
+/* ================== ONGLET IDÉES ================== */
+function carteRecette(a) {
+  const r = a.r;
+  const meta = [`<span class="badge">⏱️ ${tempsTotal(r)} min</span>`];
+  if (r.categorie && OBJECTIFS[r.categorie]) meta.push(`<span class="badge vert">${OBJECTIFS[r.categorie].libelle}</span>`);
+  const n = nutritionPortion(r);
+  if (typeof n.kcal === "number") meta.push(`<span class="badge">${Math.round(n.kcal)} kcal</span>`);
+  if (typeof n.proteines === "number") meta.push(`<span class="badge">💪 ${Math.round(n.proteines)} g prot.</span>`);
+  return `<div class="carte recette" data-action="recette" data-id="${esc(r.id)}">
+    <div class="emo">${esc(r.emoji || "🍽️")}</div>
+    <div style="flex:1;min-width:0"><div class="titre">${esc(r.nom)}</div><div class="meta">${meta.join("")}</div>
+    ${a.aPerimer.length ? `<div class="utilise">♻️ Utilise vite : ${a.aPerimer.map(p => esc(p.nom)).join(", ")}</div>` : ""}
+    ${a.manquants.length ? `<div class="manque">🛒 À acheter : ${a.manquants.map(m => esc(nomIng(m.ri))).join(", ")}</div>` : ""}
+    </div></div>`;
+}
+function vueIdees() {
+  const g = etat.reglages;
+  let h = astuceInstall() + `<h2>🍳 Idées de plats</h2>
+    <div class="carte"><b>À table :</b>
+      <div class="puces" style="margin-top:8px">${etat.profils.map(p => `<button class="puce ${p.actif ? "on" : ""}" data-action="basculer-profil" data-id="${p.id}">${esc(p.emoji)} ${esc(p.nom)}</button>`).join("")}</div>
+      <div class="rangee"><span class="stepper">Invités : <button class="btn mini" data-action="invites" data-delta="-1">−</button><b>${etat.invites}</b><button class="btn mini" data-action="invites" data-delta="1">+</button></span>
+      <span class="petit">= ${String(Math.round(portionsAServir() * 10) / 10).replace(".", ",")} portions</span></div>
+      <div class="puces" style="margin-top:10px">
+        <button class="puce ${g.mode === "semaine" ? "on" : ""}" data-action="mode" data-valeur="semaine">📅 Semaine (≤ ${libTemps(g.tempsSemaine)})</button>
+        <button class="puce ${g.mode === "weekend" ? "on" : ""}" data-action="mode" data-valeur="weekend">🌞 Week-end (≤ ${libTemps(g.tempsWeekend)})</button>
+      </div>
+      <div class="puces">${puce("typeRecette", "", "Tous les plats")}${Object.entries(OBJECTIFS).map(([k, v]) => puce("typeRecette", k, v.libelle)).join("")}</div>
+    </div>`;
+  if (!BASE.recettes.length) return h + `<div class="carte vide">${DESSINS.fouet}Les recettes arrivent bientôt.<br>Vérifie ta connexion puis rouvre l'appli.</div>`;
+
+  const objectifsATable = new Set(etat.profils.filter(p => p.actif).map(p => p.objectif));
+  const analyses = BASE.recettes
+    .filter(compatible)
+    .filter(r => !filtres.typeRecette || r.categorie === filtres.typeRecette)
+    .map(analyser);
+  const ok = analyses.filter(a => a.niveau === "ok").sort((a, b) => b.urgence - a.urgence || b.utilises.length - a.utilises.length);
+  const presque = analyses.filter(a => a.niveau === "presque").sort((a, b) => b.urgence - a.urgence || a.manquants.length - b.manquants.length);
+  // ⭐ : idées selon les préférences (objectifs des personnes à table) avec liste d'achats
+  const idees = analyses.filter(a => a.niveau === "idee")
+    .sort((a, b) => (objectifsATable.has(b.r.categorie) - objectifsATable.has(a.r.categorie)) || b.urgence - a.urgence || a.manquants.length - b.manquants.length)
+    .slice(0, 10);
+
+  if (!analyses.length) return h + `<div class="carte vide">Aucune recette ne correspond à tes réglages.<br>Essaie le mode week-end ou ajoute de l'équipement dans ⚙️ Réglages.</div>`;
+  h += `<div class="section-niveau niv-ok">✅ Tout de suite (${ok.length})</div>`;
+  h += ok.length ? ok.map(carteRecette).join("") : `<div class="petit" style="margin-bottom:10px">Rien de complet avec ton stock pour l'instant.${etat.inventaire.length ? "" : " Commence par remplir 🧺 Stock."}</div>`;
+  h += `<div class="section-niveau niv-presque">🟡 Avec 1 à 3 achats (${presque.length})</div>`;
+  h += presque.length ? presque.map(carteRecette).join("") : `<div class="petit" style="margin-bottom:10px">Aucune pour l'instant.</div>`;
+  h += `<div class="section-niveau niv-idee">⭐ Idées pour vous</div>` + idees.map(carteRecette).join("");
+  h += `<p class="petit">${esc(BASE.avertissement || "Valeurs nutritionnelles estimées à partir de la table Ciqual de l'ANSES.")}</p>`;
+  return h;
+}
+const libTemps = t => t >= 999 ? "∞" : t + " min";
+
+/** Fiche détaillée d'une recette. */
+function ouvrirRecette(idR) {
+  const r = BASE.recettes.find(x => String(x.id) === String(idR));
+  if (!r) return;
+  const a = analyser(r), ech = echelle(r);
+  const manq = new Set(a.manquants.map(m => m.ri));
+  const n = nutritionPortion(r);
+  const aTable = etat.profils.filter(p => p.actif);
+  const colonnes = aTable.length ? aTable : [{ nom: "Portion", emoji: "🍽️", coef: 1 }];
+  const tabNut = `<table class="nut"><tr><th>Par portion</th>${colonnes.map(p => `<th>${esc(p.emoji)} ${esc(p.nom)}<div class="petit">×${String(p.coef).replace(".", ",")}</div></th>`).join("")}</tr>
+    ${NUTRIMENTS.map(([k, lib, u]) => `<tr><td>${lib}</td>${colonnes.map(p => { const v = fmtNut(n[k], Number(p.coef) || 1, u); return v ? `<td>${v}</td>` : `<td class="nd">non disponible</td>`; }).join("")}</tr>`).join("")}
+  </table><p class="petit">⚠️ Estimations calculées à partir de la table Ciqual (ANSES). Elles varient selon les produits et la cuisson.</p>`;
+
+  ouvrirModale(`
+    <div class="entete"><span style="font-size:40px">${esc(r.emoji || "🍽️")}</span><h2>${esc(r.nom)}</h2><button class="croix" data-action="fermer">✕</button></div>
+    <div class="rangee">
+      <span class="badge">🔪 ${Number(r.temps_preparation) || 0} min</span><span class="badge">🔥 ${Number(r.temps_cuisson) || 0} min</span>
+      <span class="badge">🍽️ ${String(Math.round(portionsAServir() * 10) / 10).replace(".", ",")} portions</span>
+      ${(r.equipement || []).map(e => `<span class="badge">${EQUIPEMENTS[normEquip(e)] || esc(e)}</span>`).join("")}
+    </div>
+    <p class="petit">Quantités calculées pour ${aTable.map(p => esc(p.nom) + " (×" + String(p.coef).replace(".", ",") + ")").join(", ") || "1 personne"}${etat.invites ? " + " + etat.invites + " invité(s)" : ""}. Recette de base : ${r.portions} portion(s).</p>
+    <h3>🧺 Ingrédients</h3>
+    <ul class="ingr">${(r.ingredients || []).map(ri => {
+      const etatIng = ri.basique ? "🧂" : manq.has(ri) ? "❌" : ri.optionnel && !stockPour(ri.id).length ? "➖" : "✅";
+      return `<li><span>${etatIng}</span><span style="flex:1">${esc(nomIng(ri))}${ri.optionnel ? ` <span class="petit">(facultatif)</span>` : ""}</span><b>${esc(fmtQte(Number(ri.quantite) * ech, ri.unite))}</b></li>`;
+    }).join("")}</ul>
+    <p class="petit">✅ en stock · ❌ à acheter · 🧂 basique du placard</p>
+    <h3>👩‍🍳 Étapes</h3>
+    <ol class="etapes">${(r.etapes || []).map(e => `<li>${esc(e)}</li>`).join("")}</ol>
+    <h3>📊 Nutrition</h3>${tabNut}
+    <div style="display:grid;gap:10px;margin-top:16px">
+      ${a.manquants.length ? `<button class="btn jaune plein" data-action="ajouter-manquants" data-id="${esc(r.id)}">🛒 Ajouter les ${a.manquants.length} manquant(s) aux courses</button>` : ""}
+      <button class="btn vert plein" data-action="cuisine" data-id="${esc(r.id)}">👩‍🍳 J'ai cuisiné ce plat</button>
+    </div>`);
+}
+/** Ajoute les ingrédients manquants d'une recette à la liste de courses. */
+function ajouterManquants(idR) {
+  const r = BASE.recettes.find(x => String(x.id) === String(idR));
+  const a = analyser(r);
+  a.manquants.forEach(m => ajouterCourse({
+    nom: nomIng(m.ri), ingId: m.ri.id, quantite: !isFinite(m.manque) ? "" : normUnite(m.ri.unite) === "piece" ? Math.ceil(m.manque - 0.05) : arrondir(m.manque, m.ri.unite),
+    unite: normUnite(m.ri.unite) === "piece" ? "pièce" : m.ri.unite, rayon: (ING(m.ri.id) || {}).rayon || "autre"
+  }));
+  sauver(); fermerModale(); afficher(); toast("🛒 " + a.manquants.length + " article(s) ajouté(s) aux courses");
+}
+/** Déduit du stock les ingrédients utilisés (les plus urgents d'abord). */
+async function jaiCuisine(idR) {
+  const r = BASE.recettes.find(x => String(x.id) === String(idR));
+  if (!(await confirmer(`Retirer du stock les ingrédients de « ${esc(r.nom)} » ?`, "Oui, déduire"))) return;
+  const ech = echelle(r); let retires = 0;
+  for (const ri of r.ingredients || []) {
+    if (ri.basique) continue;
+    const info = ING(ri.id);
+    let reste = Number(ri.quantite) * ech;
+    if (!isFinite(reste)) continue;
+    let resteG = versGrammes(reste, ri.unite, info);
+    for (const p of stockPour(ri.id)) {
+      if (resteG !== null) {
+        const g = versGrammes(p.quantite, p.unite, info);
+        if (g === null) continue; // ex. "1 paquet" : on ne sait pas combien il en reste
+        const pris = Math.min(g, resteG);
+        const r = depuisGrammes(g - pris, p.unite, info);
+        p.quantite = normUnite(p.unite) === "piece" ? Math.round(r * 2) / 2 : Math.round(r * 100) / 100;
+        resteG -= pris; retires++;
+        if (resteG <= 0.001) break;
+      } else if (normUnite(p.unite) === normUnite(ri.unite)) {
+        const pris = Math.min(Number(p.quantite) || 0, reste);
+        p.quantite = Math.round((Number(p.quantite) - pris) * 100) / 100;
+        reste -= pris; retires++;
+        if (reste <= 0.001) break;
+      }
+    }
+  }
+  const avant = etat.inventaire.length;
+  etat.inventaire = etat.inventaire.filter(p => !(p.quantite !== "" && Number(p.quantite) <= 0.01));
+  etat.historique.push({ recette: r.id, date: dateISO(new Date()) });
+  sauver(); fermerModale(); afficher();
+  toast(`👩‍🍳 Bon appétit ! Stock mis à jour${avant - etat.inventaire.length ? " (" + (avant - etat.inventaire.length) + " produit(s) terminé(s))" : ""}`);
+}
+
+/* ================== ONGLET COURSES ================== */
+function ajouterCourse(c) {
+  const exist = etat.courses.find(x => !x.coche && (c.ingId ? x.ingId === c.ingId : normNom(x.nom) === normNom(c.nom)) && normUnite(x.unite) === normUnite(c.unite));
+  if (exist && isFinite(Number(exist.quantite)) && isFinite(Number(c.quantite)) && exist.quantite !== "" && c.quantite !== "")
+    exist.quantite = arrondir(Number(exist.quantite) + Number(c.quantite), c.unite);
+  else if (!exist) etat.courses.push({ id: id(), coche: false, ...c });
+}
+function vueCourses() {
+  let h = `<h2>🛒 Liste de courses</h2>
+    <div class="carte"><div class="rangee" style="flex-wrap:nowrap">
+      <input class="champ" id="c-nom" list="catalogue-c" placeholder="Ajouter un article…" autocomplete="off">
+      <button class="btn primaire" data-action="ajouter-article">+</button></div>
+      <datalist id="catalogue-c">${Object.values(BASE.ingredients).map(i => `<option value="${esc(i.nom)}">`).join("")}</datalist>
+    </div>`;
+  if (!etat.courses.length) return h + `<div class="carte vide">${DESSINS.carotte}Ta liste est vide.<br>Ajoute les manquants depuis une recette 🍳.</div>`;
+  const parRayon = {};
+  etat.courses.forEach(c => (parRayon[c.rayon in RAYONS ? c.rayon : "autre"] ||= []).push(c));
+  for (const rayon of Object.keys(RAYONS)) {
+    if (!parRayon[rayon]) continue;
+    h += `<h3>${RAYONS[rayon]}</h3><div class="carte" style="padding:4px 12px">` + parRayon[rayon].map(c => `
+      <div class="article ${c.coche ? "coche" : ""}">
+        <input type="checkbox" ${c.coche ? "checked" : ""} data-action="cocher" data-id="${c.id}">
+        <span class="nom" data-action="cocher" data-id="${c.id}">${esc(c.nom)}</span>
+        <span class="petit">${esc(fmtQte(c.quantite, c.unite))}</span>
+        <button class="croix" data-action="suppr-article" data-id="${c.id}">✕</button>
+      </div>`).join("") + `</div>`;
+  }
+  const nbCoches = etat.courses.filter(c => c.coche).length;
+  h += `<div style="display:grid;gap:10px;margin-top:6px">
+    <button class="btn vert plein" data-action="transferer" ${nbCoches ? "" : "disabled"}>📥 Ranger les ${nbCoches} article(s) cochés dans le stock</button>
+    <button class="btn plein" data-action="vider-coches" ${nbCoches ? "" : "disabled"}>🧹 Retirer les cochés sans les ranger</button></div>`;
+  return h;
+}
+function ajouterArticleManuel() {
+  const nom = $("#c-nom").value.trim();
+  if (!nom) return;
+  const t = Object.entries(BASE.ingredients).find(([, i]) => normNom(i.nom) === normNom(nom));
+  ajouterCourse({ nom: t ? t[1].nom : nom, ingId: t ? t[0] : null, quantite: "", unite: t ? (normUnite(t[1].unite) === "piece" ? "pièce" : t[1].unite) : "pièce", rayon: t ? t[1].rayon : "autre" });
+  sauver(); afficher(); setTimeout(() => $("#c-nom") && $("#c-nom").focus(), 50);
+}
+/** Range les articles cochés dans l'inventaire. */
+function transfererCoches() {
+  const coches = etat.courses.filter(c => c.coche);
+  coches.forEach(c => {
+    const info = ING(c.ingId);
+    etat.inventaire.push({
+      id: id(), nom: c.nom, ingId: c.ingId || null, quantite: c.quantite === "" ? 1 : c.quantite,
+      unite: c.quantite === "" && !c.unite ? "pièce" : (c.unite || "pièce"),
+      categorie: RAYON_VERS_CATEGORIE[c.rayon] || "autre",
+      lieu: info && LIEUX[info.stockage] ? info.stockage : (c.rayon === "surgeles" ? "congelateur" : ["cremerie", "boucherie", "poissonnerie"].includes(c.rayon) ? "frigo" : "placard"),
+      peremption: ""
+    });
+  });
+  etat.courses = etat.courses.filter(c => !c.coche);
+  sauver(); afficher(); toast("📥 " + coches.length + " article(s) rangé(s). Pense à ajouter les dates dans 🧺 Stock");
+}
+
+/* ================== ONGLET RÉGLAGES ================== */
+function vueReglages() {
+  const g = etat.reglages;
+  const selTemps = (champ, val) => `<select class="champ" data-reglage="${champ}">${TEMPS.map(t => `<option value="${t}" ${t === Number(val) ? "selected" : ""}>${t >= 999 ? "Pas de limite" : t + " min"}</option>`).join("")}</select>`;
+  let h = "";
+  if (!etat.accueilVu) h += `<div class="carte" style="background:var(--orange-clair)"><div style="display:flex;gap:10px;align-items:center"><span style="width:56px;flex:none">${DESSINS.toque}</span>
+    <div><b>Bienvenue dans CHEEFME !</b><div class="petit" style="color:var(--encre)">Règle les personnes du foyer, ton temps et ton équipement, puis remplis ton stock.</div></div></div>
+    <button class="btn primaire plein" style="margin-top:10px" data-action="fin-accueil">C'est parti 🚀</button></div>`;
+  h += `<h2>⚙️ Réglages</h2>
+  <div class="carte"><h3 style="margin-top:0">👥 Les personnes du foyer</h3>
+    <p class="petit">Chacun a son objectif : la taille de sa portion s'adapte (×1,3 pour un profil protéiné, ×0,8 pour un profil léger…).</p>
+    ${etat.profils.map(p => `<div class="profil-ligne">
+      <input class="champ" style="text-align:center;padding:8px 2px" value="${esc(p.emoji)}" data-profil="${p.id}" data-champ="emoji" maxlength="4">
+      <div style="display:grid;gap:6px">
+        <div class="rangee" style="flex-wrap:nowrap"><input class="champ" value="${esc(p.nom)}" data-profil="${p.id}" data-champ="nom" placeholder="Prénom">
+          ${etat.profils.length > 1 ? `<button class="croix" data-action="suppr-profil" data-id="${p.id}">🗑️</button>` : ""}</div>
+        <div class="grille2">
+          <select class="champ" data-profil="${p.id}" data-champ="objectif">${Object.entries(OBJECTIFS).map(([k, v]) => `<option value="${k}" ${k === p.objectif ? "selected" : ""}>${v.libelle}</option>`).join("")}</select>
+          <select class="champ" data-profil="${p.id}" data-champ="coef">${[0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6].map(c => `<option value="${c}" ${Number(p.coef) === c ? "selected" : ""}>Portion ×${String(c).replace(".", ",")}</option>`).join("")}</select>
+        </div></div></div>`).join("")}
+    <button class="btn mini" style="margin-top:10px" data-action="ajout-profil">➕ Ajouter une personne</button>
+  </div>
+  <div class="carte"><h3 style="margin-top:0">⏱️ Temps en cuisine (max)</h3>
+    <div class="grille2"><div><label class="lib">En semaine</label>${selTemps("tempsSemaine", g.tempsSemaine)}</div>
+    <div><label class="lib">Le week-end</label>${selTemps("tempsWeekend", g.tempsWeekend)}</div></div></div>
+  <div class="carte"><h3 style="margin-top:0">🍳 Mon équipement</h3>
+    <div class="rangee">${Object.entries(EQUIPEMENTS).map(([k, v]) => `<button class="puce ${g.equipement.includes(k) ? "on" : ""}" data-action="equip" data-valeur="${k}">${v}</button>`).join("")}</div></div>
+  <div class="carte"><h3 style="margin-top:0">🥦 Alimentation</h3>
+    <label class="lib">Régime</label>
+    <select class="champ" data-reglage="regime"><option value="omnivore" ${g.regime === "omnivore" ? "selected" : ""}>🍖 Je mange de tout</option><option value="vegetarien" ${g.regime === "vegetarien" ? "selected" : ""}>🥕 Végétarien</option></select>
+    <label class="lib">Allergies / intolérances <span class="petit">(séparées par des virgules)</span></label>
+    <input class="champ" data-liste="allergies" value="${esc(g.allergies.join(", "))}" placeholder="ex. arachide, lactose">
+    <label class="lib">Aliments que je ne veux pas</label>
+    <input class="champ" data-liste="exclus" value="${esc(g.exclus.join(", "))}" placeholder="ex. porc, champignon">
+    <p class="petit">Toute recette contenant ces mots est retirée des suggestions.</p></div>
+  <div class="carte"><h3 style="margin-top:0">⏰ Alerte péremption</h3>
+    <select class="champ" data-reglage="joursAlerte">${[1, 2, 3, 4, 5, 7].map(j => `<option value="${j}" ${j === Number(g.joursAlerte) ? "selected" : ""}>Prévenir ${j} jour${j > 1 ? "s" : ""} avant</option>`).join("")}</select></div>
+  <div class="carte"><h3 style="margin-top:0">💾 Mes données</h3>
+    <p class="petit">Tout est enregistré sur ce téléphone. Fais une sauvegarde de temps en temps, ou pour copier ton stock sur un autre téléphone.</p>
+    <div class="rangee"><button class="btn" data-action="exporter">📤 Exporter</button>
+    <label class="btn">📥 Importer<input type="file" accept="application/json,.json" id="import" hidden></label></div></div>
+  <div class="carte"><h3 style="margin-top:0">📚 Recettes</h3>
+    <p class="petit">${BASE.recettes.length} recettes · version ${esc(BASE.version)}. Elles se mettent à jour toutes seules à chaque ouverture avec internet.</p>
+    <button class="btn" data-action="maj-recettes">🔄 Vérifier maintenant</button></div>
+  <p class="petit" style="text-align:center">CHEEFME v${VERSION_APPLI} · <button class="croix" style="font-size:13px;text-decoration:underline" data-action="reinitialiser">Tout effacer</button></p>`;
+  return h;
+}
+function exporter() {
+  const json = JSON.stringify({ appli: "CHEEFME", exporte: new Date().toISOString(), donnees: etat }, null, 2);
+  const nom = "cheefme-sauvegarde-" + dateISO(new Date()) + ".json";
+  const fichier = new File([json], nom, { type: "application/json" });
+  // Sur iPhone, le menu de partage permet d'enregistrer dans Fichiers ou d'envoyer par message
+  if (navigator.canShare && navigator.canShare({ files: [fichier] })) {
+    navigator.share({ files: [fichier], title: "Sauvegarde CHEEFME" }).catch(() => { });
+    return;
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(fichier); a.download = nom; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+async function importer(fichier) {
+  try {
+    const obj = JSON.parse(await fichier.text());
+    const d = obj.donnees || obj;
+    if (!d || !Array.isArray(d.inventaire) || !d.reglages) throw new Error("format");
+    if (!(await confirmer(`Remplacer tes données par cette sauvegarde (${d.inventaire.length} produits) ?`, "Oui, importer"))) return;
+    localStorage.setItem(CLE_DONNEES, JSON.stringify(d));
+    etat = chargerEtat(); sauver(); afficher(); toast("✅ Sauvegarde importée");
+  } catch (e) { toast("❌ Ce fichier n'est pas une sauvegarde CHEEFME"); }
+}
+
+/* =========================================================
+   MODALES, CONFIRMATIONS, TOASTS
+   ========================================================= */
+function ouvrirModale(html) {
+  $("#modale-zone").innerHTML = `<div class="fond" data-action="fond"><div class="modale">${html}</div></div>`;
+  document.body.style.overflow = "hidden";
+}
+function fermerModale() { $("#modale-zone").innerHTML = ""; document.body.style.overflow = ""; }
+let resoudreConfirmation = null;
+/** Remplace confirm() (bloquant et moche sur iPhone). */
+function confirmer(message, ok) {
+  return new Promise(res => {
+    const precedent = $("#modale-zone").innerHTML;
+    resoudreConfirmation = v => { resoudreConfirmation = null; if (precedent && !v) $("#modale-zone").innerHTML = precedent; else fermerModale(); res(v); };
+    ouvrirModale(`<h2>🤔 Confirmer</h2><p>${message}</p><div class="rangee">
+      <button class="btn primaire" style="flex:1" data-action="confirmer-oui">${ok}</button>
+      <button class="btn" style="flex:1" data-action="confirmer-non">Annuler</button></div>`);
+  });
+}
+let minuteurToast;
+function toast(msg) {
+  document.querySelectorAll(".toast").forEach(t => t.remove());
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+  document.body.appendChild(t); clearTimeout(minuteurToast);
+  minuteurToast = setTimeout(() => t.remove(), 2800);
+}
+
+/* =========================================================
+   ÉVÉNEMENTS (un seul écouteur délégué)
+   ========================================================= */
+document.addEventListener("click", async e => {
+  const tab = e.target.closest("#tabs button");
+  if (tab) return allerA(tab.dataset.tab);
+  const el = e.target.closest("[data-action]");
+  if (!el) return;
+  const act = el.dataset.action, idEl = el.dataset.id;
+  if (act === "fond" && e.target !== el) return; // clic à l'intérieur de la modale
+  switch (act) {
+    case "fond": case "fermer": if (resoudreConfirmation) resoudreConfirmation(false); else fermerModale(); break;
+    case "confirmer-oui": resoudreConfirmation && resoudreConfirmation(true); break;
+    case "confirmer-non": resoudreConfirmation && resoudreConfirmation(false); break;
+    case "aller": allerA(el.dataset.cible); break;
+    case "masquer-astuce": etat.astuceInstallMasquee = true; sauver(); afficher(); break;
+    case "filtre": filtres[el.dataset.filtre] = el.dataset.valeur; afficher(); break;
+    case "editer": ouvrirProduit(idEl); break;
+    case "date-rapide": $("#f-date").value = el.dataset.date; break;
+    case "sauver-produit": sauverProduit(idEl); break;
+    case "supprimer-produit":
+      if (await confirmer("Supprimer ce produit du stock ?", "Supprimer")) {
+        etat.inventaire = etat.inventaire.filter(p => p.id !== idEl); sauver(); afficher(); toast("🗑️ Produit supprimé");
+      } break;
+    case "exemple": remplirExemple(); break;
+    case "basculer-profil": { const p = etat.profils.find(x => x.id === idEl); p.actif = !p.actif; sauver(); afficher(); break; }
+    case "invites": etat.invites = Math.max(0, Math.min(12, etat.invites + Number(el.dataset.delta))); sauver(); afficher(); break;
+    case "mode": etat.reglages.mode = el.dataset.valeur; sauver(); afficher(); break;
+    case "recette": ouvrirRecette(idEl); break;
+    case "ajouter-manquants": ajouterManquants(idEl); break;
+    case "cuisine": jaiCuisine(idEl); break;
+    case "ajouter-article": ajouterArticleManuel(); break;
+    case "cocher": { if (e.target.tagName === "INPUT" || el.tagName !== "INPUT") { const c = etat.courses.find(x => x.id === idEl); c.coche = !c.coche; sauver(); afficher(); } break; }
+    case "suppr-article": etat.courses = etat.courses.filter(c => c.id !== idEl); sauver(); afficher(); break;
+    case "transferer": transfererCoches(); break;
+    case "vider-coches": etat.courses = etat.courses.filter(c => !c.coche); sauver(); afficher(); break;
+    case "fin-accueil": etat.accueilVu = true; sauver(); allerA("stock"); break;
+    case "ajout-profil": etat.profils.push({ id: id(), nom: "", emoji: "🙂", objectif: "equilibre", coef: 1, actif: true }); sauver(); afficher(); break;
+    case "suppr-profil":
+      if (await confirmer("Retirer cette personne ?", "Retirer")) { etat.profils = etat.profils.filter(p => p.id !== idEl); sauver(); afficher(); } break;
+    case "equip": { const l = etat.reglages.equipement, v = el.dataset.valeur; etat.reglages.equipement = l.includes(v) ? l.filter(x => x !== v) : [...l, v]; sauver(); afficher(); break; }
+    case "exporter": exporter(); break;
+    case "maj-recettes": majRecettes(true); break;
+    case "reinitialiser":
+      if (await confirmer("Effacer <b>tout</b> ton stock, tes courses et tes réglages sur ce téléphone ?", "Tout effacer")) {
+        localStorage.removeItem(CLE_DONNEES); etat = etatParDefaut(); sauver(); allerA("reglages");
+      } break;
+  }
+});
+// Saisies (recherche, réglages, profils)
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el.dataset.input === "recherche") {
+    filtres.recherche = el.value;
+    const pos = el.selectionStart; afficher();
+    const n = document.querySelector('[data-input="recherche"]'); n.focus(); n.setSelectionRange(pos, pos);
+  }
+});
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset.reglage) {
+    const v = el.value; etat.reglages[el.dataset.reglage] = isNaN(Number(v)) ? v : Number(v); sauver(); afficher();
+  } else if (el.dataset.liste) {
+    etat.reglages[el.dataset.liste] = el.value.split(",").map(s => s.trim()).filter(Boolean); sauver(); toast("✅ Enregistré");
+  } else if (el.dataset.profil) {
+    const p = etat.profils.find(x => x.id === el.dataset.profil), ch = el.dataset.champ;
+    p[ch] = ch === "coef" ? Number(el.value) : el.value.trim();
+    if (ch === "objectif") p.coef = OBJECTIFS[el.value].coef; // portion conseillée selon l'objectif
+    sauver(); afficher();
+  } else if (el.id === "import" && el.files[0]) importer(el.files[0]);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.id === "c-nom") ajouterArticleManuel();
+});
+
+/* =========================================================
+   DÉMARRAGE
+   ========================================================= */
+$("#logo").innerHTML = DESSINS.toque;
+$("#deco").innerHTML = DESSINS.tomate + DESSINS.carotte + DESSINS.fouet;
+$("#fab").addEventListener("click", () => ouvrirProduit(null));
+chargerBase();
+afficher();
+majRecettes(false); // nouvelles recettes si internet
+// Demande au navigateur de ne pas effacer les données
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
+// Mode hors ligne + installation
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js").catch(e => console.warn("Service worker", e));
+}
+</script>
+</body>
+</html>

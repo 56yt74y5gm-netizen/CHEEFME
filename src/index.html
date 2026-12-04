@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CHEEFME</title>
+<meta name="description" content="CHEEFME : ton stock de cuisine, des idées de plats et ta liste de courses.">
+<meta name="theme-color" content="#FF5A3C">
+<!-- iPhone : installation sur l'écran d'accueil -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CHEEFME">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+/* =========================================================
+   STYLE : épuré mais "cartoon" (contours épais, ombres décalées)
+   ========================================================= */
+:root{
+  --tomate:#FF5A3C; --tomate-clair:#FFE1D9;
+  --orange:#FFB020; --orange-clair:#FFF0C9;
+  --vert:#2FB36B;   --vert-clair:#D8F6E4;
+  --creme:#FFF6E9;  --encre:#2B2118; --gris:#7A6B5D;
+  --rayon:18px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color:var(--encre); background:var(--creme);
+  background-image: radial-gradient(#f3dcc0 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  min-height:100vh; font-size:16px; line-height:1.35;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px} /* évite le zoom auto d'iOS */
+
+/* ---------- En-tête ---------- */
+header{
+  position:sticky; top:0; z-index:20;
+  padding: calc(var(--safe-t) + 10px) 16px 10px;
+  background:var(--creme); border-bottom:2.5px solid var(--encre);
+  display:flex; align-items:center; gap:10px;
+}
+header .logo{width:40px;height:40px;flex:none}
+header h1{margin:0;font-size:24px;font-weight:900;letter-spacing:.5px;color:var(--tomate);
+  text-shadow:2px 2px 0 var(--encre)}
+header .sous-titre{font-size:12px;color:var(--gris);font-weight:700}
+header .deco{margin-left:auto;display:flex;gap:4px}
+header .deco svg{width:26px;height:26px}
+
+main{padding:14px 14px calc(96px + var(--safe-b)); max-width:640px; margin:0 auto}
+
+/* ---------- Barre d'onglets ---------- */
+nav.tabs{
+  position:fixed; left:0; right:0; bottom:0; z-index:30;
+  display:flex; background:#fff; border-top:2.5px solid var(--encre);
+  padding:6px 6px calc(6px + var(--safe-b));
+}
+nav.tabs button{
+  flex:1; border:0; background:none; padding:6px 2px; border-radius:14px;
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  font-size:11px; font-weight:800; color:var(--gris); position:relative;
+}
+nav.tabs button .ico{font-size:22px;line-height:1}
+nav.tabs button.actif{background:var(--orange-clair);color:var(--encre);outline:2px solid var(--encre)}
+nav.tabs .pastille{position:absolute;top:2px;right:18%;background:var(--tomate);color:#fff;
+  border:2px solid var(--encre);border-radius:10px;font-size:10px;padding:0 5px;min-width:18px}
+
+/* ---------- Composants ---------- */
+.carte{background:#fff;border:2.5px solid var(--encre);border-radius:var(--rayon);
+  box-shadow:3px 3px 0 var(--encre);padding:14px;margin-bottom:14px}
+h2{font-size:20px;font-weight:900;margin:6px 0 12px;display:flex;align-items:center;gap:8px}
+h3{font-size:17px;font-weight:900;margin:18px 0 8px}
+.petit{font-size:13px;color:var(--gris)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:2.5px solid var(--encre);border-radius:14px;background:#fff;
+  box-shadow:2px 2px 0 var(--encre);padding:10px 14px;font-weight:800;cursor:pointer;
+  transition:transform .06s;
+}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn.primaire{background:var(--tomate);color:#fff}
+.btn.vert{background:var(--vert);color:#fff}
+.btn.jaune{background:var(--orange)}
+.btn.plein{width:100%}
+.btn.mini{padding:5px 10px;font-size:14px;border-radius:11px}
+.btn:disabled{opacity:.45}
+.rangee{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.puces{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.puces::-webkit-scrollbar{display:none}
+.puce{flex:none;border:2px solid var(--encre);border-radius:999px;background:#fff;
+  padding:5px 11px;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer}
+.puce.on{background:var(--encre);color:#fff}
+.champ{width:100%;border:2.5px solid var(--encre);border-radius:12px;padding:10px 12px;background:#fff}
+label.lib{display:block;font-weight:800;font-size:14px;margin:10px 0 4px}
+.grille2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.badge{display:inline-block;border:2px solid var(--encre);border-radius:9px;padding:1px 7px;
+  font-size:12px;font-weight:800;background:#fff;white-space:nowrap}
+.badge.rouge{background:var(--tomate);color:#fff}
+.badge.orange{background:var(--orange)}
+.badge.vert{background:var(--vert-clair)}
+.vide{text-align:center;padding:26px 10px;color:var(--gris)}
+.vide svg{width:90px;height:90px;display:block;margin:0 auto 8px}
+
+/* ---------- Stock ---------- */
+.alerte{background:var(--tomate-clair);border:2.5px solid var(--encre);border-radius:14px;
+  padding:10px 12px;margin-bottom:12px;font-weight:800;box-shadow:2px 2px 0 var(--encre)}
+.produit{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:2px dashed #eadbc8;cursor:pointer}
+.produit:last-child{border-bottom:0}
+.produit .emo{font-size:26px;width:36px;text-align:center}
+.produit .nom{font-weight:800}
+.produit .info{flex:1;min-width:0}
+.fab{position:fixed;right:18px;bottom:calc(84px + var(--safe-b));z-index:25;width:60px;height:60px;
+  border-radius:50%;font-size:32px;padding:0;background:var(--tomate);color:#fff}
+
+/* ---------- Recettes ---------- */
+.recette{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.recette .emo{font-size:38px;width:54px;height:54px;flex:none;display:flex;align-items:center;justify-content:center;
+  background:var(--orange-clair);border:2.5px solid var(--encre);border-radius:16px}
+.recette .titre{font-weight:900;font-size:17px}
+.recette .meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.manque{font-size:13px;margin-top:6px;color:#9a3b25;font-weight:700}
+.utilise{font-size:13px;margin-top:4px;color:#1f7a49;font-weight:700}
+.section-niveau{font-size:18px;font-weight:900;margin:20px 0 10px;padding:6px 12px;border-radius:12px;
+  border:2.5px solid var(--encre);display:inline-block;box-shadow:2px 2px 0 var(--encre)}
+.niv-ok{background:var(--vert-clair)} .niv-presque{background:var(--orange-clair)} .niv-idee{background:var(--tomate-clair)}
+ol.etapes{padding-left:22px} ol.etapes li{margin-bottom:8px}
+ul.ingr{list-style:none;padding:0;margin:0}
+ul.ingr li{padding:6px 0;border-bottom:2px dashed #eadbc8;display:flex;gap:8px}
+table.nut{width:100%;border-collapse:collapse;font-size:14px}
+table.nut th,table.nut td{border-bottom:2px dashed #eadbc8;padding:6px 4px;text-align:right}
+table.nut th:first-child,table.nut td:first-child{text-align:left}
+table.nut td.nd{color:var(--gris);font-style:italic;font-size:12px}
+
+/* ---------- Courses ---------- */
+.article{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:2px dashed #eadbc8}
+.article:last-child{border-bottom:0}
+.article input[type=checkbox]{width:24px;height:24px;accent-color:var(--vert);flex:none}
+.article.coche .nom{text-decoration:line-through;color:var(--gris)}
+.article .nom{flex:1;font-weight:700}
+.croix{border:0;background:none;font-size:18px;color:var(--gris);padding:4px 8px;cursor:pointer}
+
+/* ---------- Fenêtres modales ---------- */
+.fond{position:fixed;inset:0;background:rgba(43,33,24,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.modale{background:var(--creme);width:100%;max-width:640px;max-height:92vh;overflow:auto;
+  border:2.5px solid var(--encre);border-bottom:0;border-radius:24px 24px 0 0;
+  padding:18px 16px calc(20px + var(--safe-b));animation:monte .18s ease-out}
+@keyframes monte{from{transform:translateY(40px);opacity:.3}to{transform:none;opacity:1}}
+.modale .entete{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.modale .entete h2{margin:0;flex:1}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + var(--safe-b));z-index:60;
+  background:var(--encre);color:#fff;padding:10px 16px;border-radius:14px;font-weight:800;font-size:14px;
+  max-width:90%;text-align:center;box-shadow:3px 3px 0 var(--tomate)}
+.install{background:var(--vert-clair)}
+.profil-ligne{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;
+  padding:10px 0;border-bottom:2px dashed #eadbc8}
+.profil-ligne:last-child{border-bottom:0}
+.stepper{display:inline-flex;align-items:center;gap:8px}
+.stepper b{min-width:22px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <span id="logo" class="logo"></span>
+  <div>
+    <h1>CHEEFME</h1>
+    <div class="sous-titre">Ton frigo a des idées</div>
+  </div>
+  <div class="deco" id="deco"></div>
+</header>
+
+<main id="vue"></main>
+
+<button class="btn fab" id="fab" aria-label="Ajouter un produit" hidden>+</button>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="stock"><span class="ico">🧺</span>Stock<span class="pastille" id="pastille-stock" hidden></span></button>
+  <button data-tab="idees"><span class="ico">🍳</span>Idées</button>
+  <button data-tab="courses"><span class="ico">🛒</span>Courses<span class="pastille" id="pastille-courses" hidden></span></button>
+  <button data-tab="reglages"><span class="ico">⚙️</span>Réglages</button>
+</nav>
+
+<div id="modale-zone"></div>
+
+<!-- Base de recettes intégrée (copie de recettes.json au moment de la publication).
+     L'appli recharge recettes.json en ligne à chaque ouverture pour avoir les nouveautés. -->
+<script id="base-recettes" type="application/json">/*RECETTES*/</script>
+
+<script>
+"use strict";
+/* =========================================================
+   CHEEFME - appli d'inventaire alimentaire
+   Tout est stocké localement (localStorage) sur le téléphone.
+   ========================================================= */
+
+const VERSION_APPLI = "1.0.0";
+const CLE_DONNEES = "cheefme_donnees_v1";   // inventaire, courses, réglages
+const CLE_RECETTES = "cheefme_recettes_v1"; // dernière base de recettes téléchargée
+
+/* ---------- Petits dessins (SVG maison, style cartoon) ---------- */
+const DESSINS = {
+  toque: `<svg viewBox="0 0 64 64"><path d="M17 41c-10-2-10-18 3-18 0-11 15-15 19-6 9-6 20 3 14 12 6 6 0 15-7 12z" fill="#fff" stroke="#2B2118" stroke-width="3.5" stroke-linejoin="round"/><rect x="17" y="40" width="30" height="13" rx="4" fill="#FF5A3C" stroke="#2B2118" stroke-width="3.5"/><path d="M26 40v-8M38 40v-8" stroke="#2B2118" stroke-width="3" stroke-linecap="round"/></svg>`,
+  poele: `<svg viewBox="0 0 64 64"><ellipse cx="27" cy="34" rx="20" ry="15" fill="#2B2118"/><ellipse cx="27" cy="32" rx="16" ry="11" fill="#FFB020" stroke="#2B2118" stroke-width="3"/><circle cx="27" cy="32" r="5" fill="#FFF0C9" stroke="#2B2118" stroke-width="2.5"/><path d="M46 28l14-6" stroke="#2B2118" stroke-width="6" stroke-linecap="round"/></svg>`,
+  carotte: `<svg viewBox="0 0 64 64"><path d="M38 22L14 54c-2 3 1 5 4 3l30-26z" fill="#FFB020" stroke="#2B2118" stroke-width="3.5" stroke-linejoin="round"/><path d="M40 24c2-8 8-12 14-12M42 26c6-4 12-4 16 0M40 22c-1-7 2-13 8-16" stroke="#2FB36B" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M26 42l4 3M21 48l3 2" stroke="#2B2118" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  fouet: `<svg viewBox="0 0 64 64"><path d="M32 6c-10 0-14 18-6 26h12c8-8 4-26-6-26z" fill="none" stroke="#2B2118" stroke-width="3"/><path d="M32 6v26M24 12c3 8 3 14 3 20M40 12c-3 8-3 14-3 20" stroke="#2B2118" stroke-width="2.5" fill="none"/><rect x="28" y="32" width="8" height="26" rx="4" fill="#FF5A3C" stroke="#2B2118" stroke-width="3"/></svg>`,
+  tomate: `<svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="20" fill="#FF5A3C" stroke="#2B2118" stroke-width="3.5"/><path d="M22 18c4 4 8 4 10 0 2 4 6 4 10 0-2 6-6 8-10 8s-8-2-10-8z" fill="#2FB36B" stroke="#2B2118" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="24" cy="32" rx="4" ry="6" fill="#fff" opacity=".6"/></svg>`
+};
+
+/* ---------- Listes de référence ---------- */
+const CATEGORIES = {
+  "fruits-legumes": "🥕 Fruits & légumes", "frais": "🥛 Frais", "viande-poisson": "🍗 Viande & poisson",
+  "epicerie": "🥫 Épicerie", "surgele": "🧊 Surgelé", "boissons": "🧃 Boissons", "autre": "📦 Autre"
+};
+const LIEUX = { frigo: "🧊 Frigo", congelateur: "❄️ Congélo", placard: "🗄️ Placard" };
+const UNITES = ["g", "kg", "ml", "cl", "L", "pièce", "paquet", "boîte", "pot", "botte"];
+const RAYONS = {
+  fruits_legumes: "🥕 Fruits & légumes", boucherie: "🥩 Boucherie", poissonnerie: "🐟 Poissonnerie",
+  cremerie: "🧀 Crèmerie", boulangerie: "🥖 Boulangerie", epicerie: "🥫 Épicerie",
+  surgeles: "🧊 Surgelés", boissons: "🧃 Boissons", autre: "🛒 Divers"
+};
+const RAYON_VERS_CATEGORIE = {
+  fruits_legumes: "fruits-legumes", boucherie: "viande-poisson", poissonnerie: "viande-poisson",
+  cremerie: "frais", boulangerie: "epicerie", epicerie: "epicerie", surgeles: "surgele", boissons: "boissons"
+};
+const EQUIPEMENTS = {
+  plaques: "🔥 Plaques", four: "♨️ Four", airfryer: "🌀 Airfryer", micro_ondes: "📡 Micro-ondes",
+  mixeur: "🥤 Mixeur", robot: "🤖 Robot cuiseur", autocuiseur: "🍲 Autocuiseur"
+};
+const OBJECTIFS = {
+  proteine: { libelle: "💪 Protéiné & copieux", coef: 1.3 },
+  equilibre: { libelle: "⚖️ Équilibré", coef: 1 },
+  leger: { libelle: "🥗 Léger", coef: 0.8 }
+};
+const NUTRIMENTS = [
+  ["kcal", "Énergie", "kcal"], ["proteines", "Protéines", "g"], ["glucides", "Glucides", "g"],
+  ["sucres", "dont sucres", "g"], ["lipides", "Lipides", "g"], ["fibres", "Fibres", "g"], ["sel", "Sel", "g"]
+];
+const TEMPS = [15, 20, 30, 45, 60, 90, 120, 999];
+
+/* ---------- Outils ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+/** Texte en minuscules sans accents ni ponctuation. */
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .replace(/[^a-z0-9]+/g, " ").trim();
+/** Comme norm(), et retire le pluriel simple ("tomates" -> "tomate"). */
+const normNom = s => norm(s).split(" ").map(m => m.length > 3 ? m.replace(/[sx]$/, "") : m).join(" ");
+/** Deux noms désignent-ils le même aliment ? ("Tomates cerises" ~ "tomate") */
+function memeAliment(a, b) {
+  const A = normNom(a), B = normNom(b);
+  if (!A || !B) return false;
+  if (A === B) return true;
+  return (" " + A + " ").includes(" " + B + " ") || (" " + B + " ").includes(" " + A + " ");
+}
+function aujourdhui() { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+function dateISO(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+/** Nombre de jours avant la date de péremption (négatif si dépassée, null si pas de date). */
+function joursRestants(date) {
+  if (!date) return null;
+  const d = new Date(date + "T00:00:00");
+  if (isNaN(d)) return null;
+  return Math.round((d - aujourdhui()) / 864e5);
+}
+function arrondir(q, unite) {
+  if (!isFinite(q)) return q;
+  const u = normUnite(unite);
+  if (u === "g" || u === "ml") return q >= 100 ? Math.round(q / 5) * 5 : Math.round(q);
+  if (u === "piece") return Math.max(0.5, Math.round(q * 2) / 2);
+  return Math.round(q * 100) / 100;
+}
+function fmtQte(q, unite) {
+  if (q === undefined || q === null || q === "" || !isFinite(q)) return "";
+  const v = arrondir(Number(q), unite);
+  const u = normUnite(unite) === "piece" ? (v > 1 ? "pièces" : "pièce") : unite;
+  return String(v).replace(".", ",") + " " + (u || "");
+}
+
+/* ---------- Unités et conversions ---------- */
+function normUnite(u) {
+  u = norm(u);
+  if (["piece", "pieces", "pce", "pc", "unite"].includes(u)) return "piece";
+  if (u === "litre" || u === "l") return "l";
+  return u;
+}
+/** Convertit une quantité en grammes (null si impossible : paquet, boîte…). */
+function versGrammes(q, unite, info) {
+  q = Number(q);
+  if (!isFinite(q)) return null;
+  const dens = (info && Number(info.densite)) || 1;
+  switch (normUnite(unite)) {
+    case "g": return q;
+    case "kg": return q * 1000;
+    case "ml": return q * dens;
+    case "cl": return q * 10 * dens;
+    case "l": return q * 1000 * dens;
+    case "piece": return info && info.g_par_piece ? q * info.g_par_piece : null;
+    default: return null;
+  }
+}
+/** Inverse de versGrammes. */
+function depuisGrammes(g, unite, info) {
+  const un = versGrammes(1, unite, info);
+  return un ? g / un : null;
+}
+
+/* =========================================================
+   DONNÉES UTILISATEUR (localStorage)
+   ========================================================= */
+function etatParDefaut() {
+  return {
+    version: 1,
+    profils: [{ id: "p1", nom: "Moi", emoji: "🧑‍🍳", objectif: "equilibre", coef: 1, actif: true }],
+    invites: 0,
+    reglages: {
+      tempsSemaine: 30, tempsWeekend: 60, mode: "semaine",
+      equipement: ["plaques", "four", "micro_ondes"],
+      regime: "omnivore", exclus: [], allergies: [], joursAlerte: 3
+    },
+    inventaire: [], courses: [], historique: [],
+    accueilVu: false, astuceInstallMasquee: false
+  };
+}
+let etat = chargerEtat();
+function chargerEtat() {
+  try {
+    const brut = JSON.parse(localStorage.getItem(CLE_DONNEES));
+    if (brut && brut.version) {
+      const def = etatParDefaut();
+      return { ...def, ...brut, reglages: { ...def.reglages, ...(brut.reglages || {}) } };
+    }
+  } catch (e) { console.warn("Données illisibles", e); }
+  return etatParDefaut();
+}
+function sauver() {
+  try { localStorage.setItem(CLE_DONNEES, JSON.stringify(etat)); }
+  catch (e) { toast("⚠️ Impossible d'enregistrer (mémoire pleine ?)"); }
+}
+
+/* =========================================================
+   BASE DE RECETTES (intégrée + mise à jour en ligne)
+   Format : voir FORMAT-recettes.md
+   ========================================================= */
+let BASE = { version: "0", ingredients: {}, recettes: [] };
+function baseValide(b) { return b && Array.isArray(b.recettes) && b.ingredients && typeof b.ingredients === "object"; }
+function chargerBase() {
+  let integree = null, locale = null;
+  try { integree = JSON.parse(document.getElementById("base-recettes").textContent); } catch (e) { }
+  try { locale = JSON.parse(localStorage.getItem(CLE_RECETTES)); } catch (e) { }
+  // On garde la plus récente des deux (comparaison des versions "AAAA-MM-JJ…")
+  const candidates = [integree, locale].filter(baseValide);
+  candidates.sort((a, b) => String(b.version).localeCompare(String(a.version)));
+  if (candidates[0]) BASE = candidates[0];
+}
+/** Télécharge recettes.json : appelé à l'ouverture et depuis les réglages. */
+async function majRecettes(manuel) {
+  try {
+    const rep = await fetch("recettes.json?t=" + Date.now(), { cache: "no-store" });
+    if (!rep.ok) throw new Error(rep.status);
+    const b = await rep.json();
+    if (!baseValide(b)) throw new Error("format");
+    if (String(b.version) !== String(BASE.version) || manuel) {
+      const nouveau = String(b.version) !== String(BASE.version);
+      BASE = b;
+      localStorage.setItem(CLE_RECETTES, JSON.stringify(b));
+      if (nouveau) toast("📚 Recettes mises à jour : " + b.recettes.length + " recettes");
+      else if (manuel) toast("✅ Tes recettes sont déjà à jour");
+      afficher();
+    }
+  } catch (e) {
+    if (manuel) toast("📴 Pas de connexion : je garde les recettes enregistrées");
+  }
+}
+const ING = idIng => BASE.ingredients[idIng] || null;
+const nomIng = ri => (ING(ri.id) && ING(ri.id).nom) || ri.nom || ri.id;
+const normEquip = e => String(e).replace(/-/g, "_");
+const tempsTotal = r => Number(r.temps_total) || (Number(r.temps_preparation) || 0) + (Number(r.temps_cuisson) || 0);
+
+/* =========================================================
+   LOGIQUE : stock disponible pour un ingrédient de recette
+   ========================================================= */
+/** Produits du stock qui correspondent à un ingrédient (les plus urgents d'abord). */
+function stockPour(idIng) {
+  const info = ING(idIng);
+  return etat.inventaire
+    .filter(p => p.ingId === idIng || (info && memeAliment(p.nom, info.nom)) || (!info && memeAliment(p.nom, idIng)))
+    .sort((a, b) => (joursRestants(a.peremption) ?? 9999) - (joursRestants(b.peremption) ?? 9999));
+}
+/** Nombre de portions à préparer = somme des coefficients des personnes à table + invités. */
+function portionsAServir() {
+  const p = etat.profils.filter(x => x.actif).reduce((s, x) => s + (Number(x.coef) || 1), 0) + (Number(etat.invites) || 0);
+  return p > 0 ? p : 1;
+}
+const echelle = r => portionsAServir() / (Number(r.portions) || 1);
+
+/** Vérifie si le stock couvre la quantité demandée. */
+function verifier(ri, ech) {
+  const info = ING(ri.id);
+  const besoin = Number(ri.quantite) * ech;
+  const produits = stockPour(ri.id);
+  if (!produits.length) return { ok: false, produits, besoin, manque: besoin };
+  if (!isFinite(besoin)) return { ok: true, produits, besoin, manque: 0 };
+  const besoinG = versGrammes(besoin, ri.unite, info);
+  if (besoinG === null) {
+    // Unité non convertible : on compare seulement les produits dans la même unité
+    const meme = produits.filter(p => normUnite(p.unite) === normUnite(ri.unite));
+    if (!meme.length) return { ok: true, produits, besoin, manque: 0 };
+    const total = meme.reduce((s, p) => s + Number(p.quantite || 0), 0);
+    return { ok: total >= besoin * 0.95, produits, besoin, manque: Math.max(0, besoin - total) };
+  }
+  let dispoG = 0, inconnu = false;
+  for (const p of produits) {
+    const g = versGrammes(p.quantite, p.unite, info);
+    if (g === null) inconnu = true; else dispoG += g;
+  }
+  if (inconnu) return { ok: true, produits, besoin, manque: 0 }; // ex. "1 paquet" : on suppose que ça suffit
+  const ok = dispoG >= besoinG * 0.95;
+  const manque = ok ? 0 : (depuisGrammes(besoinG - dispoG, ri.unite, info) ?? besoin);
+  return { ok, produits, besoin, manque };
+}
+
+/** Analyse complète d'une recette : manquants, produits utilisés, urgence. */
+function analyser(r) {
+  const ech = echelle(r), ja = etat.reglages.joursAlerte;
+  const manquants = [], utilises = new Map();
+  for (const ri of r.ingredients || []) {
+    if (ri.basique) continue;
+    const v = verifier(ri, ech);
+    v.produits.forEach(p => utilises.set(p.id, p));
+    if (!v.ok && !ri.optionnel) manquants.push({ ri, manque: v.manque });
+  }
+  let urgence = 0; const aPerimer = [];
+  for (const p of utilises.values()) {
+    const j = joursRestants(p.peremption);
+    if (j !== null && j <= ja) { urgence += (ja + 2 - Math.max(j, 0)) * 10; aPerimer.push(p); }
+  }
+  const niveau = manquants.length === 0 ? "ok" : manquants.length <= 3 ? "presque" : "idee";
+  return { r, manquants, utilises: [...utilises.values()], urgence, aPerimer, niveau };
+}
+
+/** La recette respecte-t-elle préférences, allergies, équipement et temps ? */
+function compatible(r) {
+  const g = etat.reglages;
+  const tmax = g.mode === "weekend" ? g.tempsWeekend : g.tempsSemaine;
+  if (tempsTotal(r) > tmax) return false;
+  if (!(r.equipement || []).every(e => g.equipement.includes(normEquip(e)))) return false;
+  const ingr = r.ingredients || [];
+  if (g.regime === "vegetarien" && !(r.tags || []).includes("vegetarien")) {
+    if (ingr.some(ri => ["boucherie", "poissonnerie"].includes((ING(ri.id) || {}).rayon))) return false;
+  }
+  // Exclusions et allergies : contrôle strict sur le nom de la recette et de chaque ingrédient
+  const interdits = [...g.exclus, ...g.allergies].map(normNom).filter(Boolean);
+  if (interdits.length) {
+    const texte = " " + normNom([r.nom, ...ingr.map(ri => nomIng(ri) + " " + ri.id)].join(" ")) + " ";
+    if (interdits.some(m => texte.includes(m))) return false;
+  }
+  return true;
+}
+
+/* ---------- Nutrition (estimations Ciqual, par portion standard) ---------- */
+function nutritionPortion(r) {
+  const np = r.nutrition_portion;
+  if (np && typeof np === "object") {
+    const res = {};
+    for (const [k] of NUTRIMENTS) { const v = np[k] ?? np[k + "_g"]; res[k] = typeof v === "number" ? v : null; }
+    return res;
+  }
+  // Sinon : calcul depuis les valeurs pour 100 g de chaque ingrédient
+  const res = {}; const portions = Number(r.portions) || 1;
+  for (const [k] of NUTRIMENTS) res[k] = 0;
+  for (const ri of r.ingredients || []) {
+    if (ri.optionnel) continue;
+    const info = ING(ri.id);
+    const g = versGrammes(ri.quantite, ri.unite, info);
+    for (const [k] of NUTRIMENTS) {
+      const v = info && info.nutrition_100g ? info.nutrition_100g[k] : null;
+      if (res[k] === null) continue;
+      if (g === null || typeof v !== "number") res[k] = null;
+      else res[k] += g * v / 100 / portions;
+    }
+  }
+  return res;
+}
+function fmtNut(v, coef, unite) {
+  if (typeof v !== "number") return null;
+  const x = v * coef;
+  return unite === "kcal" ? Math.round(x) + " kcal" : (Math.round(x * 10) / 10).toString().replace(".", ",") + " g";
+}
+
+/* =========================================================
+   AFFICHAGE
+   ========================================================= */
+let onglet = etat.accueilVu ? "idees" : "reglages";
+const filtres = { recherche: "", categorie: "", lieu: "", typeRecette: "" };
+
+function afficher() {
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("actif", b.dataset.tab === onglet));
+  $("#fab").hidden = onglet !== "stock";
+  const urg = etat.inventaire.filter(p => { const j = joursRestants(p.peremption); return j !== null && j <= etat.reglages.joursAlerte; }).length;
+  $("#pastille-stock").hidden = !urg; $("#pastille-stock").textContent = urg;
+  const nc = etat.courses.filter(c => !c.coche).length;
+  $("#pastille-courses").hidden = !nc; $("#pastille-courses").textContent = nc;
+  const vues = { stock: vueStock, idees: vueIdees, courses: vueCourses, reglages: vueReglages };
+  $("#vue").innerHTML = vues[onglet]();
+}
+function allerA(o) { onglet = o; afficher(); window.scrollTo(0, 0); }
+
+/* ---------- Astuce d'installation iPhone ---------- */
+function astuceInstall() {
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const installee = window.navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+  if (!ios || installee || etat.astuceInstallMasquee) return "";
+  return `<div class="carte install"><b>📲 Installe CHEEFME sur ton iPhone</b>
+    <div class="petit" style="color:var(--encre);margin-top:4px">Dans Safari, touche <b>Partager</b> (le carré avec la flèche ⬆️), puis <b>Sur l'écran d'accueil</b>.</div>
+    <button class="btn mini" style="margin-top:8px" data-action="masquer-astuce">OK, compris</button></div>`;
+}
+
+/* ================== ONGLET STOCK ================== */
+function badgePeremption(p) {
+  const j = joursRestants(p.peremption);
+  if (j === null) return "";
+  if (j < 0) return `<span class="badge rouge">Périmé</span>`;
+  if (j === 0) return `<span class="badge rouge">Aujourd'hui</span>`;
+  if (j <= etat.reglages.joursAlerte) return `<span class="badge orange">${j} j</span>`;
+  return `<span class="badge">${new Date(p.peremption + "T00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</span>`;
+}
+function vueStock() {
+  const ja = etat.reglages.joursAlerte;
+  const urgents = etat.inventaire.filter(p => { const j = joursRestants(p.peremption); return j !== null && j <= ja; });
+  const f = norm(filtres.recherche);
+  const liste = etat.inventaire
+    .filter(p => !f || norm(p.nom).includes(f))
+    .filter(p => !filtres.categorie || p.categorie === filtres.categorie)
+    .filter(p => !filtres.lieu || p.lieu === filtres.lieu)
+    .sort((a, b) => (joursRestants(a.peremption) ?? 9999) - (joursRestants(b.peremption) ?? 9999) || a.nom.localeCompare(b.nom));
+
+  let h = astuceInstall() + `<h2>🧺 Mon stock <span class="petit">(${etat.inventaire.length})</span></h2>`;
+  if (urgents.length) h += `<div class="alerte">⏰ ${urgents.length} produit${urgents.length > 1 ? "s" : ""} à utiliser vite : ${urgents.slice(0, 4).map(p => esc(p.nom)).join(", ")}${urgents.length > 4 ? "…" : ""}
+    <div style="margin-top:6px"><button class="btn mini jaune" data-action="aller" data-cible="idees">Voir les idées de plats</button></div></div>`;
+  h += `<input class="champ" type="search" placeholder="🔍 Rechercher un produit" value="${esc(filtres.recherche)}" data-input="recherche">
+    <div class="puces" style="margin-top:8px">${puce("lieu", "", "Partout")}${Object.entries(LIEUX).map(([k, v]) => puce("lieu", k, v)).join("")}</div>
+    <div class="puces">${puce("categorie", "", "Tout")}${Object.entries(CATEGORIES).map(([k, v]) => puce("categorie", k, v)).join("")}</div>`;
+  if (!etat.inventaire.length) {
+    return h + `<div class="carte vide">${DESSINS.poele}<b>Ton stock est vide</b><br>Ajoute tes produits avec le bouton <b>+</b>.<br><br>
+      <button class="btn jaune" data-action="exemple">✨ Remplir avec un exemple</button></div>`;
+  }
+  if (!liste.length) return h + `<div class="carte vide">Aucun produit ne correspond.</div>`;
+  h += `<div class="carte" style="padding:4px 12px">` + liste.map(p => `
+    <div class="produit" data-action="editer" data-id="${p.id}">
+      <div class="emo">${(CATEGORIES[p.categorie] || "📦").split(" ")[0]}</div>
+      <div class="info"><div class="nom">${esc(p.nom)}</div>
+        <div class="petit">${esc(fmtQte(p.quantite, p.unite))} · ${LIEUX[p.lieu] || ""}</div></div>
+      ${badgePeremption(p)}
+    </div>`).join("") + `</div>`;
+  return h;
+}
+function puce(filtre, valeur, libelle) {
+  return `<button class="puce ${filtres[filtre] === valeur ? "on" : ""}" data-action="filtre" data-filtre="${filtre}" data-valeur="${valeur}">${libelle}</button>`;
+}
+
+/** Formulaire d'ajout ou de modification d'un produit. */
+function ouvrirProduit(idProduit) {
+  const p = etat.inventaire.find(x => x.id === idProduit) ||
+    { id: null, nom: "", quantite: "", unite: "pièce", categorie: "frais", lieu: "frigo", peremption: "" };
+  const opts = (obj, val) => Object.entries(obj).map(([k, v]) => `<option value="${k}" ${k === val ? "selected" : ""}>${v}</option>`).join("");
+  const plusJ = n => dateISO(new Date(aujourdhui().getTime() + n * 864e5));
+  ouvrirModale(`
+    <div class="entete"><h2>${p.id ? "✏️ Modifier" : "➕ Ajouter un produit"}</h2><button class="croix" data-action="fermer">✕</button></div>
+    <label class="lib">Nom</label>
+    <input class="champ" id="f-nom" list="catalogue" value="${esc(p.nom)}" placeholder="ex. Blanc de poulet" autocomplete="off">
+    <datalist id="catalogue">${Object.values(BASE.ingredients).map(i => `<option value="${esc(i.nom)}">`).join("")}</datalist>
+    <div class="grille2">
+      <div><label class="lib">Quantité</label><input class="champ" id="f-qte" type="number" inputmode="decimal" min="0" step="any" value="${esc(p.quantite)}"></div>
+      <div><label class="lib">Unité</label><select class="champ" id="f-unite">${UNITES.map(u => `<option ${u === p.unite ? "selected" : ""}>${u}</option>`).join("")}</select></div>
+      <div><label class="lib">Catégorie</label><select class="champ" id="f-cat">${opts(CATEGORIES, p.categorie)}</select></div>
+      <div><label class="lib">Rangé où ?</label><select class="champ" id="f-lieu">${opts(LIEUX, p.lieu)}</select></div>
+    </div>
+    <label class="lib">À consommer avant le</label>
+    <input class="champ" id="f-date" type="date" value="${esc(p.peremption)}">
+    <div class="rangee" style="margin-top:8px">
+      ${[[2, "+2 j"], [5, "+5 j"], [7, "+1 sem"], [30, "+1 mois"]].map(([n, l]) => `<button class="puce" data-action="date-rapide" data-date="${plusJ(n)}">${l}</button>`).join("")}
+      <button class="puce" data-action="date-rapide" data-date="">Sans date</button>
+    </div>
+    <div class="rangee" style="margin-top:18px">
+      <button class="btn primaire" style="flex:1" data-action="sauver-produit" data-id="${p.id || ""}">💾 Enregistrer</button>
+      ${p.id ? `<button class="btn" data-action="supprimer-produit" data-id="${p.id}">🗑️</button>` : ""}
+    </div>`);
+  // Remplissage automatique depuis le catalogue quand le nom est reconnu
+  $("#f-nom").addEventListener("change", () => {
+    const info = Object.entries(BASE.ingredients).find(([, i]) => normNom(i.nom) === normNom($("#f-nom").value));
+    if (!info || p.id) return;
+    const [, i] = info;
+    $("#f-cat").value = RAYON_VERS_CATEGORIE[i.rayon] || "autre";
+    if (LIEUX[i.stockage]) $("#f-lieu").value = i.stockage;
+    $("#f-unite").value = normUnite(i.unite) === "piece" ? "pièce" : (i.unite || "g");
+  });
+  if (!p.id) setTimeout(() => $("#f-nom").focus(), 150);
+}
+function sauverProduit(idProduit) {
+  const nom = $("#f-nom").value.trim();
+  if (!nom) { toast("Donne un nom au produit 🙂"); return; }
+  const trouve = Object.entries(BASE.ingredients).find(([, i]) => normNom(i.nom) === normNom(nom));
+  const data = {
+    nom, ingId: trouve ? trouve[0] : null,
+    quantite: $("#f-qte").value === "" ? "" : Number($("#f-qte").value),
+    unite: $("#f-unite").value, categorie: $("#f-cat").value, lieu: $("#f-lieu").value, peremption: $("#f-date").value
+  };
+  if (idProduit) Object.assign(etat.inventaire.find(x => x.id === idProduit), data);
+  else etat.inventaire.push({ id: id(), ...data });
+  sauver(); fermerModale(); afficher(); toast(idProduit ? "✏️ Produit modifié" : "✅ " + nom + " ajouté");
+}
+/** Ajoute quelques produits du catalogue pour tester l'appli. */
+function remplirExemple() {
+  // On prend les 4 recettes compatibles les plus simples et on met leurs ingrédients en stock
+  const simples = BASE.recettes.filter(compatible)
+    .sort((a, b) => (a.ingredients || []).length - (b.ingredients || []).length).slice(0, 4);
+  const ajoutes = new Set();
+  simples.forEach(r => (r.ingredients || []).forEach(ri => {
+    const i = ING(ri.id);
+    if (ri.basique || !i || ajoutes.has(ri.id)) return;
+    ajoutes.add(ri.id);
+    const piece = normUnite(ri.unite) === "piece";
+    const n = ajoutes.size;
+    etat.inventaire.push({
+      id: id(), nom: i.nom, ingId: ri.id,
+      quantite: piece ? Math.max(4, Math.ceil(ri.quantite * 2)) : Math.max(250, Math.ceil(ri.quantite * 3 / 50) * 50),
+      unite: piece ? "pièce" : (normUnite(ri.unite) === "ml" ? "ml" : "g"),
+      categorie: RAYON_VERS_CATEGORIE[i.rayon] || "autre", lieu: LIEUX[i.stockage] ? i.stockage : "placard",
+      peremption: i.stockage === "placard" ? "" : dateISO(new Date(aujourdhui().getTime() + (1 + (n * 3) % 12) * 864e5))
+    });
+  }));
+  sauver(); afficher(); toast("✨ " + ajoutes.size + " produits d'exemple ajoutés");
+}
+
+/* ================== ONGLET IDÉES ================== */
+function carteRecette(a) {
+  const r = a.r;
+  const meta = [`<span class="badge">⏱️ ${tempsTotal(r)} min</span>`];
+  if (r.categorie && OBJECTIFS[r.categorie]) meta.push(`<span class="badge vert">${OBJECTIFS[r.categorie].libelle}</span>`);
+  const n = nutritionPortion(r);
+  if (typeof n.kcal === "number") meta.push(`<span class="badge">${Math.round(n.kcal)} kcal</span>`);
+  if (typeof n.proteines === "number") meta.push(`<span class="badge">💪 ${Math.round(n.proteines)} g prot.</span>`);
+  return `<div class="carte recette" data-action="recette" data-id="${esc(r.id)}">
+    <div class="emo">${esc(r.emoji || "🍽️")}</div>
+    <div style="flex:1;min-width:0"><div class="titre">${esc(r.nom)}</div><div class="meta">${meta.join("")}</div>
+    ${a.aPerimer.length ? `<div class="utilise">♻️ Utilise vite : ${a.aPerimer.map(p => esc(p.nom)).join(", ")}</div>` : ""}
+    ${a.manquants.length ? `<div class="manque">🛒 À acheter : ${a.manquants.map(m => esc(nomIng(m.ri))).join(", ")}</div>` : ""}
+    </div></div>`;
+}
+function vueIdees() {
+  const g = etat.reglages;
+  let h = astuceInstall() + `<h2>🍳 Idées de plats</h2>
+    <div class="carte"><b>À table :</b>
+      <div class="puces" style="margin-top:8px">${etat.profils.map(p => `<button class="puce ${p.actif ? "on" : ""}" data-action="basculer-profil" data-id="${p.id}">${esc(p.emoji)} ${esc(p.nom)}</button>`).join("")}</div>
+      <div class="rangee"><span class="stepper">Invités : <button class="btn mini" data-action="invites" data-delta="-1">−</button><b>${etat.invites}</b><button class="btn mini" data-action="invites" data-delta="1">+</button></span>
+      <span class="petit">= ${String(Math.round(portionsAServir() * 10) / 10).replace(".", ",")} portions</span></div>
+      <div class="puces" style="margin-top:10px">
+        <button class="puce ${g.mode === "semaine" ? "on" : ""}" data-action="mode" data-valeur="semaine">📅 Semaine (≤ ${libTemps(g.tempsSemaine)})</button>
+        <button class="puce ${g.mode === "weekend" ? "on" : ""}" data-action="mode" data-valeur="weekend">🌞 Week-end (≤ ${libTemps(g.tempsWeekend)})</button>
+      </div>
+      <div class="puces">${puce("typeRecette", "", "Tous les plats")}${Object.entries(OBJECTIFS).map(([k, v]) => puce("typeRecette", k, v.libelle)).join("")}</div>
+    </div>`;
+  if (!BASE.recettes.length) return h + `<div class="carte vide">${DESSINS.fouet}Les recettes arrivent bientôt.<br>Vérifie ta connexion puis rouvre l'appli.</div>`;
+
+  const objectifsATable = new Set(etat.profils.filter(p => p.actif).map(p => p.objectif));
+  const analyses = BASE.recettes
+    .filter(compatible)
+    .filter(r => !filtres.typeRecette || r.categorie === filtres.typeRecette)
+    .map(analyser);
+  const ok = analyses.filter(a => a.niveau === "ok").sort((a, b) => b.urgence - a.urgence || b.utilises.length - a.utilises.length);
+  const presque = analyses.filter(a => a.niveau === "presque").sort((a, b) => b.urgence - a.urgence || a.manquants.length - b.manquants.length);
+  // ⭐ : idées selon les préférences (objectifs des personnes à table) avec liste d'achats
+  const idees = analyses.filter(a => a.niveau === "idee")
+    .sort((a, b) => (objectifsATable.has(b.r.categorie) - objectifsATable.has(a.r.categorie)) || b.urgence - a.urgence || a.manquants.length - b.manquants.length)
+    .slice(0, 10);
+
+  if (!analyses.length) return h + `<div class="carte vide">Aucune recette ne correspond à tes réglages.<br>Essaie le mode week-end ou ajoute de l'équipement dans ⚙️ Réglages.</div>`;
+  h += `<div class="section-niveau niv-ok">✅ Tout de suite (${ok.length})</div>`;
+  h += ok.length ? ok.map(carteRecette).join("") : `<div class="petit" style="margin-bottom:10px">Rien de complet avec ton stock pour l'instant.${etat.inventaire.length ? "" : " Commence par remplir 🧺 Stock."}</div>`;
+  h += `<div class="section-niveau niv-presque">🟡 Avec 1 à 3 achats (${presque.length})</div>`;
+  h += presque.length ? presque.map(carteRecette).join("") : `<div class="petit" style="margin-bottom:10px">Aucune pour l'instant.</div>`;
+  h += `<div class="section-niveau niv-idee">⭐ Idées pour vous</div>` + idees.map(carteRecette).join("");
+  h += `<p class="petit">${esc(BASE.avertissement || "Valeurs nutritionnelles estimées à partir de la table Ciqual de l'ANSES.")}</p>`;
+  return h;
+}
+const libTemps = t => t >= 999 ? "∞" : t + " min";
+
+/** Fiche détaillée d'une recette. */
+function ouvrirRecette(idR) {
+  const r = BASE.recettes.find(x => String(x.id) === String(idR));
+  if (!r) return;
+  const a = analyser(r), ech = echelle(r);
+  const manq = new Set(a.manquants.map(m => m.ri));
+  const n = nutritionPortion(r);
+  const aTable = etat.profils.filter(p => p.actif);
+  const colonnes = aTable.length ? aTable : [{ nom: "Portion", emoji: "🍽️", coef: 1 }];
+  const tabNut = `<table class="nut"><tr><th>Par portion</th>${colonnes.map(p => `<th>${esc(p.emoji)} ${esc(p.nom)}<div class="petit">×${String(p.coef).replace(".", ",")}</div></th>`).join("")}</tr>
+    ${NUTRIMENTS.map(([k, lib, u]) => `<tr><td>${lib}</td>${colonnes.map(p => { const v = fmtNut(n[k], Number(p.coef) || 1, u); return v ? `<td>${v}</td>` : `<td class="nd">non disponible</td>`; }).join("")}</tr>`).join("")}
+  </table><p class="petit">⚠️ Estimations calculées à partir de la table Ciqual (ANSES). Elles varient selon les produits et la cuisson.</p>`;
+
+  ouvrirModale(`
+    <div class="entete"><span style="font-size:40px">${esc(r.emoji || "🍽️")}</span><h2>${esc(r.nom)}</h2><button class="croix" data-action="fermer">✕</button></div>
+    <div class="rangee">
+      <span class="badge">🔪 ${Number(r.temps_preparation) || 0} min</span><span class="badge">🔥 ${Number(r.temps_cuisson) || 0} min</span>
+      <span class="badge">🍽️ ${String(Math.round(portionsAServir() * 10) / 10).replace(".", ",")} portions</span>
+      ${(r.equipement || []).map(e => `<span class="badge">${EQUIPEMENTS[normEquip(e)] || esc(e)}</span>`).join("")}
+    </div>
+    <p class="petit">Quantités calculées pour ${aTable.map(p => esc(p.nom) + " (×" + String(p.coef).replace(".", ",") + ")").join(", ") || "1 personne"}${etat.invites ? " + " + etat.invites + " invité(s)" : ""}. Recette de base : ${r.portions} portion(s).</p>
+    <h3>🧺 Ingrédients</h3>
+    <ul class="ingr">${(r.ingredients || []).map(ri => {
+      const etatIng = ri.basique ? "🧂" : manq.has(ri) ? "❌" : ri.optionnel && !stockPour(ri.id).length ? "➖" : "✅";
+      return `<li><span>${etatIng}</span><span style="flex:1">${esc(nomIng(ri))}${ri.optionnel ? ` <span class="petit">(facultatif)</span>` : ""}</span><b>${esc(fmtQte(Number(ri.quantite) * ech, ri.unite))}</b></li>`;
+    }).join("")}</ul>
+    <p class="petit">✅ en stock · ❌ à acheter · 🧂 basique du placard</p>
+    <h3>👩‍🍳 Étapes</h3>
+    <ol class="etapes">${(r.etapes || []).map(e => `<li>${esc(e)}</li>`).join("")}</ol>
+    <h3>📊 Nutrition</h3>${tabNut}
+    <div style="display:grid;gap:10px;margin-top:16px">
+      ${a.manquants.length ? `<button class="btn jaune plein" data-action="ajouter-manquants" data-id="${esc(r.id)}">🛒 Ajouter les ${a.manquants.length} manquant(s) aux courses</button>` : ""}
+      <button class="btn vert plein" data-action="cuisine" data-id="${esc(r.id)}">👩‍🍳 J'ai cuisiné ce plat</button>
+    </div>`);
+}
+/** Ajoute les ingrédients manquants d'une recette à la liste de courses. */
+function ajouterManquants(idR) {
+  const r = BASE.recettes.find(x => String(x.id) === String(idR));
+  const a = analyser(r);
+  a.manquants.forEach(m => ajouterCourse({
+    nom: nomIng(m.ri), ingId: m.ri.id, quantite: !isFinite(m.manque) ? "" : normUnite(m.ri.unite) === "piece" ? Math.ceil(m.manque - 0.05) : arrondir(m.manque, m.ri.unite),
+    unite: normUnite(m.ri.unite) === "piece" ? "pièce" : m.ri.unite, rayon: (ING(m.ri.id) || {}).rayon || "autre"
+  }));
+  sauver(); fermerModale(); afficher(); toast("🛒 " + a.manquants.length + " article(s) ajouté(s) aux courses");
+}
+/** Déduit du stock les ingrédients utilisés (les plus urgents d'abord). */
+async function jaiCuisine(idR) {
+  const r = BASE.recettes.find(x => String(x.id) === String(idR));
+  if (!(await confirmer(`Retirer du stock les ingrédients de « ${esc(r.nom)} » ?`, "Oui, déduire"))) return;
+  const ech = echelle(r); let retires = 0;
+  for (const ri of r.ingredients || []) {
+    if (ri.basique) continue;
+    const info = ING(ri.id);
+    let reste = Number(ri.quantite) * ech;
+    if (!isFinite(reste)) continue;
+    let resteG = versGrammes(reste, ri.unite, info);
+    for (const p of stockPour(ri.id)) {
+      if (resteG !== null) {
+        const g = versGrammes(p.quantite, p.unite, info);
+        if (g === null) continue; // ex. "1 paquet" : on ne sait pas combien il en reste
+        const pris = Math.min(g, resteG);
+        const r = depuisGrammes(g - pris, p.unite, info);
+        p.quantite = normUnite(p.unite) === "piece" ? Math.round(r * 2) / 2 : Math.round(r * 100) / 100;
+        resteG -= pris; retires++;
+        if (resteG <= 0.001) break;
+      } else if (normUnite(p.unite) === normUnite(ri.unite)) {
+        const pris = Math.min(Number(p.quantite) || 0, reste);
+        p.quantite = Math.round((Number(p.quantite) - pris) * 100) / 100;
+        reste -= pris; retires++;
+        if (reste <= 0.001) break;
+      }
+    }
+  }
+  const avant = etat.inventaire.length;
+  etat.inventaire = etat.inventaire.filter(p => !(p.quantite !== "" && Number(p.quantite) <= 0.01));
+  etat.historique.push({ recette: r.id, date: dateISO(new Date()) });
+  sauver(); fermerModale(); afficher();
+  toast(`👩‍🍳 Bon appétit ! Stock mis à jour${avant - etat.inventaire.length ? " (" + (avant - etat.inventaire.length) + " produit(s) terminé(s))" : ""}`);
+}
+
+/* ================== ONGLET COURSES ================== */
+function ajouterCourse(c) {
+  const exist = etat.courses.find(x => !x.coche && (c.ingId ? x.ingId === c.ingId : normNom(x.nom) === normNom(c.nom)) && normUnite(x.unite) === normUnite(c.unite));
+  if (exist && isFinite(Number(exist.quantite)) && isFinite(Number(c.quantite)) && exist.quantite !== "" && c.quantite !== "")
+    exist.quantite = arrondir(Number(exist.quantite) + Number(c.quantite), c.unite);
+  else if (!exist) etat.courses.push({ id: id(), coche: false, ...c });
+}
+function vueCourses() {
+  let h = `<h2>🛒 Liste de courses</h2>
+    <div class="carte"><div class="rangee" style="flex-wrap:nowrap">
+      <input class="champ" id="c-nom" list="catalogue-c" placeholder="Ajouter un article…" autocomplete="off">
+      <button class="btn primaire" data-action="ajouter-article">+</button></div>
+      <datalist id="catalogue-c">${Object.values(BASE.ingredients).map(i => `<option value="${esc(i.nom)}">`).join("")}</datalist>
+    </div>`;
+  if (!etat.courses.length) return h + `<div class="carte vide">${DESSINS.carotte}Ta liste est vide.<br>Ajoute les manquants depuis une recette 🍳.</div>`;
+  const parRayon = {};
+  etat.courses.forEach(c => (parRayon[c.rayon in RAYONS ? c.rayon : "autre"] ||= []).push(c));
+  for (const rayon of Object.keys(RAYONS)) {
+    if (!parRayon[rayon]) continue;
+    h += `<h3>${RAYONS[rayon]}</h3><div class="carte" style="padding:4px 12px">` + parRayon[rayon].map(c => `
+      <div class="article ${c.coche ? "coche" : ""}">
+        <input type="checkbox" ${c.coche ? "checked" : ""} data-action="cocher" data-id="${c.id}">
+        <span class="nom" data-action="cocher" data-id="${c.id}">${esc(c.nom)}</span>
+        <span class="petit">${esc(fmtQte(c.quantite, c.unite))}</span>
+        <button class="croix" data-action="suppr-article" data-id="${c.id}">✕</button>
+      </div>`).join("") + `</div>`;
+  }
+  const nbCoches = etat.courses.filter(c => c.coche).length;
+  h += `<div style="display:grid;gap:10px;margin-top:6px">
+    <button class="btn vert plein" data-action="transferer" ${nbCoches ? "" : "disabled"}>📥 Ranger les ${nbCoches} article(s) cochés dans le stock</button>
+    <button class="btn plein" data-action="vider-coches" ${nbCoches ? "" : "disabled"}>🧹 Retirer les cochés sans les ranger</button></div>`;
+  return h;
+}
+function ajouterArticleManuel() {
+  const nom = $("#c-nom").value.trim();
+  if (!nom) return;
+  const t = Object.entries(BASE.ingredients).find(([, i]) => normNom(i.nom) === normNom(nom));
+  ajouterCourse({ nom: t ? t[1].nom : nom, ingId: t ? t[0] : null, quantite: "", unite: t ? (normUnite(t[1].unite) === "piece" ? "pièce" : t[1].unite) : "pièce", rayon: t ? t[1].rayon : "autre" });
+  sauver(); afficher(); setTimeout(() => $("#c-nom") && $("#c-nom").focus(), 50);
+}
+/** Range les articles cochés dans l'inventaire. */
+function transfererCoches() {
+  const coches = etat.courses.filter(c => c.coche);
+  coches.forEach(c => {
+    const info = ING(c.ingId);
+    etat.inventaire.push({
+      id: id(), nom: c.nom, ingId: c.ingId || null, quantite: c.quantite === "" ? 1 : c.quantite,
+      unite: c.quantite === "" && !c.unite ? "pièce" : (c.unite || "pièce"),
+      categorie: RAYON_VERS_CATEGORIE[c.rayon] || "autre",
+      lieu: info && LIEUX[info.stockage] ? info.stockage : (c.rayon === "surgeles" ? "congelateur" : ["cremerie", "boucherie", "poissonnerie"].includes(c.rayon) ? "frigo" : "placard"),
+      peremption: ""
+    });
+  });
+  etat.courses = etat.courses.filter(c => !c.coche);
+  sauver(); afficher(); toast("📥 " + coches.length + " article(s) rangé(s). Pense à ajouter les dates dans 🧺 Stock");
+}
+
+/* ================== ONGLET RÉGLAGES ================== */
+function vueReglages() {
+  const g = etat.reglages;
+  const selTemps = (champ, val) => `<select class="champ" data-reglage="${champ}">${TEMPS.map(t => `<option value="${t}" ${t === Number(val) ? "selected" : ""}>${t >= 999 ? "Pas de limite" : t + " min"}</option>`).join("")}</select>`;
+  let h = "";
+  if (!etat.accueilVu) h += `<div class="carte" style="background:var(--orange-clair)"><div style="display:flex;gap:10px;align-items:center"><span style="width:56px;flex:none">${DESSINS.toque}</span>
+    <div><b>Bienvenue dans CHEEFME !</b><div class="petit" style="color:var(--encre)">Règle les personnes du foyer, ton temps et ton équipement, puis remplis ton stock.</div></div></div>
+    <button class="btn primaire plein" style="margin-top:10px" data-action="fin-accueil">C'est parti 🚀</button></div>`;
+  h += `<h2>⚙️ Réglages</h2>
+  <div class="carte"><h3 style="margin-top:0">👥 Les personnes du foyer</h3>
+    <p class="petit">Chacun a son objectif : la taille de sa portion s'adapte (×1,3 pour un profil protéiné, ×0,8 pour un profil léger…).</p>
+    ${etat.profils.map(p => `<div class="profil-ligne">
+      <input class="champ" style="text-align:center;padding:8px 2px" value="${esc(p.emoji)}" data-profil="${p.id}" data-champ="emoji" maxlength="4">
+      <div style="display:grid;gap:6px">
+        <div class="rangee" style="flex-wrap:nowrap"><input class="champ" value="${esc(p.nom)}" data-profil="${p.id}" data-champ="nom" placeholder="Prénom">
+          ${etat.profils.length > 1 ? `<button class="croix" data-action="suppr-profil" data-id="${p.id}">🗑️</button>` : ""}</div>
+        <div class="grille2">
+          <select class="champ" data-profil="${p.id}" data-champ="objectif">${Object.entries(OBJECTIFS).map(([k, v]) => `<option value="${k}" ${k === p.objectif ? "selected" : ""}>${v.libelle}</option>`).join("")}</select>
+          <select class="champ" data-profil="${p.id}" data-champ="coef">${[0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6].map(c => `<option value="${c}" ${Number(p.coef) === c ? "selected" : ""}>Portion ×${String(c).replace(".", ",")}</option>`).join("")}</select>
+        </div></div></div>`).join("")}
+    <button class="btn mini" style="margin-top:10px" data-action="ajout-profil">➕ Ajouter une personne</button>
+  </div>
+  <div class="carte"><h3 style="margin-top:0">⏱️ Temps en cuisine (max)</h3>
+    <div class="grille2"><div><label class="lib">En semaine</label>${selTemps("tempsSemaine", g.tempsSemaine)}</div>
+    <div><label class="lib">Le week-end</label>${selTemps("tempsWeekend", g.tempsWeekend)}</div></div></div>
+  <div class="carte"><h3 style="margin-top:0">🍳 Mon équipement</h3>
+    <div class="rangee">${Object.entries(EQUIPEMENTS).map(([k, v]) => `<button class="puce ${g.equipement.includes(k) ? "on" : ""}" data-action="equip" data-valeur="${k}">${v}</button>`).join("")}</div></div>
+  <div class="carte"><h3 style="margin-top:0">🥦 Alimentation</h3>
+    <label class="lib">Régime</label>
+    <select class="champ" data-reglage="regime"><option value="omnivore" ${g.regime === "omnivore" ? "selected" : ""}>🍖 Je mange de tout</option><option value="vegetarien" ${g.regime === "vegetarien" ? "selected" : ""}>🥕 Végétarien</option></select>
+    <label class="lib">Allergies / intolérances <span class="petit">(séparées par des virgules)</span></label>
+    <input class="champ" data-liste="allergies" value="${esc(g.allergies.join(", "))}" placeholder="ex. arachide, lactose">
+    <label class="lib">Aliments que je ne veux pas</label>
+    <input class="champ" data-liste="exclus" value="${esc(g.exclus.join(", "))}" placeholder="ex. porc, champignon">
+    <p class="petit">Toute recette contenant ces mots est retirée des suggestions.</p></div>
+  <div class="carte"><h3 style="margin-top:0">⏰ Alerte péremption</h3>
+    <select class="champ" data-reglage="joursAlerte">${[1, 2, 3, 4, 5, 7].map(j => `<option value="${j}" ${j === Number(g.joursAlerte) ? "selected" : ""}>Prévenir ${j} jour${j > 1 ? "s" : ""} avant</option>`).join("")}</select></div>
+  <div class="carte"><h3 style="margin-top:0">💾 Mes données</h3>
+    <p class="petit">Tout est enregistré sur ce téléphone. Fais une sauvegarde de temps en temps, ou pour copier ton stock sur un autre téléphone.</p>
+    <div class="rangee"><button class="btn" data-action="exporter">📤 Exporter</button>
+    <label class="btn">📥 Importer<input type="file" accept="application/json,.json" id="import" hidden></label></div></div>
+  <div class="carte"><h3 style="margin-top:0">📚 Recettes</h3>
+    <p class="petit">${BASE.recettes.length} recettes · version ${esc(BASE.version)}. Elles se mettent à jour toutes seules à chaque ouverture avec internet.</p>
+    <button class="btn" data-action="maj-recettes">🔄 Vérifier maintenant</button></div>
+  <p class="petit" style="text-align:center">CHEEFME v${VERSION_APPLI} · <button class="croix" style="font-size:13px;text-decoration:underline" data-action="reinitialiser">Tout effacer</button></p>`;
+  return h;
+}
+function exporter() {
+  const json = JSON.stringify({ appli: "CHEEFME", exporte: new Date().toISOString(), donnees: etat }, null, 2);
+  const nom = "cheefme-sauvegarde-" + dateISO(new Date()) + ".json";
+  const fichier = new File([json], nom, { type: "application/json" });
+  // Sur iPhone, le menu de partage permet d'enregistrer dans Fichiers ou d'envoyer par message
+  if (navigator.canShare && navigator.canShare({ files: [fichier] })) {
+    navigator.share({ files: [fichier], title: "Sauvegarde CHEEFME" }).catch(() => { });
+    return;
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(fichier); a.download = nom; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+async function importer(fichier) {
+  try {
+    const obj = JSON.parse(await fichier.text());
+    const d = obj.donnees || obj;
+    if (!d || !Array.isArray(d.inventaire) || !d.reglages) throw new Error("format");
+    if (!(await confirmer(`Remplacer tes données par cette sauvegarde (${d.inventaire.length} produits) ?`, "Oui, importer"))) return;
+    localStorage.setItem(CLE_DONNEES, JSON.stringify(d));
+    etat = chargerEtat(); sauver(); afficher(); toast("✅ Sauvegarde importée");
+  } catch (e) { toast("❌ Ce fichier n'est pas une sauvegarde CHEEFME"); }
+}
+
+/* =========================================================
+   MODALES, CONFIRMATIONS, TOASTS
+   ========================================================= */
+function ouvrirModale(html) {
+  $("#modale-zone").innerHTML = `<div class="fond" data-action="fond"><div class="modale">${html}</div></div>`;
+  document.body.style.overflow = "hidden";
+}
+function fermerModale() { $("#modale-zone").innerHTML = ""; document.body.style.overflow = ""; }
+let resoudreConfirmation = null;
+/** Remplace confirm() (bloquant et moche sur iPhone). */
+function confirmer(message, ok) {
+  return new Promise(res => {
+    const precedent = $("#modale-zone").innerHTML;
+    resoudreConfirmation = v => { resoudreConfirmation = null; if (precedent && !v) $("#modale-zone").innerHTML = precedent; else fermerModale(); res(v); };
+    ouvrirModale(`<h2>🤔 Confirmer</h2><p>${message}</p><div class="rangee">
+      <button class="btn primaire" style="flex:1" data-action="confirmer-oui">${ok}</button>
+      <button class="btn" style="flex:1" data-action="confirmer-non">Annuler</button></div>`);
+  });
+}
+let minuteurToast;
+function toast(msg) {
+  document.querySelectorAll(".toast").forEach(t => t.remove());
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+  document.body.appendChild(t); clearTimeout(minuteurToast);
+  minuteurToast = setTimeout(() => t.remove(), 2800);
+}
+
+/* =========================================================
+   ÉVÉNEMENTS (un seul écouteur délégué)
+   ========================================================= */
+document.addEventListener("click", async e => {
+  const tab = e.target.closest("#tabs button");
+  if (tab) return allerA(tab.dataset.tab);
+  const el = e.target.closest("[data-action]");
+  if (!el) return;
+  const act = el.dataset.action, idEl = el.dataset.id;
+  if (act === "fond" && e.target !== el) return; // clic à l'intérieur de la modale
+  switch (act) {
+    case "fond": case "fermer": if (resoudreConfirmation) resoudreConfirmation(false); else fermerModale(); break;
+    case "confirmer-oui": resoudreConfirmation && resoudreConfirmation(true); break;
+    case "confirmer-non": resoudreConfirmation && resoudreConfirmation(false); break;
+    case "aller": allerA(el.dataset.cible); break;
+    case "masquer-astuce": etat.astuceInstallMasquee = true; sauver(); afficher(); break;
+    case "filtre": filtres[el.dataset.filtre] = el.dataset.valeur; afficher(); break;
+    case "editer": ouvrirProduit(idEl); break;
+    case "date-rapide": $("#f-date").value = el.dataset.date; break;
+    case "sauver-produit": sauverProduit(idEl); break;
+    case "supprimer-produit":
+      if (await confirmer("Supprimer ce produit du stock ?", "Supprimer")) {
+        etat.inventaire = etat.inventaire.filter(p => p.id !== idEl); sauver(); afficher(); toast("🗑️ Produit supprimé");
+      } break;
+    case "exemple": remplirExemple(); break;
+    case "basculer-profil": { const p = etat.profils.find(x => x.id === idEl); p.actif = !p.actif; sauver(); afficher(); break; }
+    case "invites": etat.invites = Math.max(0, Math.min(12, etat.invites + Number(el.dataset.delta))); sauver(); afficher(); break;
+    case "mode": etat.reglages.mode = el.dataset.valeur; sauver(); afficher(); break;
+    case "recette": ouvrirRecette(idEl); break;
+    case "ajouter-manquants": ajouterManquants(idEl); break;
+    case "cuisine": jaiCuisine(idEl); break;
+    case "ajouter-article": ajouterArticleManuel(); break;
+    case "cocher": { if (e.target.tagName === "INPUT" || el.tagName !== "INPUT") { const c = etat.courses.find(x => x.id === idEl); c.coche = !c.coche; sauver(); afficher(); } break; }
+    case "suppr-article": etat.courses = etat.courses.filter(c => c.id !== idEl); sauver(); afficher(); break;
+    case "transferer": transfererCoches(); break;
+    case "vider-coches": etat.courses = etat.courses.filter(c => !c.coche); sauver(); afficher(); break;
+    case "fin-accueil": etat.accueilVu = true; sauver(); allerA("stock"); break;
+    case "ajout-profil": etat.profils.push({ id: id(), nom: "", emoji: "🙂", objectif: "equilibre", coef: 1, actif: true }); sauver(); afficher(); break;
+    case "suppr-profil":
+      if (await confirmer("Retirer cette personne ?", "Retirer")) { etat.profils = etat.profils.filter(p => p.id !== idEl); sauver(); afficher(); } break;
+    case "equip": { const l = etat.reglages.equipement, v = el.dataset.valeur; etat.reglages.equipement = l.includes(v) ? l.filter(x => x !== v) : [...l, v]; sauver(); afficher(); break; }
+    case "exporter": exporter(); break;
+    case "maj-recettes": majRecettes(true); break;
+    case "reinitialiser":
+      if (await confirmer("Effacer <b>tout</b> ton stock, tes courses et tes réglages sur ce téléphone ?", "Tout effacer")) {
+        localStorage.removeItem(CLE_DONNEES); etat = etatParDefaut(); sauver(); allerA("reglages");
+      } break;
+  }
+});
+// Saisies (recherche, réglages, profils)
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el.dataset.input === "recherche") {
+    filtres.recherche = el.value;
+    const pos = el.selectionStart; afficher();
+    const n = document.querySelector('[data-input="recherche"]'); n.focus(); n.setSelectionRange(pos, pos);
+  }
+});
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset.reglage) {
+    const v = el.value; etat.reglages[el.dataset.reglage] = isNaN(Number(v)) ? v : Number(v); sauver(); afficher();
+  } else if (el.dataset.liste) {
+    etat.reglages[el.dataset.liste] = el.value.split(",").map(s => s.trim()).filter(Boolean); sauver(); toast("✅ Enregistré");
+  } else if (el.dataset.profil) {
+    const p = etat.profils.find(x => x.id === el.dataset.profil), ch = el.dataset.champ;
+    p[ch] = ch === "coef" ? Number(el.value) : el.value.trim();
+    if (ch === "objectif") p.coef = OBJECTIFS[el.value].coef; // portion conseillée selon l'objectif
+    sauver(); afficher();
+  } else if (el.id === "import" && el.files[0]) importer(el.files[0]);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.id === "c-nom") ajouterArticleManuel();
+});
+
+/* =========================================================
+   DÉMARRAGE
+   ========================================================= */
+$("#logo").innerHTML = DESSINS.toque;
+$("#deco").innerHTML = DESSINS.tomate + DESSINS.carotte + DESSINS.fouet;
+$("#fab").addEventListener("click", () => ouvrirProduit(null));
+chargerBase();
+afficher();
+majRecettes(false); // nouvelles recettes si internet
+// Demande au navigateur de ne pas effacer les données
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
+// Mode hors ligne + installation
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js").catch(e => console.warn("Service worker", e));
+}
+</script>
+</body>
+</html>
