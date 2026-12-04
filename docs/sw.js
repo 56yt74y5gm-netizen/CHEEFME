@@ -1,7 +1,7 @@
 /* CHEEFME - service worker : fonctionnement hors ligne.
    Stratégie "réseau d'abord" : avec internet on récupère toujours la dernière
    version (appli + recettes) ; sans internet on sert la copie en cache. */
-const CACHE = "cheefme-202612042252";
+const CACHE = "cheefme-202612042258";
 const FICHIERS = ["./", "./index.html", "./manifest.webmanifest", "./recettes.json",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   "./fonts/baloo2.woff2", "./fonts/nunito.woff2"];

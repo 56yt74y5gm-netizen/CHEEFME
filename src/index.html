@@ -358,6 +358,53 @@ const DESSINS = {
    Sans ligne, un dessin est choisi d'après le nom (FAMILLES_PLATS).
    ========================================================= */
 const INGR = {
+  marron: `<path d="M-5 2c-1-6 4-8 5-8s6 2 5 8c-1 3-9 3-10 0z" fill="#8A4B2A"/><path d="M-3 0c1-3 3-4 4-4" stroke="#B06A3E" stroke-width="1.2" fill="none"/>`,
+  volaille: `<path d="M12-4l9-6M12 4l9 6" stroke="#C8642F" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="-11" r="2.6" fill="#F5EDE4"/><circle cx="22" cy="11" r="2.6" fill="#F5EDE4"/><ellipse rx="17" ry="11" fill="#D98A3E"/><ellipse cx="-3" cy="-4" rx="9" ry="4.5" fill="#E8A65A"/><path d="M-10 4c6 3 14 3 20 0" stroke="#C0702E" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+  roti: `<ellipse rx="9" ry="6" fill="#8A3E2A"/><ellipse rx="7" ry="4.3" fill="#D9707A"/><ellipse rx="3.5" ry="2" fill="#E8949A"/>`,
+  gigot: `<ellipse rx="9" ry="6" fill="#7A3E2A"/><ellipse rx="7.2" ry="4.4" fill="#C7756A"/><ellipse rx="3" ry="1.6" fill="#D99088"/>`,
+  "saint-jacques": `<ellipse rx="6" ry="4.5" fill="#F7EBD8"/><ellipse cy="-1" rx="5" ry="3" fill="#E9B470"/><ellipse cy="-1.5" rx="3" ry="1.5" fill="#F3CD8E"/>`,
+  magret: `<g transform="rotate(-10)"><rect x="-6" y="-4" width="12" height="8" rx="1.5" fill="#C25A5A"/><path d="M-6-3.2h12" stroke="#F5D6A8" stroke-width="2.4"/></g>`,
+  olive: `<ellipse rx="2.6" ry="2" fill="#3A2A20"/><circle cx="-.8" cy="-.6" r=".6" fill="#7A6352"/>`,
+  aubergine: `<circle r="5" fill="#5B2A5E"/><circle r="4" fill="#F2E6C9"/><circle r="1" fill="#D9C79A"/>`,
+  radis: `<circle r="3.6" fill="#E0457B"/><circle r="2.2" fill="#FFFDF8"/>`,
+  basilic: `<path d="M-5 2c0-5 5-7 9-5-1 5-5 7-9 5z" fill="#2E8B3A"/><path d="M-4 1l6-4" stroke="#5DB04A" stroke-width=".9"/>`,
+  fraise: `<path d="M0 6c-5-2-7-7-5-10 2-2 8-2 10 0 2 3 0 8-5 10z" fill="#E0322A"/><path d="M-4-4l4 2 4-2-4-2z" fill="#4CAF50"/><circle cx="-2" r=".6" fill="#FFE07A"/><circle cx="2" cy="1" r=".6" fill="#FFE07A"/><circle cy="3" r=".6" fill="#FFE07A"/>`,
+  noix: `<path d="M-5 0c0-4 4-6 5-3 1-3 5-1 5 3s-4 5-5 2c-1 3-5 2-5-2z" fill="#B07A45"/><path d="M0-3v5" stroke="#8A5A2E" stroke-width="1"/>`,
+  datte: `<ellipse rx="5" ry="2.6" fill="#7A3E1E" transform="rotate(-20)"/>`,
+  asperge: `<path d="M-14 3l24-6" stroke="#6DAA42" stroke-width="4" stroke-linecap="round"/><path d="M9-3.5l5-1.2" stroke="#3E7A27" stroke-width="5" stroke-linecap="round"/>`,
+  endive: `<rect x="-11" y="-5" width="22" height="10" rx="5" fill="#F4A6A6"/><path d="M-6-5v10M0-5v10M6-5v10" stroke="#FBD3D3" stroke-width="1.5"/><path d="M-9-3c5-3 13-3 18 0" stroke="#FFE7A3" stroke-width="2.4" stroke-linecap="round" fill="none"/>`,
+  saucisse: `<circle r="4.5" fill="#B5473A"/><circle r="3.3" fill="#E79A88"/><circle cx="-1" cy="-.5" r=".7" fill="#fff" opacity=".7"/>`,
+  "chou-fleur": `<circle cx="-3" r="3.4" fill="#FFF8E8"/><circle cx="3" r="3.4" fill="#FFF1D6"/><circle cy="-3" r="3.4" fill="#FFFBF2"/>`,
+  navet: `<circle r="4.5" fill="#F6EEF5"/><path d="M-4.3-1a4.5 4.5 0 0 1 8.6 0z" fill="#C88AC0"/>`,
+  flageolet: `<ellipse cx="-2.5" rx="2.6" ry="1.7" fill="#B9D58A"/><ellipse cx="2.5" cy="1.5" rx="2.6" ry="1.7" fill="#C9E09A"/>`,
+  crouton: `<rect x="-3" y="-3" width="6" height="6" rx="1.2" fill="#E2A85A"/><rect x="-2" y="-2" width="3" height="2" rx=".6" fill="#F3CD8E"/>`,
+  "oeuf-dur": `<ellipse rx="5.5" ry="4.2" fill="#fff"/><circle r="2.6" fill="#FFC93D"/>`,
+  "oeuf-mimosa": `<ellipse rx="6" ry="4.5" fill="#fff"/><circle cx="-1" cy="-1" r="1.3" fill="#FFD95A"/><circle cx="1.5" cy="-.5" r="1.3" fill="#FFC93D"/><circle cy="1.2" r="1.3" fill="#FFD95A"/><circle cx="-2.6" cy="1" r=".8" fill="#4CAF50"/>`,
+  falafel: `<circle r="5" fill="#8A6A2E"/><circle cx="-1.5" cy="-1.5" r="1.4" fill="#4E7A2A"/><circle cx="1.5" cy="1" r="1" fill="#B08A4A"/>`,
+  reblochon: `<path d="M-7 3l7-8 7 8z" fill="#FFE9A8"/><path d="M-7 3h14" stroke="#E5B85A" stroke-width="2"/>`,
+  "boeuf-cube": `<rect x="-4" y="-3.5" width="8" height="7" rx="2" fill="#6E2E1E"/><rect x="-3" y="-2.5" width="4" height="2" rx="1" fill="#8E4A30"/>`,
+  cote: `<path d="M6-3l8-3" stroke="#F5EDE4" stroke-width="3" stroke-linecap="round"/><path d="M-10 0c0-7 12-9 16-4 4 4 2 10-6 10-6 0-10-2-10-6z" fill="#E2A070"/><path d="M-6-2l10 2M-6 2l10 2" stroke="#B4703F" stroke-width="1.6" opacity=".7"/>`,
+  pane: `<path d="M-10 0c0-6 7-8 12-6 5 2 9 3 8 7-1 5-12 6-15 4-3-1-5-2-5-5z" fill="#E0A247"/><circle cx="-4" cy="-1" r=".9" fill="#B97A2E"/><circle cx="2" cy="1" r=".9" fill="#B97A2E"/><circle cx="5" cy="-2" r=".9" fill="#B97A2E"/>`,
+  "frite-pdt": `<rect x="-1.6" y="-6" width="3.2" height="12" rx="1" fill="#F7C548" transform="rotate(20)"/>`,
+  crepe: `<path d="M-12 6l12-16 12 16z" fill="#F2C57E"/><path d="M-12 6h24" stroke="#D99A4E" stroke-width="2"/><circle cx="-2" r="1.2" fill="#D99A4E"/><circle cx="3" cy="2" r="1" fill="#D99A4E"/>`,
+  "galette-sarrasin": `<rect x="-14" y="-12" width="28" height="24" rx="3" fill="#9A6A3A"/><rect x="-10" y="-8" width="20" height="16" fill="#F4A6A6"/><path d="M-10-4h20M-10 3h20" stroke="#FFC93D" stroke-width="2.5"/><path d="M-5 0c0-4 3-5 5-4 3-1 5 1 5 4s-5 5-10 0z" fill="#fff"/><circle r="2.6" fill="#FFB020"/>`,
+  "toast-saumon": `<rect x="-8" y="-5" width="16" height="10" rx="2" fill="#E9C68A"/><path d="M-7-3c4-2 10-2 14 0v4c-4 2-10 2-14 0z" fill="#FF9F7A"/><path d="M-4-2v4M0-3v5M4-2v4" stroke="#FFC2A8" stroke-width="1"/><circle cx="5" cy="-3" r="1.2" fill="#4CAF50"/>`,
+  "saumon-fume": `<path d="M-7 0c3-5 11-5 14 0-3 4-11 4-14 0z" fill="#FF9F7A"/><path d="M-3-2v4M1-3v5" stroke="#FFC2A8" stroke-width="1"/>`,
+  "pain-perdu": `<path d="M-9-6c0-5 18-5 18 0v12h-18z" fill="#C8762A"/><path d="M-7-5c0-3 14-3 14 0v9h-14z" fill="#F2B95A"/><circle cx="-2" r="1" fill="#fff" opacity=".8"/><circle cx="3" cy="2" r="1" fill="#fff" opacity=".8"/>`,
+  croque: `<rect x="-11" y="-8" width="22" height="16" rx="3" fill="#E2A85A"/><path d="M-11 0h22" stroke="#F4A6A6" stroke-width="3"/><path d="M-10-7c4 3 8-2 12 1s6-1 8 1" stroke="#FFC93D" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  "patate-farcie": `<ellipse rx="15" ry="8" fill="#B8551E"/><ellipse rx="12" ry="5.5" fill="#F28C28"/><circle cx="-5" cy="-1" r="1.8" fill="#8E2A2A"/><circle cy="1.5" r="1.8" fill="#8E2A2A"/><circle cx="5" cy="-1" r="1.6" fill="#FFD23F"/><path d="M-3-2c2-2 6-2 8 0" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`,
+  fondant: `<path d="M-12-2c0-5 24-5 24 0v8c0 4-24 4-24 0z" fill="#5A3018"/><ellipse cy="-2" rx="12" ry="3.5" fill="#7A4428"/><path d="M-4-3c2 2 6 2 8 0" stroke="#3A1E10" stroke-width="1.6" fill="none"/>`,
+  truffe: `<circle r="4.5" fill="#4A2814"/><circle cx="-1" cy="-1.5" r=".7" fill="#8A5A3A"/><circle cx="1.5" cy=".5" r=".7" fill="#8A5A3A"/>`,
+  energy: `<circle r="5" fill="#9A6234"/><circle cx="-1.6" cy="-1.4" r="1" fill="#E8D2A6"/><circle cx="1.5" cy="1.2" r=".9" fill="#3A1E10"/><circle cx="1.8" cy="-1.8" r=".7" fill="#E8D2A6"/>`,
+  brochette: `<path d="M-17 5l34-9" stroke="#C99A5B" stroke-width="1.6"/><rect x="-14" y="-1" width="6" height="6" rx="1.5" fill="#E3A04F"/><rect x="-7" y="-3" width="5" height="5" rx="1" fill="#E0482A"/><circle cx="2" cy="-1" r="3" fill="#E5F2C8" stroke="#4E9A3A" stroke-width="1.4"/><rect x="7" y="-6" width="6" height="6" rx="1.5" fill="#E3A04F"/>`,
+  "poireau-long": `<rect x="-14" y="-3" width="28" height="6" rx="3" fill="#E3ECC0"/><rect x="6" y="-3" width="8" height="6" rx="3" fill="#9CCB5A"/><path d="M-12 0h16" stroke="#CFE0A2" stroke-width="1.2"/>`,
+  couronne: `<path d="M-7 4l-1-8 4 3 4-6 4 6 4-3-1 8z" fill="#FFC93D"/><circle cy="-7" r="1.2" fill="#E0482A"/>`,
+  "baton-carotte": `<rect x="-1.6" y="-7" width="3.2" height="14" rx="1.5" fill="#FF9A3C" transform="rotate(25)"/>`,
+  "baton-concombre": `<g transform="rotate(-20)"><rect x="-1.8" y="-7" width="3.6" height="14" rx="1.5" fill="#B9DE8F"/><rect x="-1.8" y="-7" width="1.2" height="14" fill="#5E9E2F"/></g>`,
+  "pomme-tranche": `<path d="M-6 2a6 5 0 0 1 12 0z" fill="#F7D394"/><path d="M-6 2a6 5 0 0 1 12 0" fill="none" stroke="#E0482A" stroke-width="1.6"/>`,
+  sucre: `<circle cx="-2" cy="-1" r=".8" fill="#fff"/><circle cx="2" r=".8" fill="#fff"/><circle cy="2" r=".8" fill="#fff"/><circle cx="3" cy="-2" r=".7" fill="#fff"/>`,
+  houx: `<path d="M-6 0c2-3 4-3 6 0 2-3 4-3 6 0-2 3-4 3-6 0-2 3-4 3-6 0z" fill="#2E8B3A"/><circle cy="-2" r="1.6" fill="#E0322A"/><circle cx="2" cy="-1" r="1.4" fill="#E0322A"/>`,
+  paille: `<path d="M4-14l-6 16" stroke="#E0482A" stroke-width="3" stroke-linecap="round"/>`,
   poulet: `<path d="M-7-3c2-4 10-4 13 0 2 4-1 8-6 8-5 0-9-3-7-8z" fill="#E3A04F"/><path d="M-3-2c2-1 5-1 6 1" stroke="#F6C27A" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
   tandoori: `<path d="M-7-3c2-4 10-4 13 0 2 4-1 8-6 8-5 0-9-3-7-8z" fill="#D9542B"/><path d="M-3-2c2-1 5-1 6 1" stroke="#F08A5A" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
   cuisse: `<path d="M-8 2c-2-8 6-12 12-7 4 4 1 10-4 11-4 1-7-1-8-4z" fill="#C8642F"/><path d="M-4-3c2-2 5-2 7 0" stroke="#E08A4F" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M3 3l7 4" stroke="#F5EDE4" stroke-width="3.5" stroke-linecap="round"/><circle cx="11" cy="6" r="2.2" fill="#F5EDE4"/><circle cx="10" cy="9" r="2.2" fill="#F5EDE4"/>`,
@@ -434,7 +481,8 @@ function texture(t, cx, cy, rx, ry) {
     grains: `<circle r=".9" fill="#D9BE86"/>`,
     puree: `<path d="M-5 1c2-2 6-2 8 0" stroke="#E5B34F" stroke-width="1.4" fill="none" stroke-linecap="round"/>`,
     gratine: `<circle r="1.8" fill="#C8762A" opacity=".75"/>`,
-    sauce: `<circle r="1.4" fill="#fff" opacity=".22"/>`
+    sauce: `<circle r="1.4" fill="#fff" opacity=".22"/>`,
+    rayures: `<path d="M-6 0c2-3 10-3 12 0" stroke="#C8762A" stroke-width="1.4" fill="none" stroke-linecap="round"/>`
   }[t];
   if (!marque) return "";
   return PTS_TEX.map(([u, v]) => `<g transform="translate(${(cx + u * rx * .82).toFixed(1)} ${(cy + v * ry * .78).toFixed(1)})">${marque}</g>`).join("");
@@ -443,13 +491,30 @@ const OMBRE_PLAT = `<ellipse cx="60" cy="90" rx="46" ry="6" fill="#3A2A20" opaci
 const VAPEUR = `<path d="M44 30c-3-6 3-9 0-15M60 27c-3-6 3-9 0-15M76 30c-3-6 3-9 0-15" stroke="#C9B5A2" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
 /* Contenants : dessin du fond + base, et emplacements des ingrédients (le 1er = centre) */
 const CONTENANTS = {
+  verre: { taille: 1.1, places: s => { const h = 84 - (s.couches || [s.b]).length * (s.couches ? 16 : 52); return [[52, h], [68, h], [60, h - 3], [60, h + 3]]; },
+    fond: (b, t, s) => { const c = s.couches || [b]; const hc = s.couches ? 16 : 52; let y = 86, x = "";
+      c.forEach(col => { y -= hc; x += `<rect x="41" y="${y}" width="38" height="${hc + 2}" fill="${col}"/>`; });
+      return OMBRE_PLAT + (s.paille ? `<path d="M70 ${y + 4}l10-26" stroke="#E0482A" stroke-width="4" stroke-linecap="round"/>` : "")
+        + `<rect x="38" y="${s.couvercle ? 26 : 20}" width="44" height="${s.couvercle ? 62 : 68}" rx="8" fill="#EEF5F7"/><g>${x}</g><ellipse cx="60" cy="${y}" rx="19" ry="4" fill="${c[c.length - 1]}"/>`
+        + `<rect x="42" y="28" width="4" height="50" rx="2" fill="#fff" opacity=".7"/>`
+        + (s.couvercle ? `<rect x="36" y="18" width="48" height="9" rx="3" fill="#E0482A"/><path d="M40 22h40" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>` : ""); } },
+  cocotte: { places: [[36,46],[84,46],[50,50],[70,50],[28,45],[92,45],[60,51],[46,41],[74,41],[60,44]],
+    fond: (b, t) => OMBRE_PLAT + VAPEUR + `<rect x="4" y="50" width="16" height="9" rx="4.5" fill="#2F5C78"/><rect x="100" y="50" width="16" height="9" rx="4.5" fill="#2F5C78"/><path d="M14 46h92v22c0 12-10 20-22 20H36c-12 0-22-8-22-20z" fill="#3E6E8E"/><path d="M18 62c14 5 70 5 84 0" stroke="#5B8BAA" stroke-width="3" fill="none"/><ellipse cx="60" cy="46" rx="46" ry="11" fill="#2F5C78"/><ellipse cx="60" cy="46" rx="41" ry="9" fill="${b}"/>` + texture(t, 60, 46, 41, 9) },
+  planche: { places: [[30,62],[90,62],[40,70],[80,70],[24,56],[96,56],[60,72]],
+    fond: () => OMBRE_PLAT + `<rect x="6" y="58" width="108" height="26" rx="13" fill="#B9884F"/><rect x="6" y="52" width="108" height="26" rx="13" fill="#E2B57A"/><circle cx="106" cy="65" r="3" fill="#B9884F"/><path d="M20 60h60M24 70h50" stroke="#D3A266" stroke-width="1.5" stroke-linecap="round"/>` },
+  tarte: { places: [[36,58],[84,58],[48,66],[72,66],[46,51],[74,51],[60,60],[60,68],[60,51]],
+    fond: (b, t) => OMBRE_PLAT + `<ellipse cx="60" cy="66" rx="52" ry="20" fill="#fff"/><ellipse cx="60" cy="61" rx="44" ry="17" fill="#C8762A"/><ellipse cx="60" cy="59" rx="40" ry="14.5" fill="#E8A65A"/><ellipse cx="60" cy="59" rx="35" ry="12" fill="${b}"/>` + texture(t, 60, 59, 35, 12) },
+  pizza: { places: [[40,54],[80,54],[50,64],[70,64],[60,50],[34,60],[86,60],[60,58],[48,52],[72,52]],
+    fond: (b, t) => OMBRE_PLAT + `<ellipse cx="60" cy="64" rx="54" ry="22" fill="#B9884F"/><ellipse cx="60" cy="59" rx="46" ry="19" fill="#E9B56A"/><ellipse cx="60" cy="58" rx="40" ry="15.5" fill="${b || "#D9452B"}"/>` + texture(t, 60, 58, 40, 15.5) },
+  buche: { taille: 1.2, places: [[48,42],[66,41],[82,43],[56,40]],
+    fond: () => OMBRE_PLAT + `<rect x="8" y="64" width="104" height="20" rx="10" fill="#fff"/><path d="M24 42h64c7 0 12 7 12 16s-5 16-12 16H24z" fill="#5A3018"/><path d="M30 50c10-3 20 3 30 0s20 3 32 0M32 62c10-3 20 3 30 0s18 3 30 0" stroke="#3A1E10" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="58" rx="9" ry="16" fill="#7A4428"/><path d="M24 47c5 2 5 9 0 11s-5 9 0 11" stroke="#4A2814" stroke-width="2" fill="none"/>` },
   assiette: { places: [[38,60],[82,60],[50,67],[70,67],[32,54],[88,54],[60,70],[46,52],[74,52],[60,50]],
     fond: (b, t) => OMBRE_PLAT + `<ellipse cx="60" cy="64" rx="54" ry="24" fill="#fff"/><ellipse cx="60" cy="62" rx="44" ry="18" fill="#FBF5EC"/>`
       + (b ? `<ellipse cx="60" cy="60" rx="34" ry="13" fill="${b}"/>` + texture(t, 60, 60, 34, 13) : "") },
   bol: { places: [[36,46],[84,46],[50,50],[70,50],[28,45],[92,45],[60,51],[46,41],[74,41],[60,43]],
     fond: (b, t, s) => OMBRE_PLAT + `<path d="M14 46h92c0 24-20 42-46 42S14 70 14 46z" fill="#fff"/><path d="M18 60c14 7 70 7 84 0" stroke="${s.bande || "#E0482A"}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/><ellipse cx="60" cy="46" rx="46" ry="12" fill="#F3EADF"/><ellipse cx="60" cy="46" rx="41" ry="9.5" fill="${b || "#FFF6E6"}"/>` + texture(t, 60, 46, 41, 9.5) },
   soupe: { places: [[44,46],[76,46],[60,44],[52,49],[68,49],[36,46],[84,46]],
-    fond: (b, t, s) => OMBRE_PLAT + VAPEUR + `<path d="M14 46h92c0 26-20 42-46 42S14 72 14 46z" fill="#fff"/><path d="M18 60c14 7 70 7 84 0" stroke="${s.bande || "#4CAF50"}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/><ellipse cx="60" cy="46" rx="46" ry="11" fill="#F3EADF"/><ellipse cx="60" cy="46" rx="41" ry="8.5" fill="${b}"/><path d="M104 40l14-22" stroke="#C99A5B" stroke-width="5" stroke-linecap="round"/>` + texture(t, 60, 46, 41, 8.5) },
+    fond: (b, t, s) => OMBRE_PLAT + (s.froid ? "" : VAPEUR) + `<path d="M14 46h92c0 26-20 42-46 42S14 72 14 46z" fill="#fff"/><path d="M18 60c14 7 70 7 84 0" stroke="${s.bande || "#4CAF50"}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/><ellipse cx="60" cy="46" rx="46" ry="11" fill="#F3EADF"/><ellipse cx="60" cy="46" rx="41" ry="8.5" fill="${b}"/><path d="M104 40l14-22" stroke="#C99A5B" stroke-width="5" stroke-linecap="round"/>` + texture(t, 60, 46, 41, 8.5) },
   poele: { places: [[34,56],[74,56],[46,64],[62,64],[30,50],[78,50],[54,67],[44,46],[64,46],[54,53]],
     fond: (b, t) => `<ellipse cx="54" cy="86" rx="42" ry="6" fill="#3A2A20" opacity=".08"/><path d="M94 48l22-11" stroke="#5A4636" stroke-width="8" stroke-linecap="round"/><ellipse cx="54" cy="58" rx="44" ry="26" fill="#5A4636"/><ellipse cx="54" cy="55" rx="38" ry="21" fill="#7A6352"/><ellipse cx="54" cy="55" rx="34" ry="18" fill="${b || "#8A7260"}"/>` + texture(t, 54, 55, 34, 18) },
   gratin: { places: [[36,46],[84,46],[50,50],[70,50],[28,45],[92,45],[60,51],[46,41],[74,41],[60,44]],
@@ -475,6 +540,69 @@ const B = { curry: "#F6B73C", tomate: "#D9452B", chili: "#B93A24", creme: "#F4E6
 /* Une ligne par recette : contenant (c), base (b) + texture (t), ingrédients (g).
    Ingrédient : "nom", "nom*3" (3 fois) ou "nom@x,y,taille" (placé à la main). */
 const PLATS = {
+  "chapon-roti-marrons": { c: "planche", g: ["volaille@58,58,1.5", "marron*4", "pdt*3", "persil*2"] },
+  "roti-boeuf-pommes-grenaille": { c: "planche", g: ["roti@46,60,1.5", "roti@62,62,1.5", "roti@78,60,1.5", "pdt*3", "haricot-vert*2"] },
+  "gratin-dauphinois": { c: "gratin", b: "#F3D27E", t: "gratine", g: ["pdt*3", "persil*2"] },
+  "toasts-saumon-fume": { c: "assiette", g: ["toast-saumon@40,58,1.5", "toast-saumon@62,62,1.5", "toast-saumon@82,56,1.5", "citron@60,50,.9"] },
+  "veloute-chataignes": { c: "soupe", b: "#C9A27A", bande: "#8A4B2A", g: ["creme@60,45,1.2", "marron*2", "persil*2"] },
+  "saint-jacques-poireaux": { c: "assiette", b: B.poireau, t: "sauce", g: ["saint-jacques@46,58,1.5", "saint-jacques@62,62,1.5", "saint-jacques@76,57,1.5", "poireau*2", "citron"] },
+  "magret-miel-pommes-sautees": { c: "assiette", g: ["magret@44,56,1.4", "magret@56,58,1.4", "magret@68,56,1.4", "miel@56,50,1", "pdt*4", "persil*2"] },
+  "buche-chocolat": { c: "buche", g: ["houx@50,41,1.3", "sucre*2", "framboise"] },
+  "truffes-chocolat": { c: "assiette", taille: 1.4, g: ["truffe*7", "sucre*2"] },
+  "verrines-avocat-crevettes": { c: "verre", couches: ["#9CCB5A", "#FFFDF8", "#E0482A"], g: ["crevette@56,34,1.2", "persil@68,36,1"] },
+  "galette-des-rois": { c: "tarte", b: "#EBA84A", t: "rayures", g: ["couronne@60,50,1.6"] },
+  "fondant-chocolat": { c: "assiette", g: ["fondant@56,58,1.6", "framboise@80,60,1.2", "sucre@56,52,1.2"] },
+  "crepes-sucrees": { c: "assiette", g: ["crepe@46,58,1.4", "crepe@70,60,1.4", "sucre*3", "citron@86,56,.9"] },
+  "galettes-completes": { c: "assiette", g: ["galette-sarrasin@56,58,1.4", "salade@88,58,1"] },
+  "gigot-agneau-flageolets": { c: "assiette", g: ["gigot@48,56,1.5", "gigot@64,58,1.5", "flageolet*5", "persil*2"] },
+  "oeufs-mimosa": { c: "assiette", g: ["oeuf-mimosa@42,56,1.4", "oeuf-mimosa@60,62,1.4", "oeuf-mimosa@78,56,1.4", "salade@60,50,1.1"] },
+  "asperges-oeuf-mollet": { c: "assiette", g: ["asperge@54,56,1.3", "asperge@56,62,1.3", "asperge@58,68,1.3", "jaune@80,60,1.2", "parmesan*2"] },
+  "risotto-petits-pois": { c: "assiette", b: "#F4E9CF", t: "riz", g: ["petits-pois*4", "jambon*2", "parmesan*2"] },
+  "fraises-fromage-blanc": { c: "bol", b: B.blanc, bande: "#E0322A", g: ["fraise*5", "basilic*2", "miel@60,44,.9"] },
+  "brochettes-poulet-marinees": { c: "assiette", g: ["semoule@60,64,1.6", "brochette@56,54,1.4", "brochette@62,60,1.4", "citron@88,56,.9"] },
+  "cotes-porc-salade-pdt": { c: "assiette", g: ["cote@48,56,1.5", "pdt*4", "persil*2", "oignon"] },
+  "salade-pates-ete": { c: "bol", b: B.pates, t: "pates", bande: "#4CAF50", g: ["tomate*2", "mozzarella*2", "jambon", "mais", "basilic*2"] },
+  "gaspacho": { c: "soupe", b: "#E5533A", froid: true, bande: "#E0482A", g: ["concombre*2", "crouton*2", "basilic"] },
+  "tomates-mozzarella": { c: "assiette", g: ["tomate@36,58,1.5", "mozzarella@48,60,1.4", "tomate@60,61,1.5", "mozzarella@72,60,1.4", "tomate@84,58,1.5", "basilic*3"] },
+  "salade-nicoise": { c: "bol", b: B.salade, bande: "#4CAF50", g: ["thon*2", "oeuf-dur*2", "tomate*2", "haricot-vert", "olive*3"] },
+  "tian-legumes": { c: "gratin", b: B.tomate, t: "sauce", taille: 1.2, g: ["courgette*3", "tomate*3", "aubergine*3"] },
+  "salade-pasteque-feta": { c: "bol", b: B.salade, bande: "#4CAF50", g: ["tomate*2", "concombre*2", "feta*3", "olive*2", "oignon"] },
+  "veloute-potiron": { c: "soupe", b: "#F28C28", bande: "#F28C28", g: ["creme@60,45,1.3", "poivre*2", "persil*2"] },
+  "risotto-champignons": { c: "assiette", b: "#F4E9CF", t: "riz", g: ["champignon*4", "parmesan*2", "persil*2"] },
+  "gratin-butternut": { c: "gratin", b: "#F5A240", t: "gratine", g: ["fromage*3", "persil*2"] },
+  "tarte-pommes": { c: "tarte", b: "#F7D394", taille: 1.3, g: ["pomme-tranche*9"] },
+  "poelee-champignons-oeufs": { c: "poele", g: ["oeuf@42,52,1.3", "oeuf@66,58,1.3", "champignon*4", "persil*3"] },
+  "patate-douce-farcie-micro-ondes": { c: "assiette", g: ["patate-farcie@58,58,1.6", "citron@88,56,.9"] },
+  "boeuf-bourguignon": { c: "cocotte", b: "#6E2A1E", t: "sauce", g: ["boeuf-cube*4", "champignon*2", "carotte*2", "lardon*2", "persil"] },
+  "pot-au-feu": { c: "cocotte", b: "#F2D59A", g: ["boeuf-cube*2", "carotte*2", "navet*2", "poireau*2", "pdt*2"] },
+  "tartiflette": { c: "gratin", b: "#F2D27A", t: "gratine", g: ["reblochon*3", "lardon*3", "pdt*2"] },
+  "endives-jambon": { c: "gratin", b: "#F6E3B4", g: ["endive@42,46,1.1", "endive@60,46,1.1", "endive@78,46,1.1", "fromage*3"] },
+  "morteau-lentilles": { c: "assiette", b: "#6E6A3A", t: "grains", g: ["saucisse*5", "carotte*2", "persil"] },
+  "gratin-chou-fleur": { c: "gratin", b: "#F3DA9A", t: "gratine", g: ["chou-fleur*4", "jambon"] },
+  "poireaux-vinaigrette": { c: "assiette", g: ["poireau-long@58,54,1.4", "poireau-long@60,62,1.4", "oeuf-mimosa@40,62,.9", "persil*2", "poivre"] },
+  "lasagnes-boeuf": { c: "gratin", b: "#E9A04A", t: "gratine", g: ["sauce-rouge@60,46,1", "fromage*3", "basilic*2"] },
+  "couscous-poulet": { c: "assiette", b: "#F3D9A4", t: "grains", g: ["cuisse@58,54,1.4", "carotte*2", "courgette*2", "pois-chiche*2", "navet"] },
+  "poulet-basquaise": { c: "cocotte", b: B.tomate, t: "sauce", g: ["cuisse@58,44,1.2", "poivron*3", "oignon", "persil*2"] },
+  "croque-monsieur-airfryer": { c: "assiette", g: ["croque@50,56,1.4", "salade@82,58,1.2"] },
+  "poke-bowl-saumon": { c: "bol", b: B.riz, t: "riz", bande: "#4A8FD9", g: ["saumon@60,43,.8", "avocat*2", "concombre", "carotte", "mais", "radis*2"] },
+  "fajitas-boeuf": { c: "wrap", garniture: ["#E0482A", "#7A3E1E", "#FFC21A", "#8CCB5E"] },
+  "saumon-teriyaki-airfryer": { c: "assiette", g: ["riz@40,60,1.3", "saumon@64,56,1.5", "soja@64,50,.8", "brocoli*2"] },
+  "poulet-pane-airfryer": { c: "assiette", g: ["pane@48,56,1.5", "frite-pdt*5", "salade"] },
+  "falafels-airfryer": { c: "assiette", g: ["falafel*4", "yaourt@60,58,1.3", "salade", "tomate"] },
+  "pizza-maison": { c: "pizza", g: ["mozzarella*4", "jambon*2", "champignon*3", "basilic"] },
+  "salade-cesar-legere": { c: "bol", b: B.salade, bande: "#4CAF50", g: ["poulet*3", "crouton*3", "parmesan*3", "salade@60,43,1.1"] },
+  "overnight-oats": { c: "verre", couvercle: true, couches: ["#EBD9B4", "#FFFDF8", "#E9A0B6"], g: ["framboise*3", "miel@60,38,.6"] },
+  "oeufs-cocotte-micro-ondes": { c: "bol", b: B.creme, bande: "#E0482A", g: ["jaune@50,44,1.1", "jaune@70,45,1.1", "epinard*3", "poivre"] },
+  "pain-perdu": { c: "assiette", g: ["pain-perdu@46,56,1.4", "pain-perdu@68,60,1.4", "sucre*2", "miel@60,52,1"] },
+  "smoothie-bowl-fruits-rouges": { c: "bol", b: "#E36A8E", bande: "#E0457B", g: ["banane*3", "framboise*3", "avoine*3"] },
+  "tartines-oeuf-saumon": { c: "assiette", g: ["pain@44,57,1.6", "brouille@44,54,1.2", "saumon-fume@76,58,1.6", "persil*2"] },
+  "smoothie-proteine-banane": { c: "verre", b: "#E9C99A", paille: true, g: ["banane@54,34,1.2", "cacahuete@66,34,1"] },
+  "energy-balls": { c: "assiette", taille: 1.4, g: ["energy*6", "avoine*2"] },
+  "pois-chiches-grilles-airfryer": { c: "bol", b: "#F3D9A4", bande: "#F0A92E", g: ["pois-chiche*9"] },
+  "houmous-batonnets": { c: "bol", b: "#EBD3A0", t: "puree", bande: "#F0A92E", g: ["baton-carotte*3", "baton-concombre*3", "creme@60,46,1"] },
+  "fromage-blanc-noix-miel": { c: "bol", b: B.blanc, bande: "#B07A45", g: ["noix*4", "miel@60,45,1"] },
+  "compote-pommes": { c: "bol", b: "#E8C26A", t: "puree", bande: "#4CAF50", g: ["pomme@60,42,1", "cannelle"] },
+  "oeufs-durs-crudites": { c: "assiette", g: ["oeuf-dur@44,56,1.4", "oeuf-dur@60,62,1.4", "tomate*2", "concombre*2", "radis*2"] },
   "poulet-curry-coco": { c: "bol", b: B.curry, t: "sauce", g: ["riz@42,43,1.1", "poulet*4", "tomate", "creme@72,44,1.2", "persil*2"] },
   "pates-bolognaise": { c: "assiette", b: B.pates, t: "pates", g: ["sauce-rouge@60,57,1.6", "hache@60,55,1.4", "parmesan*3", "persil*2"] },
   "chili-con-carne": { c: "bol", b: B.chili, t: "sauce", g: ["riz@40,44,1", "hache*3", "haricot-rouge*3", "poivron", "creme@80,43,1"] },
@@ -547,6 +675,7 @@ function illustrationPlat(r) {
     s = f ? f[1] : { c: "assiette", g: ["persil*2"] };
   }
   const ct = CONTENANTS[s.c] || CONTENANTS.assiette;
+  const places = typeof ct.places === "function" ? ct.places(s) : ct.places;
   let svg = ct.fond(s.b, s.t, s), libres = 0;
   for (const it of s.g || []) {
     const [nomN, pos] = it.split("@");
@@ -557,9 +686,9 @@ function illustrationPlat(r) {
       const [x, y, k] = pos.split(",").map(Number);
       svg += `<g transform="translate(${x} ${y}) scale(${k || 1})">${dessin}</g>`;
     } else {
-      for (let i = 0; i < (Number(n) || 1) && ct.places.length; i++, libres++) {
-        const [x, y] = ct.places[libres % ct.places.length];
-        svg += `<g transform="translate(${x} ${y}) scale(${ct.taille || 1.3})">${dessin}</g>`;
+      for (let i = 0; i < (Number(n) || 1) && places.length; i++, libres++) {
+        const [x, y] = places[libres % places.length];
+        svg += `<g transform="translate(${x} ${y}) scale(${s.taille || ct.taille || 1.3})">${dessin}</g>`;
       }
     }
   }
