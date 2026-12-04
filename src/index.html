@@ -651,7 +651,7 @@ function fmtNut(v, coef, unite) {
    AFFICHAGE
    ========================================================= */
 let onglet = etat.accueilVu ? "idees" : "reglages";
-const filtres = { recherche: "", categorie: "", lieu: "", typeRecette: "", prixMax: "", saison: "", evenement: "" };
+const filtres = { recherche: "", categorie: "", lieu: "", typeRecette: "", prixMax: "", saison: "", evenement: "", typePlat: "" };
 
 function afficher() {
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("actif", b.dataset.tab === onglet));
@@ -1188,7 +1188,7 @@ function carteRecette(a, ligneEnPlus) {
   const meta = [`<span class="badge">⏱️ ${tempsTotal(r)} min</span>`, prixHTML(r.prix)];
   if (r.categorie && OBJECTIFS[r.categorie]) meta.push(`<span class="badge vert">${OBJECTIFS[r.categorie].libelle}</span>`);
   if (deSaison(r, saisonDu())) meta.push(`<span class="badge" title="De saison">${SAISONS[saisonDu()].split(" ")[0]} de saison</span>`);
-  (r.evenements || []).forEach(k => { const ev = (BASE.evenements || {})[k]; if (ev && evenementEnCours(ev)) meta.push(`<span class="badge orange">${esc(ev.emoji || "🎉")} ${esc(ev.nom)}</span>`); });
+  (r.evenements || []).forEach(k => { const ev = defsEvenements()[k]; if (ev && evenementEnCours(ev)) meta.push(`<span class="badge orange">${esc(ev.emoji || "🎉")} ${esc(ev.nom)}</span>`); });
   const n = nutritionPortion(r);
   if (typeof n.kcal === "number") meta.push(`<span class="badge">${Math.round(n.kcal)} kcal</span>`);
   if (typeof n.proteines === "number") meta.push(`<span class="badge">💪 ${Math.round(n.proteines)} g prot.</span>`);
@@ -1202,10 +1202,18 @@ function carteRecette(a, ligneEnPlus) {
 }
 
 /* ---------- Saisons et événements (Noël, Chandeleur…) ---------- */
+const TYPES_PLATS = { plat: "🍲 Plats", entree: "🥗 Entrées", dessert: "🍰 Desserts", petit_dej: "🥐 Petit-déj", collation: "🥜 Collations" };
 const SAISONS = { hiver: "❄️ Hiver", printemps: "🌷 Printemps", ete: "☀️ Été", automne: "🍂 Automne" };
-/** Saison du calendrier des fruits et légumes : hiver = déc.-fév., printemps = mars-mai… */
-function saisonDu(d = new Date()) { return ["hiver", "hiver", "printemps", "printemps", "printemps", "ete", "ete", "ete", "automne", "automne", "automne", "hiver"][d.getMonth()]; }
-const deSaison = (r, saison) => Array.isArray(r.saisons) && r.saisons.includes(saison);
+/** Saison à une date : d'après « saisons_def » de la base de recettes, sinon par mois (hiver = déc.-fév.…). */
+function saisonDu(d = new Date()) {
+  const def = BASE.saisons_def;
+  if (def) { const k = Object.keys(def).find(k => evenementEnCours(def[k], d)); if (k && SAISONS[k]) return k; }
+  return ["hiver", "hiver", "printemps", "printemps", "printemps", "ete", "ete", "ete", "automne", "automne", "automne", "hiver"][d.getMonth()];
+}
+/** Plat « de saison » : prévu pour cette saison mais pas toute l'année (les 4 saisons = intemporel). */
+const deSaison = (r, saison) => Array.isArray(r.saisons) && r.saisons.length < 4 && r.saisons.includes(saison);
+/** Définitions des événements (nom du champ selon la version de la base). */
+const defsEvenements = () => BASE.evenements_def || BASE.evenements || {};
 const aEvenement = (r, ev) => Array.isArray(r.evenements) && r.evenements.includes(ev);
 /** L'événement est-il en cours à cette date ? (périodes « MM-JJ » qui peuvent passer le 31 décembre, ou dates complètes) */
 function evenementEnCours(ev, d = new Date()) {
@@ -1218,7 +1226,7 @@ function evenementEnCours(ev, d = new Date()) {
 }
 /** Événements de la base de recettes en cours aujourd'hui (et qui ont au moins une recette). */
 function evenementsDuMoment() {
-  return Object.entries(BASE.evenements || {}).filter(([k, ev]) => evenementEnCours(ev) && BASE.recettes.some(r => aEvenement(r, k)));
+  return Object.entries(defsEvenements()).filter(([k, ev]) => evenementEnCours(ev) && BASE.recettes.some(r => aEvenement(r, k)));
 }
 /** Petite rubrique mise en avant (4 plats max) : les plus faciles à faire avec le stock d'abord. */
 function rubrique(titre, classe, liste, lienFiltre) {
@@ -1313,9 +1321,10 @@ function vueIdees() {
         <button class="puce ${g.mode === "weekend" ? "on" : ""}" data-action="mode" data-valeur="weekend">🌞 Week-end (≤ ${libTemps(g.tempsWeekend)})</button>
       </div>
       <div class="puces">${puce("typeRecette", "", "Tous les plats")}${Object.entries(OBJECTIFS).map(([k, v]) => puce("typeRecette", k, v.libelle)).join("")}</div>
+      ${BASE.recettes.some(r => r.type && r.type !== "plat") ? `<div class="puces">${puce("typePlat", "", "🍴 Tout")}${Object.entries(TYPES_PLATS).filter(([k]) => BASE.recettes.some(r => r.type === k)).map(([k, v]) => puce("typePlat", k, v)).join("")}</div>` : ""}
       <div class="puces">${puce("prixMax", "", "💰 Tous les prix")}${puce("prixMax", "1", "€ seulement")}${puce("prixMax", "2", "€ et €€")}</div>
-      ${BASE.recettes.some(r => Array.isArray(r.saisons) && r.saisons.length) ? `<div class="puces">${puce("saison", "", "🗓️ Toutes saisons")}${Object.entries(SAISONS).map(([k, v]) => puce("saison", k, v + (k === saisonDu() ? " (maintenant)" : ""))).join("")}</div>` : ""}
-      ${Object.keys(BASE.evenements || {}).length ? `<div class="puces">${puce("evenement", "", "🎉 Tous les moments")}${Object.entries(BASE.evenements).filter(([k]) => BASE.recettes.some(r => aEvenement(r, k))).map(([k, ev]) => puce("evenement", k, (ev.emoji || "🎉") + " " + esc(ev.nom))).join("")}</div>` : ""}
+      ${BASE.recettes.some(r => Array.isArray(r.saisons) && r.saisons.length && r.saisons.length < 4) ? `<div class="puces">${puce("saison", "", "🗓️ Toutes saisons")}${Object.entries(SAISONS).map(([k, v]) => puce("saison", k, v + (k === saisonDu() ? " (maintenant)" : ""))).join("")}</div>` : ""}
+      ${Object.keys(defsEvenements()).length ? `<div class="puces">${puce("evenement", "", "🎉 Tous les moments")}${Object.entries(defsEvenements()).filter(([k]) => BASE.recettes.some(r => aEvenement(r, k))).map(([k, ev]) => puce("evenement", k, (ev.emoji || "🎉") + " " + esc(ev.nom))).join("")}</div>` : ""}
     </div>` + carteJour();
   if (!BASE.recettes.length) return h + `<div class="carte vide">${DESSINS.fouet}Les recettes arrivent bientôt.<br>Vérifie ta connexion puis rouvre l'appli.</div>`;
 
@@ -1325,6 +1334,7 @@ function vueIdees() {
     .filter(r => !filtres.typeRecette || r.categorie === filtres.typeRecette)
     .filter(r => !filtres.prixMax || !r.prix || r.prix <= Number(filtres.prixMax))
     .filter(r => !filtres.saison || deSaison(r, filtres.saison))
+    .filter(r => !filtres.typePlat || r.type === filtres.typePlat)
     .filter(r => !filtres.evenement || aEvenement(r, filtres.evenement))
     .map(analyser);
   const ok = analyses.filter(a => a.niveau === "ok").sort((a, b) => b.urgence - a.urgence || b.utilises.length - a.utilises.length);
