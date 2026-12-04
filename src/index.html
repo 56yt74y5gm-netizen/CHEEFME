@@ -163,6 +163,26 @@ table.nut td.nd{color:var(--gris);font-style:italic;font-size:12px}
 .nut-saisie label{font-size:12px;font-weight:800}
 .nut-saisie input{padding:7px 9px}
 
+/* ---------- Scanner en direct ---------- */
+#scanner{position:fixed;inset:0;z-index:70;background:#000;color:#fff;display:flex;flex-direction:column}
+#scanner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#scanner .haut{position:relative;z-index:4;display:flex;align-items:center;gap:10px;padding:calc(var(--safe-t) + 12px) 16px 12px;
+  background:var(--creme);color:var(--encre);border-bottom:2.5px solid var(--encre)}
+#scanner .haut b{flex:1;font-size:18px}
+#scanner .consigne{position:relative;z-index:2;align-self:center;margin-top:16px;background:rgba(0,0,0,.6);padding:6px 12px;border-radius:10px;font-weight:700;font-size:14px;text-align:center}
+#scanner .cadre{position:absolute;z-index:2;left:7%;right:7%;top:38%;height:22%;border:4px solid #fff;border-radius:22px;
+  box-shadow:0 0 0 9999px rgba(0,0,0,.45);transition:border-color .2s}
+#scanner .cadre.trouve{border-color:var(--vert)}
+#scanner .cadre::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;background:var(--tomate);animation:balaye 1.6s ease-in-out infinite}
+@keyframes balaye{0%,100%{top:15%}50%{top:85%}}
+#scanner .lampe{position:absolute;z-index:3;right:16px;top:calc(var(--safe-t) + 80px);width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:22px}
+#scanner .resultat{position:absolute;z-index:3;left:12px;right:12px;bottom:calc(16px + var(--safe-b));background:#fff;color:var(--encre);
+  border:2.5px solid var(--encre);border-radius:18px;box-shadow:3px 3px 0 var(--encre);display:flex;overflow:hidden;min-height:110px;animation:monte .18s ease-out}
+#scanner .resultat img,#scanner .resultat .sans-image{width:96px;flex:none;object-fit:cover;background:var(--orange-clair);display:flex;align-items:center;justify-content:center;font-size:40px}
+#scanner .resultat .txt{flex:1;padding:10px 12px;min-width:0;display:flex;flex-direction:column;gap:3px}
+#scanner .resultat .txt b{font-size:17px}
+#scanner .bas{position:absolute;z-index:3;left:0;right:0;bottom:calc(20px + var(--safe-b));display:flex;justify-content:center;gap:10px}
+
 /* ---------- Courses ---------- */
 .article{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:2px dashed #eadbc8}
 .article:last-child{border-bottom:0}
@@ -225,7 +245,7 @@ table.nut td.nd{color:var(--gris);font-style:italic;font-size:12px}
    Tout est stocké localement (localStorage) sur le téléphone.
    ========================================================= */
 
-const VERSION_APPLI = "2.1.0";
+const VERSION_APPLI = "2.2.0";
 const CLE_DONNEES = "cheefme_donnees_v1";   // inventaire, courses, réglages
 const CLE_RECETTES = "cheefme_recettes_v1"; // dernière base de recettes téléchargée
 
@@ -589,7 +609,8 @@ function vueStock() {
     .filter(p => !filtres.lieu || p.lieu === filtres.lieu)
     .sort((a, b) => (joursRestants(a.peremption) ?? 9999) - (joursRestants(b.peremption) ?? 9999) || a.nom.localeCompare(b.nom));
 
-  let h = astuceInstall() + `<h2>🧺 Mon stock <span class="petit">(${etat.inventaire.length})</span></h2>`;
+  let h = astuceInstall() + `<h2>🧺 Mon stock <span class="petit">(${etat.inventaire.length})</span>
+    <button class="btn mini jaune" style="margin-left:auto" data-action="scanner-direct">📷 Scanner</button></h2>`;
   if (urgents.length) h += `<div class="alerte">⏰ ${urgents.length} produit${urgents.length > 1 ? "s" : ""} à utiliser vite : ${urgents.slice(0, 4).map(p => esc(p.nom)).join(", ")}${urgents.length > 4 ? "…" : ""}
     <div style="margin-top:6px"><button class="btn mini jaune" data-action="aller" data-cible="idees">Voir les idées de plats</button></div></div>`;
   h += `<input class="champ" type="search" placeholder="🔍 Rechercher un produit" value="${esc(filtres.recherche)}" data-input="recherche">
@@ -622,7 +643,7 @@ function ouvrirProduit(idProduit) {
   ouvrirModale(`
     <div class="entete"><h2>${p.id ? "✏️ Modifier" : "➕ Ajouter un produit"}</h2><button class="croix" data-action="fermer">✕</button></div>
     <div class="scan">
-      <label class="btn"><span>📷</span>Code-barres<input type="file" accept="image/*" capture="environment" hidden data-scan="code"></label>
+      <button class="btn" data-action="scanner-direct"><span>📷</span>Code-barres</button>
       <label class="btn"><span>📅</span>Date<input type="file" accept="image/*" capture="environment" hidden data-scan="date"></label>
       <label class="btn"><span>🏷️</span>Tableau nutri.<input type="file" accept="image/*" capture="environment" hidden data-scan="nutri"></label>
     </div>
@@ -725,6 +746,7 @@ function contraster(c) {
 /* ---------- Code-barres ---------- */
 async function lireCodeBarres(fichier) {
   statut("⏳ Je cherche le code-barres…");
+  if ($("#scan-bas")) $("#scan-bas").innerHTML = `<div class="carte" style="margin:0 14px;color:var(--encre)">⏳ Lecture de la photo…</div>`;
   for (const max of [1600, 1000, 2400]) {
     const photo = await photoVersCanvas(fichier, max);
     // Marge blanche autour : ZXing a besoin d'une « zone de silence » autour des barres
@@ -755,36 +777,185 @@ const CATEGORIES_OFF = [[/frozen|surgel/, "surgele"], [/beverage|boisson|drink|w
   [/fruit|vegetable|legume/, "fruits-legumes"], [/meat|fish|seafood|viande|poisson|poultr|ham/, "viande-poisson"],
   [/dair|chees|yogurt|milk|fromage|lait|cream|egg|butter/, "frais"]];
 /** Fiche produit Open Food Facts → remplit le formulaire. */
+/** Fiche produit Open Food Facts (null si inconnu, exception si pas de réseau). */
+const cacheOFF = {};
+async function infoProduit(code) {
+  if (cacheOFF[code] !== undefined) return cacheOFF[code];
+  const rep = await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,product_name_fr,generic_name_fr,brands,product_quantity,product_quantity_unit,quantity,serving_size,categories_tags,nutriments,image_front_small_url`);
+  const j = await rep.json();
+  if (j.status !== 1 || !j.product) return cacheOFF[code] = null;
+  const pr = j.product, n = pr.nutriments || {};
+  const u = String(pr.product_quantity_unit || "g").toLowerCase();
+  const tags = (pr.categories_tags || []).join(" ");
+  const categorie = (CATEGORIES_OFF.find(([re]) => re.test(tags)) || [null, "epicerie"])[1];
+  const nutrition = { kcal: n["energy-kcal_100g"] ?? (n["energy_100g"] ? n["energy_100g"] / 4.184 : undefined), proteines: n.proteins_100g, glucides: n.carbohydrates_100g,
+    sucres: n.sugars_100g, lipides: n.fat_100g, fibres: n.fiber_100g, sel: n.salt_100g };
+  for (const k in nutrition) nutrition[k] = typeof nutrition[k] === "number" && isFinite(nutrition[k]) ? Math.round(nutrition[k] * 100) / 100 : null;
+  return cacheOFF[code] = {
+    code, nom: (pr.product_name_fr || pr.product_name || pr.generic_name_fr || "").trim(),
+    marque: (pr.brands || "").split(",")[0].trim(), image: pr.image_front_small_url || "",
+    quantite: Number(pr.product_quantity) > 0 ? Number(pr.product_quantity) : "", quantiteTexte: pr.quantity || "",
+    unite: u === "ml" ? "ml" : u === "cl" ? "cl" : u === "l" ? "L" : u === "kg" ? "kg" : "g",
+    categorie, lieu: categorie === "surgele" ? "congelateur" : ["frais", "viande-poisson"].includes(categorie) ? "frigo" : "placard",
+    nutrition
+  };
+}
+/** Remplit le formulaire produit ouvert avec une fiche Open Food Facts. */
+function remplirFormulaire(info) {
+  if (!$("#f-nom")) return;
+  $("#f-code").value = info.code;
+  if (info.nom) $("#f-nom").value = info.nom;
+  produitScanne.marque = info.marque;
+  if (info.quantite) { $("#f-qte").value = info.quantite; $("#f-unite").value = info.unite; }
+  $("#f-cat").value = info.categorie; $("#f-lieu").value = info.lieu;
+  let nb = 0;
+  for (const [k, v] of Object.entries(info.nutrition)) {
+    const i = document.querySelector(`[data-nut="${k}"]`);
+    if (i && typeof v === "number") { i.value = v; nb++; }
+  }
+  statut(`✅ ${esc(info.nom || "Produit trouvé")}${info.marque ? " (" + esc(info.marque) + ")" : ""} · ${nb}/7 valeurs nutritionnelles. Vérifie puis ajoute la date 📅.`);
+}
+/** Recherche depuis le champ code-barres du formulaire (ou après une photo). */
 async function chercherProduit(code) {
   code = String(code || "").replace(/\D/g, "");
   if (code.length < 8) { statut("⚠️ Code-barres trop court"); return; }
   $("#f-code").value = code;
   statut("⏳ Recherche du produit " + code + " sur Open Food Facts…");
   try {
-    const rep = await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,product_name_fr,generic_name_fr,brands,product_quantity,product_quantity_unit,quantity,categories_tags,nutriments`);
-    const j = await rep.json();
-    if (j.status !== 1 || !j.product) { statut("🤷 Produit inconnu d'Open Food Facts. Remplis la fiche à la main, ou prends en photo le tableau nutritionnel 🏷️."); return; }
-    const pr = j.product, n = pr.nutriments || {};
-    const nom = (pr.product_name_fr || pr.product_name || pr.generic_name_fr || "").trim();
-    if (nom) $("#f-nom").value = nom;
-    produitScanne.marque = (pr.brands || "").split(",")[0].trim();
-    const q = Number(pr.product_quantity), u = String(pr.product_quantity_unit || "g").toLowerCase();
-    if (q > 0) { $("#f-qte").value = q; $("#f-unite").value = u === "ml" ? "ml" : u === "cl" ? "cl" : u === "l" ? "L" : u === "kg" ? "kg" : "g"; }
-    const tags = (pr.categories_tags || []).join(" ");
-    const cat = (CATEGORIES_OFF.find(([re]) => re.test(tags)) || [null, "epicerie"])[1];
-    $("#f-cat").value = cat;
-    $("#f-lieu").value = cat === "surgele" ? "congelateur" : ["frais", "viande-poisson"].includes(cat) ? "frigo" : "placard";
-    const champs = { kcal: n["energy-kcal_100g"] ?? (n["energy_100g"] ? n["energy_100g"] / 4.184 : undefined), proteines: n.proteins_100g, glucides: n.carbohydrates_100g,
-      sucres: n.sugars_100g, lipides: n.fat_100g, fibres: n.fiber_100g, sel: n.salt_100g };
-    let nb = 0;
-    for (const [k, v] of Object.entries(champs)) {
-      const i = document.querySelector(`[data-nut="${k}"]`);
-      if (i && typeof v === "number" && isFinite(v)) { i.value = Math.round(v * 100) / 100; nb++; }
-    }
-    statut(`✅ ${esc(nom || "Produit trouvé")}${produitScanne.marque ? " (" + esc(produitScanne.marque) + ")" : ""} · ${nb}/7 valeurs nutritionnelles. Vérifie puis ajoute la date 📅.`);
+    const info = await infoProduit(code);
+    if (!info) { statut("🤷 Produit inconnu d'Open Food Facts. Remplis la fiche à la main, ou prends en photo le tableau nutritionnel 🏷️."); return; }
+    remplirFormulaire(info);
   } catch (e) {
     statut("📴 Pas de connexion à Open Food Facts. Réessaie plus tard ou remplis à la main.");
   }
+}
+
+/* ---------- Scanner en direct (flux de la caméra) ---------- */
+/** Vérifie la clé de contrôle d'un code EAN-8 / EAN-13 / UPC-A (évite les lectures fausses). */
+function codeValide(c) {
+  if (!/^\d{8}$|^\d{12,13}$/.test(c)) return false;
+  const d = c.padStart(13, "0").split("").map(Number);
+  const somme = d.slice(0, 12).reduce((s, x, i) => s + x * (i % 2 ? 3 : 1), 0);
+  return (10 - somme % 10) % 10 === d[12];
+}
+let scan = null; // état du scanner : { flux, video, minuteur, dernier, vus, pause, lecteur }
+async function ouvrirScanner() {
+  if (scan) return;
+  const zone = document.createElement("div");
+  zone.id = "scanner";
+  zone.innerHTML = `<div class="haut"><span style="width:34px">${DESSINS.toque}</span><b>Scanner un produit</b><button class="croix" style="color:var(--encre);font-size:22px" data-action="fermer-scanner">✕</button></div>
+    <video playsinline muted autoplay></video>
+    <div class="consigne">Place le code-barres dans le cadre</div>
+    <div class="cadre"></div>
+    <button class="lampe" data-action="lampe" hidden>⚡</button>
+    <div id="scan-bas" class="bas"></div>`;
+  document.body.appendChild(zone);
+  document.body.style.overflow = "hidden";
+  scan = { dernier: "", vus: 0, pause: false, video: zone.querySelector("video") };
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return scannerIndisponible("Ton navigateur ne donne pas accès à la caméra.");
+  try {
+    scan.flux = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+    if (!scan) { scan = null; return; }
+    scan.video.srcObject = scan.flux;
+    await scan.video.play();
+    const piste = scan.flux.getVideoTracks()[0];
+    const capacites = piste.getCapabilities ? piste.getCapabilities() : {};
+    if (capacites.torch) zone.querySelector(".lampe").hidden = false;
+    // Mise au point continue quand c'est possible
+    if (capacites.focusMode && capacites.focusMode.includes("continuous")) piste.applyConstraints({ advanced: [{ focusMode: "continuous" }] }).catch(() => { });
+  } catch (e) {
+    return scannerIndisponible(e && e.name === "NotAllowedError"
+      ? "Tu as refusé l'accès à la caméra. Autorise-le dans Réglages › Safari › Appareil photo."
+      : "Impossible d'ouvrir la caméra.");
+  }
+  if (!("BarcodeDetector" in window)) {
+    try { await chargerScript("lib/zxing.min.js"); } catch (e) { return scannerIndisponible("Le lecteur de code-barres n'a pas pu se charger (connexion ?)."); }
+  }
+  boucleScan();
+}
+function scannerIndisponible(message) {
+  const bas = $("#scan-bas");
+  if (!bas) return;
+  $("#scanner .cadre").style.display = "none";
+  bas.innerHTML = `<div class="carte" style="margin:0 14px;color:var(--encre)">${esc(message)}<br><br>
+    <label class="btn primaire plein">📸 Prendre une photo du code-barres<input type="file" accept="image/*" capture="environment" hidden data-scan="code-photo"></label></div>`;
+}
+function fermerScanner() {
+  if (!scan) return;
+  clearTimeout(scan.minuteur);
+  if (scan.flux) scan.flux.getTracks().forEach(t => t.stop());
+  scan = null;
+  const z = $("#scanner"); if (z) z.remove();
+  if (!$("#modale-zone").innerHTML) document.body.style.overflow = "";
+}
+/** Analyse ~6 images par seconde : seule la zone du cadre est lue. */
+async function boucleScan() {
+  if (!scan) return;
+  const v = scan.video;
+  if (!scan.pause && v.readyState >= 2 && v.videoWidth) {
+    try {
+      const code = await decoderImage(v);
+      if (code && codeValide(code)) {
+        // On attend deux lectures identiques de suite pour éviter les erreurs
+        scan.vus = code === scan.dernier ? scan.vus + 1 : 1;
+        scan.dernier = code;
+        if (scan.vus >= 2) { scan.pause = true; codeTrouve(code); }
+      }
+    } catch (e) { }
+  }
+  if (scan) scan.minuteur = setTimeout(boucleScan, 160);
+}
+let canvasScan = null;
+async function decoderImage(v) {
+  // Recadrage sur la bande centrale (là où est le cadre)
+  const w = v.videoWidth, h = v.videoHeight;
+  const cw = Math.round(w * 0.9), ch = Math.round(h * 0.45);
+  canvasScan ||= document.createElement("canvas");
+  const k = Math.min(1, 1000 / cw);
+  canvasScan.width = Math.round(cw * k); canvasScan.height = Math.round(ch * k);
+  const ctx = canvasScan.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(v, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, canvasScan.width, canvasScan.height);
+  if ("BarcodeDetector" in window) {
+    scan.detecteur ||= new BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e"] });
+    const r = await scan.detecteur.detect(canvasScan);
+    return r[0] ? r[0].rawValue : null;
+  }
+  const Z = window.ZXing;
+  if (!scan.lecteur) {
+    const hints = new Map();
+    hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E]);
+    scan.lecteur = new Z.MultiFormatReader(); scan.lecteur.setHints(hints);
+  }
+  try { return scan.lecteur.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(canvasScan)))).getText(); }
+  catch (e) { return null; }
+}
+async function codeTrouve(code) {
+  $("#scanner .cadre").classList.add("trouve");
+  if (navigator.vibrate) navigator.vibrate(60);
+  const bas = $("#scan-bas");
+  bas.innerHTML = `<div class="resultat"><div class="sans-image">⏳</div><div class="txt"><b>Code ${code}</b><span class="petit">Recherche du produit…</span></div></div>`;
+  let info = null, horsLigne = false;
+  try { info = await infoProduit(code); } catch (e) { horsLigne = true; }
+  if (!scan) return;
+  scan.info = info || { code, nom: "", nutrition: {} };
+  const visu = info && info.image ? `<img src="${esc(info.image)}" alt="" onerror="this.outerHTML='<div class=&quot;sans-image&quot;>🛒</div>'">` : `<div class="sans-image">🛒</div>`;
+  const kcal = info && typeof info.nutrition.kcal === "number" ? `<span>🔥 ${Math.round(info.nutrition.kcal)} kcal / 100 ${info.unite === "ml" || info.unite === "cl" || info.unite === "L" ? "ml" : "g"}</span>` : "";
+  bas.innerHTML = `<div class="resultat">${visu}<div class="txt">
+      <div style="display:flex;gap:6px;align-items:flex-start"><b style="flex:1">${info ? esc(info.nom || "Produit sans nom") : horsLigne ? "Pas de connexion" : "Produit inconnu"}</b>
+        <button class="croix" style="padding:0 4px" data-action="scan-reprendre" aria-label="Scanner un autre">✕</button></div>
+      <span class="petit">${info ? esc([info.marque, info.quantiteTexte].filter(Boolean).join(" · ")) : "Code " + code + (horsLigne ? " · fiche à remplir à la main" : " · absent d'Open Food Facts")}</span>
+      ${kcal}
+      <div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn mini primaire" data-action="scan-ajouter">➕ Ajouter</button></div>
+    </div></div>`;
+}
+/** « Ajouter » : remplit le formulaire déjà ouvert, sinon ouvre un nouveau formulaire. */
+function ajouterDepuisScan() {
+  const info = scan && scan.info;
+  fermerScanner();
+  if (!info) return;
+  if (!$("#f-nom")) ouvrirProduit(null);
+  if (info.nom !== undefined && info.nutrition && Object.keys(info.nutrition).length) remplirFormulaire(info);
+  else { $("#f-code").value = info.code; statut("Code " + info.code + " enregistré. Remplis le nom et, si tu veux, prends en photo le tableau 🏷️."); }
 }
 
 /* ---------- Lecture de texte (date, tableau nutritionnel) ---------- */
@@ -869,6 +1040,11 @@ function lireTableau(texte) {
 }
 async function scanner(type, fichier) {
   try {
+    if (type === "code-photo") {
+      const code = await lireCodeBarres(fichier);
+      if (!code) { toast("🔍 Code-barres illisible sur la photo"); return; }
+      scan.pause = true; codeTrouve(code); return;
+    }
     if (type === "code") {
       const code = await lireCodeBarres(fichier);
       if (!code) { statut("🔍 Code-barres illisible. Rapproche-toi, avec de la lumière, ou tape les chiffres ci-dessous."); return; }
@@ -1374,6 +1550,11 @@ document.addEventListener("click", async e => {
     case "equip": { const l = etat.reglages.equipement, v = el.dataset.valeur; etat.reglages.equipement = l.includes(v) ? l.filter(x => x !== v) : [...l, v]; sauver(); afficher(); break; }
     case "exporter": exporter(); break;
     case "chercher-code": chercherProduit($("#f-code").value); break;
+    case "scanner-direct": ouvrirScanner(); break;
+    case "fermer-scanner": fermerScanner(); break;
+    case "scan-reprendre": if (scan) { scan.pause = false; scan.vus = 0; scan.dernier = ""; $("#scan-bas").innerHTML = ""; $("#scanner .cadre").classList.remove("trouve"); } break;
+    case "scan-ajouter": ajouterDepuisScan(); break;
+    case "lampe": if (scan && scan.flux) { scan.lampe = !scan.lampe; scan.flux.getVideoTracks()[0].applyConstraints({ advanced: [{ torch: scan.lampe }] }).catch(() => { }); } break;
     case "kcal-jour": {
       const p = etat.profils.find(x => x.id === idEl), d = dateISO(new Date());
       const c = (etat.journal[d] ||= {})[p.id] ||= {};
