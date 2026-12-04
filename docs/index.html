@@ -3105,6 +3105,8 @@ function ecrireDocument(cle, valeur) {
       else {
         if (p === "profils" && typeof completerProfil === "function") completerProfil(valeur);
         if (j >= 0) liste[j] = valeur; else liste.push(valeur);
+        // L'historique doit rester chronologique (le code lit ses derniers éléments)
+        if (p === "historique") liste.sort((x, y) => String(x.date || "").localeCompare(String(y.date || "")));
       }
       return;
     }
