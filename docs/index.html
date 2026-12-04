@@ -67,7 +67,7 @@ nav.tabs button{
   display:flex; flex-direction:column; align-items:center; gap:2px;
   font-size:11px; font-weight:800; color:var(--gris); position:relative;
 }
-nav.tabs button .ico{font-size:22px;line-height:1}
+nav.tabs button .ico{font-size:21px;line-height:1}
 nav.tabs button.actif{background:var(--orange-clair);color:var(--encre);outline:2px solid var(--encre)}
 nav.tabs .pastille{position:absolute;top:2px;right:18%;background:var(--tomate);color:#fff;
   border:2px solid var(--encre);border-radius:10px;font-size:10px;padding:0 5px;min-width:18px}
@@ -183,6 +183,33 @@ table.nut td.nd{color:var(--gris);font-style:italic;font-size:12px}
 #scanner .resultat .txt b{font-size:17px}
 #scanner .bas{position:absolute;z-index:3;left:0;right:0;bottom:calc(20px + var(--safe-b));display:flex;justify-content:center;gap:10px}
 
+/* ---------- Mes consos ---------- */
+.graph{width:100%;height:auto;display:block;overflow:visible}
+.graph .courbe{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:trace 1.1s ease-out forwards}
+.graph .ombre{fill:none;stroke:var(--encre);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.9;transform:translate(2px,2px);stroke-dasharray:1;stroke-dashoffset:1;animation:trace 1.1s ease-out forwards}
+.graph .aire{opacity:0;animation:apparait .8s .4s ease-out forwards}
+.graph .point{opacity:0;animation:apparait .3s ease-out forwards}
+.graph .barre{transform-origin:bottom;transform-box:fill-box;animation:pousse .7s ease-out both}
+@keyframes trace{to{stroke-dashoffset:0}}
+@keyframes apparait{to{opacity:1}}
+@keyframes pousse{from{transform:scaleY(0)}}
+.graph text{font-family:inherit;font-weight:800;fill:var(--gris);font-size:11px}
+.tuiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tuile{background:var(--creme);border:2px solid var(--encre);border-radius:14px;padding:8px 10px}
+.tuile b{display:block;font-size:20px;font-weight:900}
+.tuile span{font-size:12px;color:var(--gris);font-weight:700}
+.navper{display:flex;align-items:center;gap:8px;margin:6px 0 4px}
+.navper b{flex:1;text-align:center;font-size:16px}
+.conso{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:2px dashed #eadbc8}
+.conso:last-child{border-bottom:0}
+.conso .emo{font-size:24px;width:32px;text-align:center}
+.conso .info{flex:1;min-width:0}
+.jour-titre{display:flex;justify-content:space-between;font-weight:900;margin:12px 0 2px;font-size:14px}
+.choix-ajout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choix-ajout .btn{flex-direction:column;padding:12px 6px;gap:4px}
+.choix-ajout .btn span{font-size:28px}
+.liste-choix{max-height:46vh;overflow:auto;border:2px solid var(--encre);border-radius:14px;background:#fff;padding:2px 10px}
+
 /* ---------- Courses ---------- */
 .article{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:2px dashed #eadbc8}
 .article:last-child{border-bottom:0}
@@ -228,6 +255,7 @@ table.nut td.nd{color:var(--gris);font-style:italic;font-size:12px}
 <nav class="tabs" id="tabs">
   <button data-tab="stock"><span class="ico">🧺</span>Stock<span class="pastille" id="pastille-stock" hidden></span></button>
   <button data-tab="idees"><span class="ico">🍳</span>Idées</button>
+  <button data-tab="consos"><span class="ico">📈</span>Consos<span class="pastille" id="pastille-consos" hidden>⚖️</span></button>
   <button data-tab="courses"><span class="ico">🛒</span>Courses<span class="pastille" id="pastille-courses" hidden></span></button>
   <button data-tab="reglages"><span class="ico">⚙️</span>Réglages</button>
 </nav>
@@ -245,7 +273,7 @@ table.nut td.nd{color:var(--gris);font-style:italic;font-size:12px}
    Tout est stocké localement (localStorage) sur le téléphone.
    ========================================================= */
 
-const VERSION_APPLI = "2.2.0";
+const VERSION_APPLI = "2.3.0";
 const CLE_DONNEES = "cheefme_donnees_v1";   // inventaire, courses, réglages
 const CLE_RECETTES = "cheefme_recettes_v1"; // dernière base de recettes téléchargée
 
@@ -389,7 +417,7 @@ function etatParDefaut() {
       equipement: ["plaques", "four", "micro_ondes"],
       regime: "omnivore", exclus: [], allergies: [], joursAlerte: 3
     },
-    inventaire: [], courses: [], historique: [], journal: {},
+    inventaire: [], courses: [], historique: [], journal: {}, consos: [], poids: [],
     accueilVu: false, astuceInstallMasquee: false
   };
 }
@@ -402,6 +430,9 @@ function chargerEtat() {
       const e = { ...def, ...brut, reglages: { ...def.reglages, ...(brut.reglages || {}) } };
       e.profils.forEach(completerProfil);
       e.journal = e.journal || {};
+      e.consos = e.consos || [];
+      e.poids = e.poids || [];
+      migrerJournal(e);
       return e;
     }
   } catch (e) { console.warn("Données illisibles", e); }
@@ -573,9 +604,11 @@ function afficher() {
   $("#fab").hidden = onglet !== "stock";
   const urg = etat.inventaire.filter(p => { const j = joursRestants(p.peremption); return j !== null && j <= etat.reglages.joursAlerte; }).length;
   $("#pastille-stock").hidden = !urg; $("#pastille-stock").textContent = urg;
+  const sansPesee = etat.profils.some(p => p.actif && !poidsCetteSemaine(p.id));
+  $("#pastille-consos").hidden = !sansPesee;
   const nc = etat.courses.filter(c => !c.coche).length;
   $("#pastille-courses").hidden = !nc; $("#pastille-courses").textContent = nc;
-  const vues = { stock: vueStock, idees: vueIdees, courses: vueCourses, reglages: vueReglages };
+  const vues = { stock: vueStock, idees: vueIdees, consos: vueConsos, courses: vueCourses, reglages: vueReglages };
   $("#vue").innerHTML = vues[onglet]();
 }
 function allerA(o) { onglet = o; afficher(); window.scrollTo(0, 0); }
@@ -839,11 +872,11 @@ function codeValide(c) {
   return (10 - somme % 10) % 10 === d[12];
 }
 let scan = null; // état du scanner : { flux, video, minuteur, dernier, vus, pause, lecteur }
-async function ouvrirScanner() {
+async function ouvrirScanner(mode) {
   if (scan) return;
   const zone = document.createElement("div");
   zone.id = "scanner";
-  zone.innerHTML = `<div class="haut"><span style="width:34px">${DESSINS.toque}</span><b>Scanner un produit</b><button class="croix" style="color:var(--encre);font-size:22px" data-action="fermer-scanner">✕</button></div>
+  zone.innerHTML = `<div class="haut"><span style="width:34px">${DESSINS.toque}</span><b>${mode === "conso" ? "Scanner ce que tu consommes" : "Scanner un produit"}</b><button class="croix" style="color:var(--encre);font-size:22px" data-action="fermer-scanner">✕</button></div>
     <video playsinline muted autoplay></video>
     <div class="consigne">Place le code-barres dans le cadre</div>
     <div class="cadre"></div>
@@ -851,7 +884,7 @@ async function ouvrirScanner() {
     <div id="scan-bas" class="bas"></div>`;
   document.body.appendChild(zone);
   document.body.style.overflow = "hidden";
-  scan = { dernier: "", vus: 0, pause: false, video: zone.querySelector("video") };
+  scan = { dernier: "", vus: 0, pause: false, video: zone.querySelector("video"), mode: mode || "stock" };
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return scannerIndisponible("Ton navigateur ne donne pas accès à la caméra.");
   try {
     scan.flux = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } } });
@@ -945,14 +978,15 @@ async function codeTrouve(code) {
         <button class="croix" style="padding:0 4px" data-action="scan-reprendre" aria-label="Scanner un autre">✕</button></div>
       <span class="petit">${info ? esc([info.marque, info.quantiteTexte].filter(Boolean).join(" · ")) : "Code " + code + (horsLigne ? " · fiche à remplir à la main" : " · absent d'Open Food Facts")}</span>
       ${kcal}
-      <div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn mini primaire" data-action="scan-ajouter">➕ Ajouter</button></div>
+      <div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn mini primaire" data-action="scan-ajouter">➕ ${scan.mode === "conso" ? "J'en ai pris" : "Ajouter"}</button></div>
     </div></div>`;
 }
 /** « Ajouter » : remplit le formulaire déjà ouvert, sinon ouvre un nouveau formulaire. */
 function ajouterDepuisScan() {
-  const info = scan && scan.info;
+  const info = scan && scan.info, mode = scan && scan.mode;
   fermerScanner();
   if (!info) return;
+  if (mode === "conso") return consoDepuisScan(info);
   if (!$("#f-nom")) ouvrirProduit(null);
   if (info.nom !== undefined && info.nutrition && Object.keys(info.nutrition).length) remplirFormulaire(info);
   else { $("#f-code").value = info.code; statut("Code " + info.code + " enregistré. Remplis le nom et, si tu veux, prends en photo le tableau 🏷️."); }
@@ -1118,15 +1152,15 @@ function visuel(r) {
 function carteJour() {
   const aTable = etat.profils.filter(p => p.actif);
   if (!aTable.length) return "";
-  const jour = etat.journal[dateISO(new Date())] || {};
+  const aujd = dateISO(new Date());
   const jauge = (lib, fait, but, unite) => {
     const pct = but ? Math.min(100, fait / but * 100) : 0;
     return `<div class="ligne-jauge"><span>${lib}</span><span>${Math.round(fait)} / ${Math.round(but)} ${unite}</span></div>
       <div class="jauge"><span class="${fait > but * 1.05 ? "trop" : ""}" style="width:${pct}%"></span></div>`;
   };
-  return `<div class="carte"><b>🎯 Aujourd'hui</b> <span class="petit">(se remplit quand tu touches « J'ai cuisiné »)</span>` +
+  return `<div class="carte"><b>🎯 Aujourd'hui</b> <span class="petit">(se remplit avec « J'ai cuisiné » et 📈 Consos)</span>` +
     aTable.map(p => {
-      const o = objectifsJour(p), c = jour[p.id] || {};
+      const o = objectifsJour(p), c = totauxJour(p.id, aujd);
       return `<div class="objectif-jour">
         <div class="rangee" style="justify-content:space-between"><b>${esc(p.emoji)} ${esc(p.nom || "Sans nom")}</b>
           <span class="stepper"><button class="btn mini" data-action="kcal-jour" data-id="${p.id}" data-delta="-100">−</button>
@@ -1137,7 +1171,7 @@ function carteJour() {
         ${jauge("💪 Protéines", c.proteines || 0, o.proteines, "g")}
         ${jauge("🍞 Glucides", c.glucides || 0, o.glucides, "g")}
         ${jauge("🌾 Fibres", c.fibres || 0, o.fibres, "g")}</div>
-        ${c.plats && c.plats.length ? `<div class="petit">Mangé : ${c.plats.map(esc).join(", ")} · <button class="croix" style="font-size:12px;text-decoration:underline;padding:0" data-action="jour-effacer" data-id="${p.id}">remettre à zéro</button></div>` : ""}
+        ${c.n ? `<div class="petit">${c.n} conso(s) aujourd'hui · <button class="croix" style="font-size:12px;text-decoration:underline;padding:0" data-action="voir-consos" data-id="${p.id}">voir le détail 📈</button></div>` : ""}
       </div>`;
     }).join("") + `</div>`;
 }
@@ -1266,18 +1300,483 @@ async function jaiCuisine(idR) {
   toast(`👩‍🍳 Bon appétit ! Stock mis à jour${avant - etat.inventaire.length ? " (" + (avant - etat.inventaire.length) + " produit(s) terminé(s))" : ""}`);
 }
 
-/** Ajoute la portion de chaque personne à table dans le suivi du jour. */
-function noterRepas(r) {
-  const n = nutritionPortion(r), d = dateISO(new Date());
-  const jour = etat.journal[d] ||= {};
-  for (const p of etat.profils.filter(x => x.actif)) {
-    const c = jour[p.id] ||= {};
-    const coef = Number(p.coef) || 1;
-    for (const k of ["kcal", "proteines", "glucides", "fibres"]) if (typeof n[k] === "number") c[k] = (c[k] || 0) + n[k] * coef;
-    (c.plats ||= []).push(r.nom);
+/* ================== MES CONSOS : historique et graphiques ================== */
+const NUT_SUIVIS = [
+  // clé, libellé, unité, couleur de la courbe
+  ["kcal", "Calories", "kcal", "#FF5A3C"], ["proteines", "Protéines", "g", "#2FB36B"],
+  ["glucides", "Glucides", "g", "#FFB020"], ["lipides", "Lipides", "g", "#E2559B"], ["fibres", "Fibres", "g", "#3C8DDE"],
+  ["poids", "⚖️ Poids", "kg", "#8A5CF6"]
+];
+/** Pesées d'une personne, triées par date. */
+const peseesDe = pid => etat.poids.filter(x => x.profilId === pid).sort((a, b) => a.date.localeCompare(b.date));
+/** Poids noté cette semaine (lundi → dimanche) ? */
+const poidsCetteSemaine = pid => { const l = dateISO(lundi(aujourdhui())); return etat.poids.some(x => x.profilId === pid && x.date >= l); };
+const SOURCES = { plat: "🍽️", scan: "📷", stock: "🧺", manuel: "✍️", recette: "🍽️" };
+/** Les totaux par jour de la V2 deviennent des lignes d'historique (une seule fois). */
+function migrerJournal(e) {
+  for (const [date, jour] of Object.entries(e.journal || {})) {
+    for (const [pid, c] of Object.entries(jour)) {
+      if (!c || !(c.kcal > 0)) continue;
+      e.consos.push({ id: id(), date, heure: "12:00", profilId: pid, nom: (c.plats || []).join(", ") || "Repas", source: "plat",
+        kcal: c.kcal, proteines: c.proteines ?? null, glucides: c.glucides ?? null, lipides: null, sucres: null, fibres: c.fibres ?? null, sel: null });
+      jour[pid] = c.kcalObj ? { kcalObj: c.kcalObj } : {};
+    }
   }
-  // On ne garde que les 60 derniers jours
-  Object.keys(etat.journal).sort().slice(0, -60).forEach(k => delete etat.journal[k]);
+}
+const heureNow = () => { const d = new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+/** Ajoute une consommation (valeurs déjà calculées pour la quantité mangée). */
+function ajouterConso(profilId, nom, source, valeurs, detail) {
+  const c = { id: id(), date: dateISO(new Date()), heure: heureNow(), profilId, nom, source, detail: detail || "" };
+  for (const [k] of NUTRIMENTS) c[k] = typeof valeurs[k] === "number" && isFinite(valeurs[k]) ? Math.round(valeurs[k] * 10) / 10 : null;
+  etat.consos.push(c);
+}
+/** Totaux d'une personne pour un jour donné. */
+function totauxJour(pid, date) {
+  const t = { kcal: 0, proteines: 0, glucides: 0, lipides: 0, fibres: 0, n: 0 };
+  for (const c of etat.consos) if (c.profilId === pid && c.date === date) {
+    t.n++; for (const k in t) if (k !== "n" && typeof c[k] === "number") t[k] += c[k];
+  }
+  return t;
+}
+/** Objectif d'un nutriment pour une personne et un jour (lipides = kcal restantes / 9). */
+function objectifNut(p, k, date) {
+  const o = objectifsJour(p, date);
+  if (k === "lipides") return o.kcal * Math.max(0, 100 - p.pctProt - p.pctGluc) / 100 / 9;
+  return o[k];
+}
+
+/** Ajoute la portion de chaque personne à table dans l'historique. */
+function noterRepas(r) {
+  const n = nutritionPortion(r);
+  for (const p of etat.profils.filter(x => x.actif)) {
+    const coef = Number(p.coef) || 1, v = {};
+    for (const [k] of NUTRIMENTS) v[k] = typeof n[k] === "number" ? n[k] * coef : null;
+    ajouterConso(p.id, r.nom, "plat", v, "1 portion ×" + String(coef).replace(".", ","));
+  }
+}
+
+/* ---------- État de l'écran « Mes consos » ---------- */
+const vueC = { profil: null, periode: "semaine", nut: "kcal", decalage: 0 };
+const JOURS_COURTS = ["L", "M", "M", "J", "V", "S", "D"];
+const MOIS_COURTS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+const MOIS_LONGS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+function lundi(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; }
+const ajoutJours = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const fmtNb = (v, u) => v === null || v === undefined || !isFinite(v) ? "–" : (u === "kcal" || v >= 100 ? Math.round(v) : Math.round(v * 10) / 10).toString().replace(".", ",");
+
+/** Série du poids : 12 dernières semaines (jour/semaine), le mois, ou l'année (moyenne par mois). */
+function seriePoids(p) {
+  const auj = aujourdhui(), pesees = peseesDe(p.id), cible = Number(p.poidsCible) || null;
+  if (vueC.periode === "annee") {
+    const an = auj.getFullYear() + vueC.decalage, pts = [];
+    for (let m = 0; m < 12; m++) {
+      const l = pesees.filter(x => x.date.startsWith(an + "-" + String(m + 1).padStart(2, "0")));
+      pts.push({ x: m, v: l.length ? l.reduce((s, x) => s + x.kg, 0) / l.length : null, lib: MOIS_LONGS[m] });
+    }
+    return { titre: "Année " + an, pts, xmax: 11, etiquettes: MOIS_COURTS.map((l, i) => [i, l]), objectifs: cible ? [cible] : [], poids: true, jours: [] };
+  }
+  if (vueC.periode === "mois") {
+    const deb = new Date(auj.getFullYear(), auj.getMonth() + vueC.decalage, 1), n = new Date(deb.getFullYear(), deb.getMonth() + 1, 0).getDate();
+    const pref = dateISO(deb).slice(0, 7);
+    const pts = pesees.filter(x => x.date.startsWith(pref)).map(x => ({ x: Number(x.date.slice(8)) - 1, v: x.kg, lib: new Date(x.date + "T00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) }));
+    let titre = MOIS_LONGS[deb.getMonth()] + " " + deb.getFullYear(); titre = titre[0].toUpperCase() + titre.slice(1);
+    return { titre, pts, xmax: n - 1, etiquettes: [0, 4, 9, 14, 19, 24, 29].filter(i => i < n).map(i => [i, String(i + 1)]), objectifs: cible ? [cible] : [], poids: true, jours: [] };
+  }
+  // 12 semaines glissantes, une valeur par semaine (la dernière pesée de la semaine)
+  const fin = ajoutJours(lundi(auj), 7 * vueC.decalage * 12), pts = [], etiquettes = [];
+  for (let i = 0; i < 12; i++) {
+    const debS = ajoutJours(fin, -7 * (11 - i)), finS = ajoutJours(debS, 7);
+    const l = pesees.filter(x => x.date >= dateISO(debS) && x.date < dateISO(finS));
+    pts.push({ x: i, v: l.length ? l[l.length - 1].kg : null, lib: "semaine du " + debS.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) });
+    if (i % 3 === 0 || i === 11) etiquettes.push([i, debS.toLocaleDateString("fr-FR", { day: "numeric", month: "numeric" })]);
+  }
+  return { titre: vueC.decalage === 0 ? "12 dernières semaines" : "12 semaines jusqu'au " + ajoutJours(fin, 6).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }),
+    pts, xmax: 11, etiquettes, objectifs: cible ? [cible] : [], poids: true, jours: [] };
+}
+/** Calcule la série à afficher selon la période. */
+function serie(p) {
+  const k = vueC.nut, auj = aujourdhui();
+  if (k === "poids") return seriePoids(p);
+  if (vueC.periode === "jour") {
+    const d = ajoutJours(auj, vueC.decalage), date = dateISO(d);
+    const lignes = etat.consos.filter(c => c.profilId === p.id && c.date === date).sort((a, b) => a.heure.localeCompare(b.heure));
+    let cumul = 0; const pts = [{ x: 0, v: 0, lib: "0h" }];
+    for (const c of lignes) {
+      const [h, m] = c.heure.split(":").map(Number);
+      cumul += typeof c[k] === "number" ? c[k] : 0;
+      pts.push({ x: h + m / 60, v: cumul, lib: c.heure, nom: c.nom });
+    }
+    const maintenant = vueC.decalage === 0 ? new Date().getHours() + new Date().getMinutes() / 60 : 24;
+    pts.push({ x: maintenant, v: cumul, lib: "" });
+    return { titre: vueC.decalage === 0 ? "Aujourd'hui" : vueC.decalage === -1 ? "Hier" : d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }),
+      pts, xmax: 24, etiquettes: [[0, "0h"], [6, "6h"], [12, "12h"], [18, "18h"], [24, "24h"]], cumul: true,
+      objectifs: [objectifNut(p, k, date)], jours: [date] };
+  }
+  let jours = [], titre = "", etiquettes = [];
+  if (vueC.periode === "semaine") {
+    const deb = ajoutJours(lundi(auj), 7 * vueC.decalage);
+    jours = [...Array(7)].map((_, i) => ajoutJours(deb, i));
+    titre = vueC.decalage === 0 ? "Cette semaine" : "Semaine du " + deb.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+    etiquettes = jours.map((d, i) => [i, JOURS_COURTS[i]]);
+  } else if (vueC.periode === "mois") {
+    const deb = new Date(auj.getFullYear(), auj.getMonth() + vueC.decalage, 1);
+    const n = new Date(deb.getFullYear(), deb.getMonth() + 1, 0).getDate();
+    jours = [...Array(n)].map((_, i) => new Date(deb.getFullYear(), deb.getMonth(), i + 1));
+    titre = MOIS_LONGS[deb.getMonth()] + " " + deb.getFullYear(); titre = titre[0].toUpperCase() + titre.slice(1);
+    etiquettes = jours.map((d, i) => [i, String(i + 1)]).filter(([i]) => i === 0 || (i + 1) % 5 === 0);
+  } else {
+    // Année : moyenne par jour renseigné, mois par mois
+    const an = auj.getFullYear() + vueC.decalage;
+    const pts = [], objectifs = [];
+    for (let m = 0; m < 12; m++) {
+      const n = new Date(an, m + 1, 0).getDate(); let tot = 0, nb = 0;
+      for (let j = 1; j <= n; j++) { const t = totauxJour(p.id, dateISO(new Date(an, m, j))); if (t.n) { tot += t[k]; nb++; } }
+      pts.push({ x: m, v: nb ? tot / nb : null, lib: MOIS_LONGS[m], nb });
+      objectifs.push(objectifNut(p, k, "0000-00-00"));
+    }
+    return { titre: "Année " + an, pts, xmax: 11, etiquettes: MOIS_COURTS.map((l, i) => [i, l]), objectifs, moyenne: true,
+      jours: [] };
+  }
+  const futur = d => d > auj;
+  const pts = jours.map((d, i) => { const t = totauxJour(p.id, dateISO(d)); return { x: i, v: futur(d) || !t.n ? null : t[k], vide: !t.n, lib: d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }) }; });
+  return { titre, pts, xmax: jours.length - 1, etiquettes, objectifs: jours.map(d => objectifNut(p, k, dateISO(d))), jours: jours.map(dateISO) };
+}
+
+/** Courbe lissée (Catmull-Rom → Bézier). */
+function cheminLisse(pts) {
+  if (pts.length < 2) return pts.length ? `M${pts[0][0]},${pts[0][1]}` : "";
+  let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const t = 0.18;
+    const c1 = [p1[0] + (p2[0] - p0[0]) * t, p1[1] + (p2[1] - p0[1]) * t], c2 = [p2[0] - (p3[0] - p1[0]) * t, p2[1] - (p3[1] - p1[1]) * t];
+    // On évite que la courbe passe sous zéro entre deux points
+    d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+/** Dessine le graphique en SVG (courbe animée, aire en dégradé, ligne d'objectif). */
+function graphique(se, couleur, unite) {
+  const L = 340, H = 210, g = 34, dr = 12, ht = 18, bas = 26;
+  const valeurs = se.pts.map(x => x.v).filter(v => typeof v === "number");
+  const maxObj = Math.max(...se.objectifs.filter(Number.isFinite), 0);
+  let vmin = 0, vmax = Math.max(...valeurs, maxObj, 1) * 1.15;
+  if (se.poids) {
+    // Poids : on zoome autour des valeurs (± 2 kg) pour bien voir l'évolution
+    const tout = [...valeurs, ...se.objectifs.filter(Number.isFinite)];
+    vmin = tout.length ? Math.floor(Math.min(...tout) - 2) : 50; vmax = tout.length ? Math.ceil(Math.max(...tout) + 2) * 1.0 : 90;
+  }
+  const X = x => g + (se.xmax ? x / se.xmax : 0.5) * (L - g - dr);
+  const Y = v => ht + (1 - (v - vmin) / (vmax - vmin)) * (H - ht - bas);
+  const idg = "grad" + Math.random().toString(36).slice(2, 7);
+  let svg = `<svg class="graph" viewBox="0 0 ${L} ${H}" role="img" aria-label="Graphique ${esc(unite)}">
+    <defs><linearGradient id="${idg}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${couleur}" stop-opacity=".55"/><stop offset="1" stop-color="${couleur}" stop-opacity="0"/></linearGradient></defs>`;
+  // Grille légère
+  for (let i = 0; i <= 3; i++) {
+    const v = se.poids ? vmin + (vmax - vmin) * i / 3 : vmax / 1.15 * i / 3, y = Y(v);
+    svg += `<line x1="${g}" x2="${L - dr}" y1="${y}" y2="${y}" stroke="#eadbc8" stroke-width="1.5" stroke-dasharray="${i ? "3 5" : ""}"/>
+      <text x="${g - 6}" y="${y + 4}" text-anchor="end">${fmtNb(v, unite === "kcal" ? "kcal" : "")}</text>`;
+  }
+  for (const [x, lib] of se.etiquettes) svg += `<text x="${X(x)}" y="${H - 8}" text-anchor="middle">${esc(lib)}</text>`;
+  // Ligne d'objectif (en escalier si l'objectif change selon les jours)
+  const objs = se.objectifs.filter(Number.isFinite);
+  if (objs.length) {
+    let d = "";
+    if (se.cumul || objs.every(o => o === objs[0])) d = `M${g},${Y(objs[0])} H${L - dr}`;
+    else se.objectifs.forEach((o, i) => { d += (i ? " L" : "M") + `${X(i)},${Y(o)}`; });
+    svg += `<path d="${d}" fill="none" stroke="#2B2118" stroke-width="2" stroke-dasharray="6 5" opacity=".55"/>
+      <text x="${L - dr}" y="${Y(objs[objs.length - 1]) - 6}" text-anchor="end" style="fill:#2B2118">🎯 ${fmtNb(objs[objs.length - 1], unite)} ${esc(unite)}</text>`;
+  }
+  // Courbe : segments continus de points connus
+  const connus = se.pts.filter(x => typeof x.v === "number");
+  if (vueC.periode === "mois" && connus.length && !se.poids) {
+    // Mois : barres arrondies, plus lisibles sur 30 jours
+    const lb = Math.max(3, (L - g - dr) / se.pts.length * 0.62);
+    connus.forEach((pt, i) => {
+      const h = H - bas - Y(pt.v);
+      if (h > 0.5) svg += `<rect class="barre" x="${X(pt.x) - lb / 2}" y="${Y(pt.v)}" width="${lb}" height="${h}" rx="${Math.min(4, lb / 2)}" fill="${couleur}" stroke="#2B2118" stroke-width="1.5" style="animation-delay:${i * 18}ms"/>`;
+    });
+  } else if (connus.length) {
+    const xy = connus.map(pt => [X(pt.x), Y(pt.v)]);
+    const d = se.cumul ? xy.map((q, i) => (i ? `L${q[0]},${xy[i - 1][1]} L${q[0]},${q[1]}` : `M${q[0]},${q[1]}`)).join(" ") : cheminLisse(xy);
+    if (connus.length > 1 || !se.poids) svg += `<path class="aire" d="${d} L${xy[xy.length - 1][0]},${H - bas} L${xy[0][0]},${H - bas} Z" fill="url(#${idg})"/>`;
+    svg += `
+      <path class="ombre" d="${d}" pathLength="1"/>
+      <path class="courbe" d="${d}" pathLength="1" stroke="${couleur}"/>`;
+    connus.forEach((pt, i) => {
+      if (se.cumul && (i === 0 || i === connus.length - 1)) return;
+      if (pt.vide && !se.cumul) return;
+      svg += `<circle class="point" cx="${X(pt.x)}" cy="${Y(pt.v)}" r="5" fill="#fff" stroke="#2B2118" stroke-width="2.5" style="animation-delay:${0.5 + i * 0.05}s"><title>${esc(pt.lib)} : ${fmtNb(pt.v, unite)} ${esc(unite)}${pt.nom ? " (" + esc(pt.nom) + ")" : ""}</title></circle>`;
+    });
+    // Bulle sur la dernière valeur
+    const der = [...connus].reverse().find(pt => !pt.vide || se.cumul);
+    if (der) {
+      const bx = Math.min(L - dr - 30, Math.max(g + 30, X(der.x))), by = Math.max(ht + 2, Y(der.v) - 30);
+      svg += `<g class="point" style="animation-delay:1s"><rect x="${bx - 30}" y="${by}" width="60" height="20" rx="10" fill="${couleur}" stroke="#2B2118" stroke-width="2"/>
+        <text x="${bx}" y="${by + 14}" text-anchor="middle" style="fill:#fff;font-size:12px">${fmtNb(der.v, unite)}</text></g>`;
+    }
+  }
+  return svg + `</svg>`;
+}
+/** Anneau de répartition des kcal entre protéines, glucides et lipides. */
+function anneauMacros(t) {
+  const parts = [["Protéines", t.proteines * 4, "#2FB36B"], ["Glucides", t.glucides * 4, "#FFB020"], ["Lipides", t.lipides * 9, "#E2559B"]];
+  const tot = parts.reduce((s, x) => s + x[1], 0);
+  if (!tot) return "";
+  let ang = -Math.PI / 2, arcs = "";
+  const R = 42, cx = 55, cy = 55;
+  for (const [, v, c] of parts) {
+    const a = v / tot * Math.PI * 2; if (a <= 0) continue;
+    const x1 = cx + R * Math.cos(ang), y1 = cy + R * Math.sin(ang), x2 = cx + R * Math.cos(ang + a - 0.0001), y2 = cy + R * Math.sin(ang + a - 0.0001);
+    arcs += `<path d="M${x1},${y1} A${R},${R} 0 ${a > Math.PI ? 1 : 0} 1 ${x2},${y2}" fill="none" stroke="${c}" stroke-width="16"/>`;
+    ang += a;
+  }
+  return `<div style="display:flex;align-items:center;gap:12px;margin-top:12px">
+    <svg viewBox="0 0 110 110" width="110" height="110" class="graph" style="width:110px"><circle cx="55" cy="55" r="51" fill="none" stroke="#2B2118" stroke-width="2.5"/><circle cx="55" cy="55" r="33" fill="#fff" stroke="#2B2118" stroke-width="2.5"/>${arcs}
+      <text x="55" y="59" text-anchor="middle" style="fill:#2B2118;font-size:13px">macros</text></svg>
+    <div style="display:grid;gap:4px;font-size:14px;font-weight:800">${parts.map(([l, v, c]) => `<span><span style="display:inline-block;width:12px;height:12px;border-radius:4px;background:${c};border:2px solid #2B2118;vertical-align:-1px"></span> ${l} ${Math.round(v / tot * 100)} %</span>`).join("")}
+    <span class="petit">part des calories de la période</span></div></div>`;
+}
+
+/** Bandeau de rappel si le poids de la semaine n'est pas noté. */
+function rappelPoids(p) {
+  if (poidsCetteSemaine(p.id)) return "";
+  return `<div class="carte" style="background:#EDE6FF;display:flex;gap:10px;align-items:center;padding:10px 12px">
+    <span style="font-size:26px">⚖️</span><div style="flex:1"><b>Pesée de la semaine</b><div class="petit" style="color:var(--encre)">Pas encore notée pour ${esc(p.nom || "cette personne")}.</div></div>
+    <button class="btn mini" data-action="poids-ajout">Noter</button></div>`;
+}
+function entetesConsos(p) {
+  const profils = etat.profils;
+  return `<h2>📈 Mes consos</h2>
+    <div class="puces">${profils.map(x => `<button class="puce ${x.id === p.id ? "on" : ""}" data-action="conso-profil" data-id="${x.id}">${esc(x.emoji)} ${esc(x.nom || "Sans nom")}</button>`).join("")}</div>
+    ${rappelPoids(p)}`;
+}
+function selecteurs(se) {
+  return `<div class="puces">${[["jour", vueC.nut === "poids" ? "Semaines" : "Jour"], ["semaine", "Semaine"], ["mois", "Mois"], ["annee", "Année"]].filter(([v]) => !(vueC.nut === "poids" && v === "semaine")).map(([v, l]) => `<button class="puce ${vueC.periode === v ? "on" : ""}" data-action="conso-periode" data-valeur="${v}">${l}</button>`).join("")}</div>
+    <div class="puces">${NUT_SUIVIS.map(([v, l, , c]) => `<button class="puce ${vueC.nut === v ? "on" : ""}" style="${vueC.nut === v ? `background:${c};color:#fff` : ""}" data-action="conso-nut" data-valeur="${v}">${l}</button>`).join("")}</div>
+    <div class="navper"><button class="btn mini" data-action="conso-nav" data-delta="-1">◀</button><b>${esc(se.titre)}</b>
+      <button class="btn mini" data-action="conso-nav" data-delta="1" ${vueC.decalage >= 0 ? "disabled" : ""}>▶</button></div>`;
+}
+/** Écran du poids : courbe, tuiles et liste des pesées. */
+function vuePoids(p, se, couleur) {
+  const pesees = peseesDe(p.id), der = pesees[pesees.length - 1];
+  const connus = se.pts.filter(x => typeof x.v === "number");
+  const evol = connus.length > 1 ? connus[connus.length - 1].v - connus[0].v : null;
+  const cible = Number(p.poidsCible) || null;
+  let h = entetesConsos(p) + `<button class="btn primaire plein" data-action="poids-ajout">⚖️ Noter mon poids</button>
+    <div class="carte" style="margin-top:12px">${selecteurs(se)}
+      <div class="petit" style="text-align:center;margin-bottom:4px">Poids (kg)${cible ? " · ligne pointillée = objectif" : ""}</div>
+      ${connus.length ? graphique(se, couleur, "kg") : `<div class="vide">${DESSINS.carotte}Aucune pesée sur cette période.</div>`}
+      <div class="tuiles">
+        <div class="tuile"><span>Dernière pesée</span><b>${der ? fmtNb(der.kg, "g") + " <small>kg</small>" : "–"}</b></div>
+        <div class="tuile"><span>Évolution sur la période</span><b>${evol === null ? "–" : (evol > 0 ? "+" : "") + fmtNb(evol, "g") + " <small>kg</small>"}</b></div>
+        <div class="tuile"><span>Objectif</span><b>${cible ? fmtNb(cible, "g") + " <small>kg</small>" : `<button class="croix" style="font-size:13px;text-decoration:underline;padding:0" data-action="poids-cible">Définir</button>`}</b></div>
+        <div class="tuile"><span>${cible && der ? "Écart à l'objectif" : "Nombre de pesées"}</span><b>${cible && der ? ((der.kg - cible > 0 ? "+" : "") + fmtNb(der.kg - cible, "g")) + " <small>kg</small>" : pesees.length}</b></div>
+      </div>
+      ${cible ? `<div style="text-align:right;margin-top:6px"><button class="croix" style="font-size:12px;text-decoration:underline" data-action="poids-cible">modifier l'objectif</button></div>` : ""}
+    </div><h3>🧾 Pesées</h3>`;
+  if (!pesees.length) return h + `<div class="carte vide">Note ton poids une fois par semaine, idéalement le même jour, le matin.</div>`;
+  return h + `<div class="carte" style="padding:4px 12px 10px">` + [...pesees].reverse().slice(0, 60).map((x, i, l) => {
+    const avant = l[i + 1], d = avant ? x.kg - avant.kg : null;
+    return `<div class="conso"><div class="emo">⚖️</div><div class="info"><b>${fmtNb(x.kg, "g")} kg</b>
+      <div class="petit">${new Date(x.date + "T00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}${d !== null ? ` · ${d > 0 ? "+" : ""}${fmtNb(d, "g")} kg` : ""}</div></div>
+      <button class="croix" data-action="poids-suppr" data-id="${x.id}" aria-label="Supprimer">✕</button></div>`;
+  }).join("") + `</div>`;
+}
+function ouvrirPoids() {
+  const p = etat.profils.find(x => x.id === vueC.profil), der = peseesDe(p.id).pop();
+  ouvrirModale(`<div class="entete"><h2>⚖️ Poids de ${esc(p.nom || "")}</h2><button class="croix" data-action="fermer">✕</button></div>
+    <div class="grille2"><div><label class="lib">Poids (kg)</label><input class="champ" id="pd-kg" type="number" inputmode="decimal" step="0.1" min="20" max="300" value="${der ? der.kg : ""}"></div>
+    <div><label class="lib">Date</label><input class="champ" id="pd-date" type="date" value="${dateISO(new Date())}"></div></div>
+    <button class="btn primaire plein" style="margin-top:12px" data-action="poids-valider">✅ Enregistrer</button>`);
+  setTimeout(() => { const i = $("#pd-kg"); if (i) { i.focus(); i.select(); } }, 150);
+}
+function validerPoids() {
+  const kg = Number(String($("#pd-kg").value).replace(",", ".")), date = $("#pd-date").value || dateISO(new Date());
+  if (!(kg >= 20 && kg <= 300)) { toast("Indique un poids entre 20 et 300 kg"); return; }
+  // Une seule pesée par jour : on remplace celle du même jour
+  etat.poids = etat.poids.filter(x => !(x.profilId === vueC.profil && x.date === date));
+  etat.poids.push({ id: id(), profilId: vueC.profil, date, kg: Math.round(kg * 10) / 10 });
+  sauver(); fermerModale(); vueC.nut = "poids"; if (vueC.periode === "semaine") vueC.periode = "jour"; allerA("consos"); toast("⚖️ Poids enregistré");
+}
+function ouvrirPoidsCible() {
+  const p = etat.profils.find(x => x.id === vueC.profil);
+  ouvrirModale(`<div class="entete"><h2>🎯 Objectif de poids</h2><button class="croix" data-action="fermer">✕</button></div>
+    <label class="lib">Poids visé (kg) <span class="petit">(vide = pas d'objectif)</span></label><input class="champ" id="pd-cible" type="number" inputmode="decimal" step="0.5" value="${p.poidsCible || ""}">
+    <button class="btn primaire plein" style="margin-top:12px" data-action="poids-cible-valider">✅ Enregistrer</button>`);
+}
+function vueConsos() {
+  const profils = etat.profils;
+  if (!vueC.profil || !profils.find(x => x.id === vueC.profil)) vueC.profil = (profils.find(x => x.actif) || profils[0]).id;
+  const p = profils.find(x => x.id === vueC.profil);
+  const [k, libNut, unite, couleur] = NUT_SUIVIS.find(x => x[0] === vueC.nut);
+  const se = serie(p);
+  if (k === "poids") return vuePoids(p, se, couleur);
+  // Résumé de la période
+  const joursPeriode = vueC.periode === "annee"
+    ? (() => { const an = aujourdhui().getFullYear() + vueC.decalage, l = []; for (let d = new Date(an, 0, 1); d.getFullYear() === an; d = ajoutJours(d, 1)) l.push(dateISO(d)); return l; })()
+    : se.jours;
+  const totaux = joursPeriode.map(d => ({ d, t: totauxJour(p.id, d) })).filter(x => x.t.n);
+  const moy = totaux.length ? totaux.reduce((s, x) => s + x.t[k], 0) / totaux.length : null;
+  const record = totaux.length ? totaux.reduce((a, b) => b.t[k] > a.t[k] ? b : a) : null;
+  const dansObj = totaux.filter(x => { const o = objectifNut(p, k, x.d); return o && Math.abs(x.t[k] - o) <= o * 0.1; }).length;
+  const somme = { kcal: 0, proteines: 0, glucides: 0, lipides: 0, fibres: 0 };
+  totaux.forEach(x => { for (const n in somme) somme[n] += x.t[n]; });
+  const objMoy = objectifNut(p, k);
+
+  let h = entetesConsos(p) + `
+    <button class="btn primaire plein" data-action="conso-ajout">➕ Ajouter ce que ${profils.length > 1 ? esc(p.nom || "cette personne") + " a" : "j'ai"} mangé ou bu</button>
+    <div class="carte" style="margin-top:12px">${selecteurs(se)}
+      <div class="petit" style="text-align:center;margin-bottom:4px">${libNut} ${vueC.periode === "jour" ? "cumulées dans la journée" : vueC.periode === "annee" ? "moyenne par jour, mois par mois" : "par jour"} (${esc(unite)})</div>
+      ${graphique(se, couleur, unite)}
+      <div class="tuiles">
+        <div class="tuile"><span>${vueC.periode === "jour" ? "Total du jour" : "Moyenne / jour"}</span><b>${fmtNb(vueC.periode === "jour" ? (totaux[0] ? totaux[0].t[k] : 0) : moy, unite)} <small>${esc(unite)}</small></b></div>
+        <div class="tuile"><span>Objectif / jour</span><b>${fmtNb(vueC.periode === "jour" ? se.objectifs[0] : objMoy, unite)} <small>${esc(unite)}</small></b></div>
+        ${vueC.periode === "jour" ? `<div class="tuile"><span>Reste pour atteindre l'objectif</span><b>${fmtNb(Math.max(0, se.objectifs[0] - (totaux[0] ? totaux[0].t[k] : 0)), unite)} <small>${esc(unite)}</small></b></div>
+          <div class="tuile"><span>Consos du jour</span><b>${totaux[0] ? totaux[0].t.n : 0}</b></div>`
+        : `<div class="tuile"><span>Jours dans l'objectif (±10 %)</span><b>${dansObj} / ${totaux.length}</b></div>
+          <div class="tuile"><span>Record</span><b>${record ? fmtNb(record.t[k], unite) : "–"} <small>${record ? new Date(record.d + "T00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : ""}</small></b></div>`}
+      </div>
+      ${anneauMacros(somme)}
+    </div>`;
+  // Liste de l'historique de la période
+  const ens = new Set(joursPeriode);
+  const lignes = etat.consos.filter(c => c.profilId === p.id && ens.has(c.date)).sort((a, b) => (b.date + b.heure).localeCompare(a.date + a.heure));
+  h += `<h3>🧾 Historique</h3>`;
+  if (!lignes.length) return h + `<div class="carte vide">${DESSINS.poele}Rien de noté sur cette période.<br>Touche « J'ai cuisiné » sur une recette, ou ➕ Ajouter.</div>`;
+  h += `<div class="carte" style="padding:4px 12px 10px">`;
+  let jourCourant = "";
+  for (const c of lignes.slice(0, 120)) {
+    if (c.date !== jourCourant) {
+      jourCourant = c.date; const t = totauxJour(p.id, c.date);
+      h += `<div class="jour-titre"><span>${new Date(c.date + "T00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</span><span>${Math.round(t.kcal)} kcal</span></div>`;
+    }
+    h += `<div class="conso"><div class="emo">${SOURCES[c.source] || "🍴"}</div><div class="info"><b>${esc(c.nom)}</b>
+      <div class="petit">${esc(c.heure)}${c.detail ? " · " + esc(c.detail) : ""} · ${c.kcal === null ? "kcal non disponibles" : Math.round(c.kcal) + " kcal"}${typeof c.proteines === "number" ? " · " + fmtNb(c.proteines, "g") + " g prot." : ""}</div></div>
+      <button class="croix" data-action="conso-suppr" data-id="${c.id}" aria-label="Supprimer">✕</button></div>`;
+  }
+  if (lignes.length > 120) h += `<p class="petit">… et ${lignes.length - 120} autres.</p>`;
+  return h + `</div>`;
+}
+
+/* ---------- Ajout d'une consommation ---------- */
+function ouvrirAjoutConso() {
+  const p = etat.profils.find(x => x.id === vueC.profil);
+  ouvrirModale(`<div class="entete"><h2>➕ Une conso pour ${esc(p.emoji)} ${esc(p.nom || "")}</h2><button class="croix" data-action="fermer">✕</button></div>
+    <div class="choix-ajout">
+      <button class="btn" data-action="conso-scan"><span>📷</span>Scanner un produit</button>
+      <button class="btn" data-action="conso-stock"><span>🧺</span>Depuis mon stock</button>
+      <button class="btn" data-action="conso-recette"><span>🍽️</span>Un plat de l'appli</button>
+      <button class="btn" data-action="conso-manuel"><span>✍️</span>Saisie libre</button>
+    </div>
+    <p class="petit">Astuce : « J'ai cuisiné ce plat » dans une recette ajoute déjà le repas à chaque personne à table.</p>`);
+}
+/** Demande la quantité mangée d'un aliment dont on connaît les valeurs pour 100 g. */
+function demanderQuantite(conso) {
+  // conso : { nom, source, nut100: {...}, unite: "g"|"ml", suggestion, produitId? }
+  window._consoEnCours = conso;
+  const sugg = conso.suggestions || [];
+  ouvrirModale(`<div class="entete"><h2>${esc(conso.nom)}</h2><button class="croix" data-action="fermer">✕</button></div>
+    ${conso.image ? `<img src="${esc(conso.image)}" alt="" style="height:90px;border-radius:12px;border:2px solid var(--encre);display:block;margin-bottom:8px" onerror="this.remove()">` : ""}
+    <label class="lib">Quantité consommée</label>
+    <div class="rangee" style="flex-wrap:nowrap"><input class="champ" id="c-qte" type="number" inputmode="decimal" min="0" step="any" value="${conso.suggestion || 100}"><b>${esc(conso.unite)}</b></div>
+    <div class="rangee" style="margin-top:8px">${sugg.map(([v, l]) => `<button class="puce" data-action="conso-qte" data-valeur="${v}">${esc(l)}</button>`).join("")}</div>
+    <p class="petit" id="c-apercu"></p>
+    ${conso.produitId ? `<label class="rangee" style="margin-top:6px;font-weight:700"><input type="checkbox" id="c-retirer" checked style="width:22px;height:22px;accent-color:var(--vert)"> Retirer cette quantité du stock</label>` : ""}
+    <button class="btn primaire plein" style="margin-top:12px" data-action="conso-valider">✅ Ajouter à mes consos</button>`);
+  apercuConso();
+}
+function apercuConso() {
+  const c = window._consoEnCours, q = Number(($("#c-qte") || {}).value);
+  if (!c || !$("#c-apercu")) return;
+  const n = c.nut100 || {};
+  $("#c-apercu").textContent = typeof n.kcal === "number" && isFinite(q)
+    ? `≈ ${Math.round(n.kcal * q / 100)} kcal · ${fmtNb((n.proteines || 0) * q / 100, "g")} g protéines · ${fmtNb((n.glucides || 0) * q / 100, "g")} g glucides (estimations)`
+    : "Valeurs nutritionnelles non disponibles pour ce produit : seule la quantité sera notée.";
+}
+function validerConso() {
+  const c = window._consoEnCours, q = Number($("#c-qte").value);
+  if (!c || !(q > 0)) { toast("Indique une quantité 🙂"); return; }
+  const n = c.nut100 || {}, v = {};
+  for (const [k] of NUTRIMENTS) v[k] = typeof n[k] === "number" ? n[k] * q / 100 : null;
+  ajouterConso(vueC.profil, c.nom, c.source, v, fmtNb(q, c.unite) + " " + c.unite);
+  // Retrait du stock si demandé
+  if (c.produitId && $("#c-retirer") && $("#c-retirer").checked) {
+    const pr = etat.inventaire.find(x => x.id === c.produitId);
+    if (pr) {
+      const info = ING(pr.ingId), dispo = versGrammes(pr.quantite, pr.unite, info);
+      if (dispo !== null) {
+        const reste = depuisGrammes(Math.max(0, dispo - q), pr.unite, info);
+        pr.quantite = Math.round(reste * 100) / 100;
+        if (pr.quantite <= 0.01) etat.inventaire = etat.inventaire.filter(x => x !== pr);
+      }
+    }
+  }
+  window._consoEnCours = null;
+  sauver(); fermerModale(); afficher(); toast("📈 Ajouté à tes consos");
+}
+function consoDepuisStock() {
+  const avecNut = etat.inventaire.map(pr => ({ pr, n: pr.nutrition_100g || (ING(pr.ingId) || {}).nutrition_100g || null }));
+  ouvrirModale(`<div class="entete"><h2>🧺 Depuis mon stock</h2><button class="croix" data-action="fermer">✕</button></div>
+    ${avecNut.length ? `<div class="liste-choix">${avecNut.map(({ pr, n }) => `<div class="produit" data-action="conso-choix-stock" data-id="${pr.id}">
+      <div class="emo">${(CATEGORIES[pr.categorie] || "📦").split(" ")[0]}</div><div class="info"><div class="nom">${esc(pr.nom)}</div>
+      <div class="petit">${esc(fmtQte(pr.quantite, pr.unite))}${n && typeof n.kcal === "number" ? " · " + Math.round(n.kcal) + " kcal/100 g" : " · nutrition inconnue"}</div></div></div>`).join("")}</div>`
+      : `<div class="vide">Ton stock est vide.</div>`}`);
+}
+function consoChoixStock(idP) {
+  const pr = etat.inventaire.find(x => x.id === idP), info = ING(pr.ingId);
+  const n = pr.nutrition_100g || (info || {}).nutrition_100g || null;
+  const liquide = ["ml", "cl", "l"].includes(normUnite(pr.unite));
+  const gPiece = info && info.g_par_piece;
+  const sugg = liquide ? [[250, "1 verre"], [330, "1 canette"], [500, "50 cl"]] : gPiece ? [[gPiece, "1 pièce"], [gPiece * 2, "2 pièces"]] : [[30, "30 g"], [100, "100 g"], [200, "200 g"]];
+  demanderQuantite({ nom: pr.nom, source: "stock", nut100: n, unite: liquide ? "ml" : "g", suggestion: sugg[0][0], suggestions: sugg, produitId: pr.id });
+}
+function consoDepuisRecette() {
+  const liste = [...BASE.recettes].sort((a, b) => a.nom.localeCompare(b.nom));
+  ouvrirModale(`<div class="entete"><h2>🍽️ Un plat de l'appli</h2><button class="croix" data-action="fermer">✕</button></div>
+    <div class="liste-choix">${liste.map(r => `<div class="produit" data-action="conso-choix-recette" data-id="${esc(r.id)}"><div class="emo">${esc(r.emoji || "🍽️")}</div>
+      <div class="info"><div class="nom">${esc(r.nom)}</div><div class="petit">${(n => typeof n.kcal === "number" ? Math.round(n.kcal) + " kcal / portion" : "")(nutritionPortion(r))}</div></div></div>`).join("")}</div>`);
+}
+function consoChoixRecette(idR) {
+  const r = BASE.recettes.find(x => String(x.id) === String(idR)), p = etat.profils.find(x => x.id === vueC.profil);
+  const n = nutritionPortion(r), coef = Number(p.coef) || 1;
+  ouvrirModale(`<div class="entete"><h2>${esc(r.emoji || "")} ${esc(r.nom)}</h2><button class="croix" data-action="fermer">✕</button></div>
+    <label class="lib">Combien de portions ?</label>
+    <div class="rangee">${[0.5, 1, 1.5, 2].map(x => `<button class="puce ${x === 1 ? "on" : ""}" data-action="conso-portions" data-valeur="${x}">${String(x).replace(".", ",")}</button>`).join("")}</div>
+    <p class="petit">1 portion = ta portion habituelle (×${String(coef).replace(".", ",")}), soit ≈ ${typeof n.kcal === "number" ? Math.round(n.kcal * coef) : "?"} kcal.</p>
+    <button class="btn primaire plein" data-action="conso-valider-recette" data-id="${esc(r.id)}">✅ Ajouter à mes consos</button>`);
+  window._portions = 1;
+}
+function validerConsoRecette(idR) {
+  const r = BASE.recettes.find(x => String(x.id) === String(idR)), p = etat.profils.find(x => x.id === vueC.profil);
+  const n = nutritionPortion(r), f = (Number(p.coef) || 1) * (window._portions || 1), v = {};
+  for (const [k] of NUTRIMENTS) v[k] = typeof n[k] === "number" ? n[k] * f : null;
+  ajouterConso(p.id, r.nom, "plat", v, String(window._portions || 1).replace(".", ",") + " portion(s)");
+  sauver(); fermerModale(); afficher(); toast("📈 Ajouté à tes consos");
+}
+function consoManuelle() {
+  ouvrirModale(`<div class="entete"><h2>✍️ Saisie libre</h2><button class="croix" data-action="fermer">✕</button></div>
+    <label class="lib">Quoi ?</label><input class="champ" id="m-nom" placeholder="ex. Café au lait, barre de céréales…">
+    <label class="lib">Valeurs pour ce que tu as consommé</label>
+    <div class="nut-saisie">${NUTRIMENTS.map(([k, lib, u]) => `<div><label>${lib} (${u})</label><input class="champ" type="number" inputmode="decimal" step="any" min="0" data-mnut="${k}" placeholder="${k === "kcal" ? "obligatoire" : "facultatif"}"></div>`).join("")}</div>
+    <button class="btn primaire plein" style="margin-top:12px" data-action="conso-valider-manuel">✅ Ajouter à mes consos</button>`);
+  setTimeout(() => $("#m-nom") && $("#m-nom").focus(), 150);
+}
+function validerConsoManuelle() {
+  const nom = $("#m-nom").value.trim(), v = {};
+  document.querySelectorAll("[data-mnut]").forEach(i => { v[i.dataset.mnut] = i.value === "" ? null : Number(i.value); });
+  if (!nom || !(v.kcal >= 0) || v.kcal === null) { toast("Indique au moins le nom et les kcal 🙂"); return; }
+  ajouterConso(vueC.profil, nom, "manuel", v, "");
+  sauver(); fermerModale(); afficher(); toast("📈 Ajouté à tes consos");
+}
+/** Après un scan en mode « conso » : demande la quantité bue ou mangée. */
+function consoDepuisScan(info) {
+  const liquide = ["ml", "cl", "L"].includes(info.unite);
+  const q = Number(info.quantite) * (info.unite === "cl" ? 10 : info.unite === "L" ? 1000 : info.unite === "kg" ? 1000 : 1);
+  const sugg = liquide ? [[250, "1 verre"], [330, "1 canette"]] : [[30, "30 g"], [100, "100 g"]];
+  if (q > 0 && q <= 2000) sugg.unshift([q, "tout (" + (info.quantiteTexte || q + (liquide ? " ml" : " g")) + ")"]);
+  demanderQuantite({ nom: info.nom || "Produit " + info.code, source: "scan", nut100: info.nutrition, unite: liquide ? "ml" : "g",
+    suggestion: sugg[0][0], suggestions: sugg, image: info.image });
 }
 
 /* ================== DICTÉE VOCALE (liste de courses) ================== */
@@ -1561,11 +2060,33 @@ document.addEventListener("click", async e => {
       c.kcalObj = Math.max(800, objectifsJour(p).kcal + Number(el.dataset.delta)); sauver(); afficher(); break;
     }
     case "kcal-jour-reset": { const c = (etat.journal[dateISO(new Date())] || {})[idEl]; if (c) delete c.kcalObj; sauver(); afficher(); break; }
-    case "jour-effacer": {
-      const j = etat.journal[dateISO(new Date())] || {}, c = j[idEl];
-      if (c && await confirmer("Remettre à zéro ce qui a été mangé aujourd'hui ?", "Remettre à zéro")) { j[idEl] = c.kcalObj ? { kcalObj: c.kcalObj } : {}; sauver(); afficher(); }
+    case "voir-consos": vueC.profil = idEl; vueC.periode = "jour"; vueC.decalage = 0; allerA("consos"); break;
+    case "conso-profil": vueC.profil = idEl; afficher(); break;
+    case "conso-periode": vueC.periode = el.dataset.valeur; vueC.decalage = 0; afficher(); break;
+    case "conso-nut": vueC.nut = el.dataset.valeur; if (vueC.nut === "poids" && vueC.periode === "semaine") vueC.periode = "jour"; vueC.decalage = 0; afficher(); break;
+    case "poids-ajout": ouvrirPoids(); break;
+    case "poids-valider": validerPoids(); break;
+    case "poids-cible": ouvrirPoidsCible(); break;
+    case "poids-cible-valider": { const p = etat.profils.find(x => x.id === vueC.profil), v = Number(String($("#pd-cible").value).replace(",", ".")); p.poidsCible = v >= 20 && v <= 300 ? v : null; sauver(); fermerModale(); afficher(); break; }
+    case "poids-suppr":
+      if (await confirmer("Supprimer cette pesée ?", "Supprimer")) { etat.poids = etat.poids.filter(x => x.id !== idEl); sauver(); afficher(); }
       break;
-    }
+    case "conso-nav": vueC.decalage = Math.min(0, vueC.decalage + Number(el.dataset.delta)); afficher(); break;
+    case "conso-suppr":
+      if (await confirmer("Supprimer cette conso de l'historique ?", "Supprimer")) { etat.consos = etat.consos.filter(c => c.id !== idEl); sauver(); afficher(); }
+      break;
+    case "conso-ajout": ouvrirAjoutConso(); break;
+    case "conso-scan": fermerModale(); ouvrirScanner("conso"); break;
+    case "conso-stock": consoDepuisStock(); break;
+    case "conso-choix-stock": consoChoixStock(idEl); break;
+    case "conso-recette": consoDepuisRecette(); break;
+    case "conso-choix-recette": consoChoixRecette(idEl); break;
+    case "conso-portions": window._portions = Number(el.dataset.valeur); document.querySelectorAll('[data-action="conso-portions"]').forEach(b => b.classList.toggle("on", b === el)); break;
+    case "conso-valider-recette": validerConsoRecette(idEl); break;
+    case "conso-manuel": consoManuelle(); break;
+    case "conso-valider-manuel": validerConsoManuelle(); break;
+    case "conso-qte": $("#c-qte").value = el.dataset.valeur; apercuConso(); break;
+    case "conso-valider": validerConso(); break;
     case "dicter": dicter(); break;
     case "dictee-clavier": dicteeClavier(); break;
     case "stop-dictee": if (reconnaissance) try { reconnaissance.abort(); } catch (e) { } fermerModale(); break;
@@ -1580,6 +2101,7 @@ document.addEventListener("click", async e => {
 // Saisies (recherche, réglages, profils)
 document.addEventListener("input", e => {
   const el = e.target;
+  if (el.id === "c-qte") { apercuConso(); return; }
   if (el.dataset.input === "recherche") {
     filtres.recherche = el.value;
     const pos = el.selectionStart; afficher();
