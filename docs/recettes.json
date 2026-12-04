@@ -1710,14 +1710,7 @@
     "épicé doux"
    ],
    "cout_portion_eur": 3.73,
-   "prix": 2,
-   "image": {
-    "fichier": "images/recettes/poulet-curry-coco.jpg",
-    "auteur": "Katrin Gilger",
-    "licence": "CC BY-SA 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Asian_Chicken_Curry_(4652719000).jpg"
-   }
+   "prix": 2
   },
   {
    "id": "pates-bolognaise",
@@ -1834,14 +1827,7 @@
     "classique"
    ],
    "cout_portion_eur": 2.82,
-   "prix": 2,
-   "image": {
-    "fichier": "images/recettes/pates-bolognaise.jpg",
-    "auteur": "Triplec85",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Spaghetti_Bolognese_von_Unico_Tauberbischofsheim.jpg"
-   }
+   "prix": 2
   },
   {
    "id": "chili-con-carne",
@@ -1957,14 +1943,7 @@
     "épicé"
    ],
    "cout_portion_eur": 3.69,
-   "prix": 2,
-   "image": {
-    "fichier": "images/recettes/chili-con-carne.jpg",
-    "auteur": "JIP",
-    "licence": "CC BY-SA 3.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Chili_con_carne_in_Helsinki.jpg"
-   }
+   "prix": 2
   },
   {
    "id": "saumon-patate-douce-four",
@@ -2052,8 +2031,7 @@
     "oméga-3"
    ],
    "cout_portion_eur": 5.33,
-   "prix": 3,
-   "image": null
+   "prix": 3
   },
   {
    "id": "poulet-airfryer-pommes-de-terre",
@@ -2140,14 +2118,7 @@
     "croustillant"
    ],
    "cout_portion_eur": 2.67,
-   "prix": 2,
-   "image": {
-    "fichier": "images/recettes/poulet-airfryer-pommes-de-terre.jpg",
-    "auteur": "Daderot",
-    "licence": "CC0",
-    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Chicken_breast_with_paprika_and_other_spices,_sauteed_broccoli,_and_sauteed,_sliced_potato_-_Massachusetts.jpg"
-   }
+   "prix": 2
   },
   {
    "id": "omelette-jambon-fromage",
@@ -2226,14 +2197,7 @@
     "rapide"
    ],
    "cout_portion_eur": 2.64,
-   "prix": 2,
-   "image": {
-    "fichier": "images/recettes/omelette-jambon-fromage.jpg",
-    "auteur": "John Freeman",
-    "licence": "CC BY 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by/2.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Ham_%26_Cheddar_Omelet_(1)_(38273841901).jpg"
-   }
+   "prix": 2
   },
   {
    "id": "pates-carbonara",
@@ -2307,14 +2271,7 @@
     "calorique"
    ],
    "cout_portion_eur": 2.04,
-   "prix": 2,
-   "image": {
-    "fichier": "images/recettes/pates-carbonara.jpg",
-    "auteur": "jeffreyw",
-    "licence": "CC BY 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by/2.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Spaghetti_Carbonara_2015.jpg"
-   }
+   "prix": 2
   },
   {
    "id": "bowl-poulet-avocat",
@@ -2409,8 +2366,7 @@
     "frais"
    ],
    "cout_portion_eur": 3.64,
-   "prix": 2,
-   "image": null
+   "prix": 2
   },
   {
    "id": "wraps-poulet",
@@ -2518,14 +2474,7 @@
     "à emporter"
    ],
    "cout_portion_eur": 3.35,
-   "prix": 2,
-   "image": {
-    "fichier": "images/recettes/wraps-poulet.jpg",
-    "auteur": "Viktorija N. Ivanov",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%80%D0%B0%D0%BF_%D1%81%D0%BE_%D0%BF%D0%B8%D0%BB%D0%B5%D1%88%D0%BA%D0%BE_%D0%B7%D0%B5%D0%BB%D0%B5%D1%87%D1%83%D0%BA_%D0%B8_%D0%BA%D0%B0%D1%98%D0%B3%D0%B0%D0%BD%D0%B0.jpg"
-   }
+   "prix": 2
   },
   {
    "id": "gratin-pates-jambon",
@@ -2612,8 +2561,7 @@
     "réconfort"
    ],
    "cout_portion_eur": 2.18,
-   "prix": 2,
-   "image": null
+   "prix": 2
   },
   {
    "id": "hachis-parmentier",
@@ -2701,14 +2649,7 @@
     "réconfort"
    ],
    "cout_portion_eur": 3.01,
-   "prix": 2,
-   "image": {
-    "fichier": "images/recettes/hachis-parmentier.jpg",
-    "auteur": "Daderot",
-    "licence": "CC0",
-    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Hachis_Parmentier_-_Boston,_MA.jpg"
-   }
+   "prix": 2
   },
   {
    "id": "porridge-proteine",
@@ -2788,13 +2729,6 @@
    ],
    "cout_portion_eur": 0.79,
    "prix": 1,
-   "image": {
-    "fichier": "images/recettes/porridge-proteine.jpg",
-    "auteur": "Ella Olsson from Stockholm, Sweden",
-    "licence": "CC BY 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by/2.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Banana_Oatmeal_Breakfast_Bowl_(44302857265).jpg"
-   },
    "moment": "petit_dej"
   },
   {
@@ -2868,13 +2802,6 @@
    ],
    "cout_portion_eur": 1.6,
    "prix": 1,
-   "image": {
-    "fichier": "images/recettes/oeufs-brouilles-avocat.jpg",
-    "auteur": "Rberchie",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Scrambled_eggs_with_avocado.jpg"
-   },
    "moment": "petit_dej"
   },
   {
@@ -2962,14 +2889,7 @@
     "anti-gaspi"
    ],
    "cout_portion_eur": 2.31,
-   "prix": 2,
-   "image": {
-    "fichier": "images/recettes/riz-cantonais.jpg",
-    "auteur": "Arnaud 25",
-    "licence": "CC0",
-    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Riz_cantonais.jpg"
-   }
+   "prix": 2
   },
   {
    "id": "quesadillas-poulet",
@@ -3063,14 +2983,7 @@
     "tex-mex"
    ],
    "cout_portion_eur": 3.13,
-   "prix": 2,
-   "image": {
-    "fichier": "images/recettes/quesadillas-poulet.jpg",
-    "auteur": "Tomwsulcer",
-    "licence": "CC0",
-    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Chicken_Quesadilla_dish_at_Latin_Bistro_restaurant_Summit_NJ.JPG"
-   }
+   "prix": 2
   },
   {
    "id": "dinde-creme-champignons",
@@ -3164,8 +3077,7 @@
     "crème"
    ],
    "cout_portion_eur": 3.94,
-   "prix": 2,
-   "image": null
+   "prix": 2
   },
   {
    "id": "filet-mignon-moutarde",
@@ -3252,8 +3164,7 @@
     "dimanche"
    ],
    "cout_portion_eur": 4.19,
-   "prix": 3,
-   "image": null
+   "prix": 3
   },
   {
    "id": "shakshuka",
@@ -3369,14 +3280,7 @@
     "épicé doux"
    ],
    "cout_portion_eur": 2.2,
-   "prix": 2,
-   "image": {
-    "fichier": "images/recettes/shakshuka.jpg",
-    "auteur": "Junbinhuang",
-    "licence": "CC BY 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by/4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Shakshuka_Dish.jpg"
-   }
+   "prix": 2
   },
   {
    "id": "pates-thon-tomate",
@@ -3478,14 +3382,7 @@
     "économique"
    ],
    "cout_portion_eur": 2.55,
-   "prix": 2,
-   "image": {
-    "fichier": "images/recettes/pates-thon-tomate.jpg",
-    "auteur": "Miyuki Meinaka",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Spaghetti_with_skipjack_tuna_sauce.jpg"
-   }
+   "prix": 2
   },
   {
    "id": "crevettes-ail-riz",
@@ -3579,14 +3476,7 @@
     "rapide"
    ],
    "cout_portion_eur": 4.01,
-   "prix": 3,
-   "image": {
-    "fichier": "images/recettes/crevettes-ail-riz.jpg",
-    "auteur": "Zheng Zhou",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Butter_Garlic_Shrimp_(with_rice),_Haleiwa,_Hawaii.jpg"
-   }
+   "prix": 3
   },
   {
    "id": "pancakes-proteines",
@@ -3682,7 +3572,6 @@
    ],
    "cout_portion_eur": 0.89,
    "prix": 1,
-   "image": null,
    "moment": "petit_dej"
   },
   {
@@ -3784,8 +3673,7 @@
     "oriental"
    ],
    "cout_portion_eur": 3.7,
-   "prix": 2,
-   "image": null
+   "prix": 2
   },
   {
    "id": "dhal-lentilles-corail",
@@ -3893,8 +3781,7 @@
     "épicé doux"
    ],
    "cout_portion_eur": 1.39,
-   "prix": 1,
-   "image": null
+   "prix": 1
   },
   {
    "id": "frittata-pommes-de-terre",
@@ -3982,14 +3869,7 @@
     "végétarien"
    ],
    "cout_portion_eur": 1.82,
-   "prix": 1,
-   "image": {
-    "fichier": "images/recettes/frittata-pommes-de-terre.jpg",
-    "auteur": "Kolforn",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:-2019-10-27_Potato_%26_onion_frittata,_Cromer.JPG"
-   }
+   "prix": 1
   },
   {
    "id": "burger-maison-frites-patate-douce",
@@ -4098,14 +3978,7 @@
     "week-end"
    ],
    "cout_portion_eur": 3.24,
-   "prix": 2,
-   "image": {
-    "fichier": "images/recettes/burger-maison-frites-patate-douce.jpg",
-    "auteur": "Orderinchaos",
-    "licence": "CC BY 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by/4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Grilld_burger_and_sweet_potato_fries.jpg"
-   }
+   "prix": 2
   },
   {
    "id": "tofu-saute-nouilles",
@@ -4206,14 +4079,7 @@
     "asiatique"
    ],
    "cout_portion_eur": 2.86,
-   "prix": 2,
-   "image": {
-    "fichier": "images/recettes/tofu-saute-nouilles.jpg",
-    "auteur": "Andy Li",
-    "licence": "CC0",
-    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Beef_Stir_Fried_Noodles_and_Tofu_Chilli_Don_-_Pompoko_2023-07-10.jpg"
-   }
+   "prix": 2
   },
   {
    "id": "quiche-lorraine",
@@ -4307,14 +4173,7 @@
     "à préparer à l'avance"
    ],
    "cout_portion_eur": 1.47,
-   "prix": 1,
-   "image": {
-    "fichier": "images/recettes/quiche-lorraine.jpg",
-    "auteur": "Arnaud 25",
-    "licence": "CC0",
-    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Quiche_lorraine_04.jpg"
-   }
+   "prix": 1
   },
   {
    "id": "pates-pesto-poulet",
@@ -4402,14 +4261,7 @@
     "rapide"
    ],
    "cout_portion_eur": 2.68,
-   "prix": 2,
-   "image": {
-    "fichier": "images/recettes/pates-pesto-poulet.jpg",
-    "auteur": "Kunokuno",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Chicken_Pesto_Pasta.jpg"
-   }
+   "prix": 2
   },
   {
    "id": "mug-cake-chocolat",
@@ -4488,14 +4340,7 @@
     "express"
    ],
    "cout_portion_eur": 0.75,
-   "prix": 1,
-   "image": {
-    "fichier": "images/recettes/mug-cake-chocolat.jpg",
-    "auteur": "Mimschka",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Tassenkuchen_.jpg"
-   }
+   "prix": 1
   },
   {
    "id": "cabillaud-papillote",
@@ -4589,14 +4434,7 @@
     "léger"
    ],
    "cout_portion_eur": 4.73,
-   "prix": 3,
-   "image": {
-    "fichier": "images/recettes/cabillaud-papillote.jpg",
-    "auteur": "stu_spivack",
-    "licence": "CC BY-SA 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Cod_en_papillote.jpg"
-   }
+   "prix": 3
   },
   {
    "id": "salade-poulet-crudites",
@@ -4697,14 +4535,7 @@
     "salade"
    ],
    "cout_portion_eur": 2.95,
-   "prix": 2,
-   "image": {
-    "fichier": "images/recettes/salade-poulet-crudites.jpg",
-    "auteur": "BOSTON66",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Grilled_Chicken_Vegetable_Salad.jpg"
-   }
+   "prix": 2
   },
   {
    "id": "soupe-poireaux-pommes-de-terre",
@@ -4786,8 +4617,7 @@
     "hiver"
    ],
    "cout_portion_eur": 1.07,
-   "prix": 1,
-   "image": null
+   "prix": 1
   },
   {
    "id": "veloute-carottes-cumin",
@@ -4875,8 +4705,7 @@
     "végétarien"
    ],
    "cout_portion_eur": 0.9,
-   "prix": 1,
-   "image": null
+   "prix": 1
   },
   {
    "id": "poelee-crevettes-courgettes",
@@ -4970,8 +4799,7 @@
     "léger"
    ],
    "cout_portion_eur": 3.84,
-   "prix": 2,
-   "image": null
+   "prix": 2
   },
   {
    "id": "salade-thon-pois-chiches",
@@ -5069,8 +4897,7 @@
     "placard"
    ],
    "cout_portion_eur": 2.3,
-   "prix": 2,
-   "image": null
+   "prix": 2
   },
   {
    "id": "omelette-epinards-feta",
@@ -5142,8 +4969,7 @@
     "végétarien"
    ],
    "cout_portion_eur": 1.57,
-   "prix": 1,
-   "image": null
+   "prix": 1
   },
   {
    "id": "ratatouille-oeufs",
@@ -5244,8 +5070,7 @@
     "végétarien"
    ],
    "cout_portion_eur": 2.31,
-   "prix": 2,
-   "image": null
+   "prix": 2
   },
   {
    "id": "taboule-quinoa-feta",
@@ -5338,8 +5163,7 @@
     "frais"
    ],
    "cout_portion_eur": 1.87,
-   "prix": 1,
-   "image": null
+   "prix": 1
   },
   {
    "id": "poulet-brocoli-soja",
@@ -5433,8 +5257,7 @@
     "asiatique"
    ],
    "cout_portion_eur": 3.15,
-   "prix": 2,
-   "image": null
+   "prix": 2
   },
   {
    "id": "saumon-micro-ondes",
@@ -5513,8 +5336,7 @@
     "express"
    ],
    "cout_portion_eur": 3.97,
-   "prix": 2,
-   "image": null
+   "prix": 2
   },
   {
    "id": "courgettes-farcies",
@@ -5602,8 +5424,7 @@
     "légumes"
    ],
    "cout_portion_eur": 2.9,
-   "prix": 2,
-   "image": null
+   "prix": 2
   },
   {
    "id": "bowl-fromage-blanc-framboises",
@@ -5666,7 +5487,6 @@
    ],
    "cout_portion_eur": 1.33,
    "prix": 1,
-   "image": null,
    "moment": "petit_dej"
   },
   {
@@ -5768,8 +5588,7 @@
     "épicé doux"
    ],
    "cout_portion_eur": 2.97,
-   "prix": 2,
-   "image": null
+   "prix": 2
   },
   {
    "id": "dinde-citron-haricots-verts",
@@ -5856,8 +5675,7 @@
     "rapide"
    ],
    "cout_portion_eur": 2.99,
-   "prix": 2,
-   "image": null
+   "prix": 2
   },
   {
    "id": "soupe-lentilles-carottes",
@@ -5944,8 +5762,7 @@
     "hiver"
    ],
    "cout_portion_eur": 0.75,
-   "prix": 1,
-   "image": null
+   "prix": 1
   },
   {
    "id": "pommes-cuites-cannelle",
@@ -6010,8 +5827,7 @@
     "fruit"
    ],
    "cout_portion_eur": 0.62,
-   "prix": 1,
-   "image": null
+   "prix": 1
   },
   {
    "id": "wrap-leger-dinde",
@@ -6111,8 +5927,7 @@
     "à emporter"
    ],
    "cout_portion_eur": 2.19,
-   "prix": 2,
-   "image": null
+   "prix": 2
   }
  ]
 }

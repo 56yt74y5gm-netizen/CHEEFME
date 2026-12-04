@@ -1197,12 +1197,9 @@ function carteRecette(a) {
     ${a.manquants.length ? `<div class="manque">🛒 À acheter : ${a.manquants.map(m => esc(nomIng(m.ri))).join(", ")}</div>` : ""}
     </div></div>`;
 }
-/** Photo du plat si elle existe, sinon l'emoji (aussi si la photo ne charge pas). */
+/** Illustration du plat (emoji dessiné). */
 function visuel(r) {
-  const emo = `<div class="emo">${esc(r.emoji || "🍽️")}</div>`;
-  const f = r.image && r.image.fichier;
-  if (!f) return emo;
-  return `<img class="vignette" src="${esc(f)}" alt="${esc(r.nom)}" loading="lazy" onerror="this.outerHTML=this.dataset.repli" data-repli="${esc(emo)}">`;
+  return `<div class="emo">${esc(r.emoji || "🍽️")}</div>`;
 }
 /** Carte « Aujourd'hui » : objectifs kcal / protéines / glucides / fibres de chaque personne. */
 function carteJour() {
@@ -1287,8 +1284,6 @@ function ouvrirRecette(idR) {
 
   ouvrirModale(`
     <div class="entete"><span style="font-size:40px">${esc(r.emoji || "🍽️")}</span><h2>${esc(r.nom)}</h2><button class="croix" data-action="fermer">✕</button></div>
-    ${r.image && r.image.fichier ? `<img class="photo-plat" src="${esc(r.image.fichier)}" alt="${esc(r.nom)}" onerror="this.remove()">
-      <div class="credit">📷 ${esc(r.image.auteur || "Auteur inconnu")}${r.image.licence ? " · " + (r.image.licence_url ? `<a href="${esc(r.image.licence_url)}" target="_blank" rel="noopener">${esc(r.image.licence)}</a>` : esc(r.image.licence)) : ""}${r.image.source_url ? ` · <a href="${esc(r.image.source_url)}" target="_blank" rel="noopener">source</a>` : ""}</div>` : ""}
     <div class="rangee">${prixHTML(r.prix)}${r.cout_portion_eur ? `<span class="badge">≈ ${String(Number(r.cout_portion_eur).toFixed(2)).replace(".", ",")} € / portion</span>` : ""}</div>
     <div class="rangee" style="margin-top:6px">
       <span class="badge">🔪 ${Number(r.temps_preparation) || 0} min</span><span class="badge">🔥 ${Number(r.temps_cuisson) || 0} min</span>
