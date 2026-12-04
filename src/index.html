@@ -408,6 +408,24 @@ mark{background:var(--orange-clair);color:inherit;border-radius:4px;padding:0 1p
 .resume-jour{flex:1;display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:flex-end;font-weight:800;font-size:14px}
 .resume-jour i,.mini-jour i{font-style:normal;color:var(--gris);font-weight:600}
 .resume-jour>i{font-size:12px;align-self:center}
+/* Objectifs du quotidien : assiette en 3 parts */
+.objectifs-quot{background:var(--creme);border-radius:16px;padding:10px 12px}
+.assiette{display:grid;gap:6px;margin-top:6px}
+.assiette-dessin{justify-self:center}
+.assiette-svg{width:170px;height:170px;display:block}
+.assiette-svg path,.assiette-svg circle{transition:fill .2s}
+.assiette-curseurs{display:grid;gap:8px;min-width:0}
+.curseur-part{display:block}
+.lib-part{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800}
+.lib-part i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.lib-part b{margin-left:auto;color:var(--f);font-variant-numeric:tabular-nums;white-space:nowrap}
+.curseur-part input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:none;margin:0}
+.curseur-part input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:var(--c);opacity:.9}
+.curseur-part input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:var(--c)}
+.curseur-part input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:#fff;border:3px solid var(--f);box-shadow:var(--ombre)}
+.curseur-part input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--f)}
+.macros-fines{margin-top:8px}
+.macros-fines>summary{cursor:pointer;font-size:14px;font-weight:800;color:var(--gris);padding:6px 0}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -3486,6 +3504,79 @@ function transfererCoches() {
 }
 
 /* ================== ONGLET RÉGLAGES ================== */
+/* ---------- Assiette idéale (Réglages > Objectifs du quotidien) : protéines / féculents / légumes en % ---------- */
+const PARTS_ASSIETTE = [
+  ["proteine", "Protéines", "#F08A6E", "#B93A1E"],
+  ["feculent", "Féculents", "#FFC857", "#8A5A00"],
+  ["legume", "Légumes", "#86C96F", "#2F6B22"]
+];
+const ASSIETTE_DEFAUT = { proteine: { proteine: 35, feculent: 30, legume: 35 }, equilibre: { proteine: 25, feculent: 25, legume: 50 }, leger: { proteine: 25, feculent: 15, legume: 60 } };
+/** Répartition de l'assiette d'un profil (valeurs par défaut selon son objectif). */
+function assietteDe(p) {
+  const a = p.assiette;
+  if (a && PARTS_ASSIETTE.every(([k]) => isFinite(a[k])) && Math.round(PARTS_ASSIETTE.reduce((t, [k]) => t + a[k], 0)) === 100) return a;
+  return { ...(ASSIETTE_DEFAUT[p.objectif] || ASSIETTE_DEFAUT.equilibre) };
+}
+/** Petits dessins posés dans chaque part (centrés sur 0,0). */
+const DECOR_ASSIETTE = {
+  proteine: `<ellipse cx="-3" cy="0" rx="9" ry="7" fill="#C9502F"/><rect x="4" y="-2" width="9" height="4" rx="2" fill="#FFF3E6"/><circle cx="14" cy="-3" r="2.6" fill="#FFF3E6"/><circle cx="14" cy="3" r="2.6" fill="#FFF3E6"/>`,
+  feculent: `<g fill="#FFF7E0"><ellipse cx="-6" cy="-3" rx="4" ry="2" transform="rotate(-20 -6 -3)"/><ellipse cx="3" cy="-5" rx="4" ry="2" transform="rotate(15 3 -5)"/><ellipse cx="-2" cy="3" rx="4" ry="2" transform="rotate(35 -2 3)"/><ellipse cx="7" cy="3" rx="4" ry="2" transform="rotate(-10 7 3)"/></g>`,
+  legume: `<path d="M-8 6C-8-4 0-9 9-9 9 1 3 7-8 6z" fill="#3F8F2E"/><path d="M-6 4L5-5" stroke="#CFEABF" stroke-width="1.5" stroke-linecap="round"/>`
+};
+/** Dessin de l'assiette coupée en 3 parts proportionnelles aux %. */
+function svgAssiette(a) {
+  const R = 58, cx = 80, cy = 80;
+  let angle = -90, parts = "";
+  const pt = (deg, r) => [cx + r * Math.cos(deg * Math.PI / 180), cy + r * Math.sin(deg * Math.PI / 180)];
+  for (const [k, , coul, fonce] of PARTS_ASSIETTE) {
+    const v = a[k], ouv = v / 100 * 360;
+    if (v <= 0) continue;
+    const [x1, y1] = pt(angle, R), [x2, y2] = pt(angle + ouv, R), milieu = angle + ouv / 2;
+    parts += ouv >= 359.9 ? `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${coul}"/>`
+      : `<path d="M${cx} ${cy}L${x1.toFixed(2)} ${y1.toFixed(2)}A${R} ${R} 0 ${ouv > 180 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z" fill="${coul}"/>`;
+    const [dx, dy] = pt(milieu, R * 0.56);
+    if (v >= 12) parts += `<g transform="translate(${dx.toFixed(1)} ${(dy - 6).toFixed(1)})">${DECOR_ASSIETTE[k]}</g>
+      <text x="${dx.toFixed(1)}" y="${(dy + 15).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="900" fill="${fonce}">${Math.round(v)} %</text>`;
+    angle += ouv;
+  }
+  // traits de séparation blancs entre les parts
+  let ang = -90, traits = "";
+  for (const [k] of PARTS_ASSIETTE) { if (a[k] > 0 && a[k] < 100) { const [x, y] = pt(ang, R); traits += `<path d="M${cx} ${cy}L${x.toFixed(2)} ${y.toFixed(2)}"/>`; } ang += a[k] / 100 * 360; }
+  return `<svg viewBox="0 0 160 160" class="assiette-svg" role="img" aria-label="Assiette : ${PARTS_ASSIETTE.map(([k, l]) => l + " " + Math.round(a[k]) + " %").join(", ")}">
+    <ellipse cx="80" cy="148" rx="58" ry="7" fill="#3A2A20" opacity=".08"/>
+    <circle cx="80" cy="80" r="76" fill="#fff"/><circle cx="80" cy="80" r="76" fill="none" stroke="#F1E6DA" stroke-width="2"/>
+    <circle cx="80" cy="80" r="64" fill="#FFFBF5"/>
+    ${parts}<g stroke="#fff" stroke-width="3" stroke-linecap="round">${traits}</g>
+    <circle cx="80" cy="80" r="58" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>
+  </svg>`;
+}
+/** Assiette + 3 curseurs (le total reste à 100 %). */
+function blocAssiette(p) {
+  const a = assietteDe(p);
+  return `<div class="assiette" id="assiette-${p.id}">
+    <div class="assiette-dessin">${svgAssiette(a)}</div>
+    <div class="assiette-curseurs">${PARTS_ASSIETTE.map(([k, lib, coul, fonce]) => `<label class="curseur-part" style="--c:${coul};--f:${fonce}">
+      <span class="lib-part"><i></i>${lib}<b data-val="${k}">${Math.round(a[k])} %</b></span>
+      <input type="range" min="5" max="90" step="5" value="${a[k]}" data-assiette="${p.id}" data-part="${k}" aria-label="${lib} en % de l'assiette"></label>`).join("")}
+    </div></div>`;
+}
+/** Change une part : les deux autres se partagent le reste en gardant leurs proportions. Mise à jour sans tout redessiner (le curseur reste sous le doigt). */
+function reglerAssiette(idP, part, valeur) {
+  const p = etat.profils.find(x => x.id === idP); if (!p) return;
+  const a = { ...assietteDe(p) }, v = Math.max(5, Math.min(90, Math.round(valeur / 5) * 5));
+  const autres = PARTS_ASSIETTE.map(([k]) => k).filter(k => k !== part);
+  const reste = 100 - v, total = autres.reduce((t, k) => t + a[k], 0);
+  a[part] = v;
+  autres.forEach(k => { a[k] = Math.max(5, total ? Math.round(a[k] / total * reste / 5) * 5 : Math.round(reste / 10) * 5); });
+  a[autres[1]] = reste - a[autres[0]]; // corrige l'arrondi : total = 100
+  p.assiette = a;
+  const zone = document.getElementById("assiette-" + idP); if (!zone) return;
+  zone.querySelector(".assiette-dessin").innerHTML = svgAssiette(a);
+  PARTS_ASSIETTE.forEach(([k]) => {
+    zone.querySelector(`[data-val="${k}"]`).textContent = Math.round(a[k]) + " %";
+    if (k !== part) zone.querySelector(`[data-part="${k}"]`).value = a[k];
+  });
+}
 function vueReglages() {
   const g = etat.reglages;
   const selTemps = (champ, val) => `<select class="champ" data-reglage="${champ}">${TEMPS.map(t => `<option value="${t}" ${t === Number(val) ? "selected" : ""}>${t >= 999 ? "Pas de limite" : t + " min"}</option>`).join("")}</select>`;
@@ -3505,7 +3596,9 @@ function vueReglages() {
           <select class="champ" data-profil="${p.id}" data-champ="objectif">${Object.entries(OBJECTIFS).map(([k, v]) => `<option value="${k}" ${k === p.objectif ? "selected" : ""}>${v.libelle}</option>`).join("")}</select>
           <select class="champ" data-profil="${p.id}" data-champ="coef">${[0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6].map(c => `<option value="${c}" ${Number(p.coef) === c ? "selected" : ""}>Portion ×${String(c).replace(".", ",")}</option>`).join("")}</select>
         </div>
-        <div style="background:var(--creme);border-radius:12px;padding:6px 8px"><div class="petit" style="color:var(--encre);font-weight:800">🎯 Objectifs du quotidien</div>
+        <div class="objectifs-quot"><div class="petit" style="color:var(--encre);font-weight:800">🎯 Objectifs du quotidien</div>
+          ${blocAssiette(p)}
+          <details class="macros-fines"><summary>🔥 Calories, fibres et macros</summary>
           <div class="grille2">
             <div><label class="lib">🔥 kcal / jour</label><input class="champ" type="number" inputmode="numeric" step="50" min="800" max="6000" value="${p.kcal}" data-profil="${p.id}" data-champ="kcal"></div>
             <div><label class="lib">🌾 Fibres (g/jour)</label><input class="champ" type="number" inputmode="numeric" min="0" max="80" value="${p.fibres}" data-profil="${p.id}" data-champ="fibres"></div>
@@ -3513,6 +3606,7 @@ function vueReglages() {
             <div><label class="lib">🍞 Glucides (% kcal)</label><input class="champ" type="number" inputmode="numeric" min="5" max="80" value="${p.pctGluc}" data-profil="${p.id}" data-champ="pctGluc"></div>
           </div>
           <p class="petit">Soit ${Math.round(p.kcal * p.pctProt / 400)} g de protéines et ${Math.round(p.kcal * p.pctGluc / 400)} g de glucides par jour. Le reste des kcal (${Math.max(0, 100 - p.pctProt - p.pctGluc)} %) vient des lipides. Tu peux ajuster l'objectif kcal jour par jour dans 🍳 Idées.</p>
+          </details>
         </div>
         </div></div>`).join("")}
     <button class="btn mini" style="margin-top:10px" data-action="ajout-profil">➕ Ajouter une personne</button>
@@ -3947,6 +4041,7 @@ document.addEventListener("input", e => {
   const el = e.target;
   if (el.id === "c-qte") { apercuConso(); return; }
   if (el.hasAttribute("data-filtre-liste")) { filtrerListe(el); return; }
+  if (el.dataset.assiette) { reglerAssiette(el.dataset.assiette, el.dataset.part, Number(el.value)); return; }
   if (el.dataset.input === "recherche") {
     filtres.recherche = el.value;
     const pos = el.selectionStart; afficher();
@@ -3956,6 +4051,7 @@ document.addEventListener("input", e => {
 document.addEventListener("change", e => {
   const el = e.target;
   if (el.dataset.filtreSel) { filtres[el.dataset.filtreSel] = el.value; afficher(); return; }
+  if (el.dataset.assiette) { sauver(); return; } // curseur de l'assiette relâché : on enregistre
   if (el.dataset.reglage) {
     const v = el.value; etat.reglages[el.dataset.reglage] = isNaN(Number(v)) ? v : Number(v); sauver(); afficher();
   } else if (el.dataset.liste) {
@@ -3966,7 +4062,7 @@ document.addEventListener("change", e => {
     if (nombres.includes(ch)) { const v = Number(el.value); if (!isFinite(v) || v < 0) return; p[ch] = v; }
     else p[ch] = el.value.trim();
     if (ch === "objectif") { // valeurs conseillées selon l'objectif
-      const o = OBJECTIFS[el.value]; Object.assign(p, { coef: o.coef, kcal: o.kcal, pctProt: o.pctProt, pctGluc: o.pctGluc, fibres: o.fibres });
+      const o = OBJECTIFS[el.value]; Object.assign(p, { coef: o.coef, kcal: o.kcal, pctProt: o.pctProt, pctGluc: o.pctGluc, fibres: o.fibres, assiette: { ...(ASSIETTE_DEFAUT[el.value] || ASSIETTE_DEFAUT.equilibre) } });
     }
     sauver(); afficher();
   } else if (el.id === "import" && el.files[0]) importer(el.files[0]);
