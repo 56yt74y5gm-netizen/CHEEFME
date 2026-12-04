@@ -3,7 +3,8 @@
    version (appli + recettes) ; sans internet on sert la copie en cache. */
 const CACHE = "cheefme-__VERSION__";
 const FICHIERS = ["./", "./index.html", "./manifest.webmanifest", "./recettes.json",
-  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
+  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
+  "./fonts/baloo2.woff2", "./fonts/nunito.woff2"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(FICHIERS.map(f => c.add(f)))));

@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" fill="#FF5A3C"/>
-<circle cx="256" cy="270" r="190" fill="#FFF6E9" stroke="#2B2118" stroke-width="18"/>
-<g transform="translate(96 100) scale(5)">
-<path d="M17 41c-10-2-10-18 3-18 0-11 15-15 19-6 9-6 20 3 14 12 6 6 0 15-7 12z" fill="#fff" stroke="#2B2118" stroke-width="3" stroke-linejoin="round"/>
-<rect x="17" y="40" width="30" height="13" rx="4" fill="#FFB020" stroke="#2B2118" stroke-width="3"/>
-<path d="M26 40v-8M38 40v-8" stroke="#2B2118" stroke-width="2.6" stroke-linecap="round"/>
+<!-- Icône CHEEFME « Marché frais » : toque sur assiette pêche, fond paprika -->
+<rect width="512" height="512" fill="#E0482A"/>
+<circle cx="256" cy="268" r="184" fill="#FFD8C2"/>
+<circle cx="256" cy="268" r="150" fill="#FFFBF5"/>
+<g transform="translate(96 92) scale(5)">
+<path d="M18 42c-10-2-10-17 3-17 0-11 14-14 18-6 9-6 20 3 14 12 6 6 0 14-7 11z" fill="#fff" stroke="#5A4636" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="18" y="41" width="28" height="12" rx="5" fill="#E0482A"/>
+<path d="M27 41v-7M37 41v-7" stroke="#5A4636" stroke-width="2" stroke-linecap="round" opacity=".5"/>
 </g>
+<circle cx="118" cy="120" r="16" fill="#FFC857"/><circle cx="400" cy="410" r="12" fill="#4CAF50"/>
 </svg>
