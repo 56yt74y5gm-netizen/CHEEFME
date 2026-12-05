@@ -426,6 +426,45 @@ mark{background:var(--orange-clair);color:inherit;border-radius:4px;padding:0 1p
 .curseur-part input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--f)}
 .macros-fines{margin-top:8px}
 .macros-fines>summary{cursor:pointer;font-size:14px;font-weight:800;color:var(--gris);padding:6px 0}
+/* Budget, ticket de caisse, bilan de la semaine */
+.niv-budget{background:var(--bleuet);color:#24456B}
+.sous-titre-sec{font-family:"Nunito",sans-serif;font-size:13px;font-weight:800;opacity:.8;margin-left:8px;white-space:nowrap}
+.cout-liste{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;background:var(--bleuet);color:#24456B;border-radius:14px;padding:8px 12px;font-weight:800;font-size:14px;margin:0 0 12px}
+.cout-liste small{font-weight:600;opacity:.85}
+.jauge{height:10px;border-radius:99px;background:var(--trait);overflow:hidden;margin:2px 0 6px}
+.jauge i{display:block;height:100%;background:var(--vert);border-radius:99px}
+.jauge.depasse i{background:var(--tomate)}
+.barres-sem{display:flex;align-items:flex-end;gap:6px;height:112px;margin:12px 0 4px}
+.barre-sem{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;font-size:10.5px;color:var(--gris);font-weight:800;min-width:0}
+.barre-sem i{display:block;width:100%;min-height:3px;border-radius:8px 8px 3px 3px;background:#C7DBF4}
+.barre-sem.actuelle i{background:#4A8FD9}
+.barre-sem.depasse i{background:var(--tomate)}
+.barre-sem em{font-style:normal;color:var(--encre);font-size:11px}
+.barre-sem span{white-space:nowrap}
+.budget-reglage{display:flex;align-items:center;gap:6px;color:var(--encre)!important;font-weight:800}
+.budget-reglage .champ{width:84px;min-height:36px;padding:4px 8px;text-align:right}
+.actions-courses{display:grid;gap:10px;margin-top:6px}
+.lien{background:none;border:0;color:var(--gris);font-weight:800;text-decoration:underline;padding:6px;cursor:pointer}
+.ticket-liste{max-height:52vh;overflow:auto;margin:0 -4px;padding:0 4px}
+.ticket-ligne{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1.5px solid var(--trait)}
+.ticket-ligne input[type=checkbox]{width:22px;height:22px;accent-color:var(--vert);flex:none}
+.ticket-ligne .info{flex:1;min-width:0}
+.ticket-ligne .nom-tk{width:100%;border:0;background:none;font-weight:800;padding:2px 0;border-bottom:1.5px dashed var(--trait);border-radius:0}
+.ticket-ligne .nom-tk:focus{outline:none;border-bottom-color:var(--vert)}
+.ticket-ligne.off .info,.ticket-ligne.off .prix-tk{opacity:.4}
+.prix-tk{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ticket-total{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-weight:800}
+.ticket-total span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ticket-total .champ{width:96px;text-align:right}
+.bilan-assiettes{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
+.bilan-assiettes figure{margin:0}
+.bilan-assiettes .assiette-svg{width:100%;max-width:150px;height:auto;margin:0 auto}
+.bilan-assiettes figcaption{font-size:13px;font-weight:800;color:var(--gris)}
+.bilan-verdict{font-weight:800;margin:10px 0 8px}
+.puces-bilan{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.puce-bilan{border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;background:var(--vert-clair);color:#24561F}
+.puce-bilan.bas{background:var(--orange-clair);color:#6B4400}
+.puce-bilan.haut{background:var(--tomate-clair);color:#7A2A14}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -467,7 +506,7 @@ mark{background:var(--orange-clair);color:inherit;border-radius:4px;padding:0 1p
    Tout est stocké localement (localStorage) sur le téléphone.
    ========================================================= */
 
-const VERSION_APPLI = "2.10.0";
+const VERSION_APPLI = "2.11.0";
 const CLE_DONNEES = "cheefme_donnees_v1";   // inventaire, courses, réglages
 const CLE_RECETTES = "cheefme_recettes_v1"; // dernière base de recettes téléchargée
 
@@ -1000,9 +1039,9 @@ function etatParDefaut() {
     reglages: {
       tempsSemaine: 30, tempsWeekend: 60, mode: "semaine",
       equipement: ["plaques", "four", "micro_ondes"],
-      regime: "omnivore", exclus: [], allergies: [], joursAlerte: 3
+      regime: "omnivore", exclus: [], allergies: [], joursAlerte: 3, budgetSemaine: 0
     },
-    inventaire: [], courses: [], historique: [], journal: {}, consos: [], poids: [],
+    inventaire: [], courses: [], historique: [], journal: {}, consos: [], poids: [], depenses: [], // depenses : budget courses (voir BUDGET COURSES)
     avis: {},
     recettesPerso: [], ingredientsPerso: {}, // module « Ma recette » (recettes-perso.js)                               // { idRecette: { fav: true, note: 1..5 } }
     menu: { repas: {}, creneaux: ["midi", "soir"], batch: false }, // repas : { "AAAA-MM-JJ|midi": { id, fait, batch } }
@@ -1021,6 +1060,7 @@ function chargerEtat() {
       e.journal = e.journal || {};
       e.consos = e.consos || [];
       e.poids = e.poids || [];
+      e.depenses = e.depenses || [];
       e.avis = e.avis || {};
       e.menu = { ...def.menu, ...(e.menu || {}) };
       e.rappels = { ...def.rappels, ...(e.rappels || {}) };
@@ -1240,7 +1280,8 @@ function vueStock() {
     .sort((a, b) => (joursRestants(a.peremption) ?? 9999) - (joursRestants(b.peremption) ?? 9999) || a.nom.localeCompare(b.nom));
 
   let h = astuceInstall() + `<h2>🧺 Mon stock <span class="petit">(${etat.inventaire.length})</span>
-    <button class="btn mini jaune" style="margin-left:auto" data-action="scanner-direct">📷 Scanner</button></h2>`;
+    <button class="btn mini jaune" style="margin-left:auto" data-action="scanner-direct">📷 Scanner</button>
+    <label class="btn mini" aria-label="Scanner un ticket de caisse">🧾 Ticket<input type="file" accept="image/*" hidden data-scan="ticket"></label></h2>`;
   if (urgents.length) h += `<div class="alerte">⏰ ${urgents.length} produit${urgents.length > 1 ? "s" : ""} à utiliser vite : ${urgents.slice(0, 4).map(p => esc(p.nom)).join(", ")}${urgents.length > 4 ? "…" : ""}
     <div style="margin-top:6px"><button class="btn mini jaune" data-action="aller" data-cible="idees">Voir les idées de plats</button></div></div>`;
   const filtreActif = f || filtres.categorie || filtres.lieu;
@@ -1351,11 +1392,12 @@ function chargerScript(src) {
   });
 }
 /** Charge la photo en la réduisant (les photos d'iPhone font 12 Mpx). */
-async function photoVersCanvas(fichier, max = 1600) {
+async function photoVersCanvas(fichier, max = 1600, parLargeur = false) {
   const url = URL.createObjectURL(fichier);
   try {
     const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; });
-    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    // parLargeur (ticket de caisse long et étroit) : on limite la largeur, et la hauteur à 4 fois cette valeur
+    const k = parLargeur ? Math.min(1, max / img.naturalWidth, max * 4 / img.naturalHeight) : Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
     const c = document.createElement("canvas");
     c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
     const ctx = c.getContext("2d", { willReadFrequently: true });
@@ -1595,7 +1637,7 @@ function ajouterDepuisScan() {
 
 /* ---------- Lecture de texte (date, tableau nutritionnel) ---------- */
 let ocrWorker = null;
-async function lireTexte(fichier, mode) {
+async function lireTexte(fichier, mode, canvas) {
   statut("⏳ Préparation de la lecture (la 1re fois, quelques secondes)…");
   await chargerScript("lib/tesseract/tesseract.min.js");
   if (!ocrWorker) {
@@ -1603,7 +1645,7 @@ async function lireTexte(fichier, mode) {
     ocrWorker = await Tesseract.createWorker("fra", 1, { workerPath: base + "worker.min.js", corePath: base, langPath: base, gzip: true });
   }
   statut("⏳ Lecture de la photo…");
-  const c = contraster(await photoVersCanvas(fichier, 1800));
+  const c = contraster(canvas || await photoVersCanvas(fichier, 1800));
   // 4 = colonnes de texte (adapté aux tableaux), 11 = texte épars (adapté aux dates)
   await ocrWorker.setParameters({ tessedit_pageseg_mode: mode || "11" });
   const { data } = await ocrWorker.recognize(c);
@@ -1675,6 +1717,7 @@ function lireTableau(texte) {
 }
 async function scanner(type, fichier) {
   try {
+    if (type === "ticket") { await scannerTicket(fichier); return; }
     if (type === "code-photo") {
       const code = await lireCodeBarres(fichier);
       if (!code) { toast("🔍 Code-barres illisible sur la photo"); return; }
@@ -1779,7 +1822,7 @@ function evenementsDuMoment() {
 /** Petite rubrique mise en avant (4 plats max) : les plus faciles à faire avec le stock d'abord. */
 /* ---------- Rubriques repliables de la page Idées (état ouvert/fermé mémorisé sur le téléphone) ---------- */
 const CLE_SECTIONS = "cheefme-sections";
-const SECTIONS_OUVERTES_DEFAUT = { restes: true, ok: true, presque: true }; // les autres rubriques démarrent repliées
+const SECTIONS_OUVERTES_DEFAUT = { restes: true, ok: true, presque: true, "bilan-semaine": true }; // les autres rubriques démarrent repliées
 let sectionsOuvertes = (() => { try { return JSON.parse(localStorage.getItem(CLE_SECTIONS)) || {}; } catch (e) { return {}; } })();
 const sectionOuverte = cle => cle in sectionsOuvertes ? sectionsOuvertes[cle] : !!SECTIONS_OUVERTES_DEFAUT[cle];
 /** Une rubrique en menu déroulant : en-tête (titre + nombre de plats) puis son contenu. */
@@ -2398,7 +2441,7 @@ function vueConsos() {
   // Liste de l'historique de la période
   const ens = new Set(joursPeriode);
   const lignes = etat.consos.filter(c => c.profilId === p.id && ens.has(c.date)).sort((a, b) => (b.date + b.heure).localeCompare(a.date + a.heure));
-  h += `<h3>🧾 Historique</h3>`;
+  h += sectionBilan(p) + `<h3>🧾 Historique</h3>`;
   if (!lignes.length) return h + `<div class="carte vide">${DESSINS.poele}Rien de noté sur cette période.<br>Touche « J'ai cuisiné » sur une recette, ou ➕ Ajouter.</div>`;
   h += `<div class="carte" style="padding:4px 12px 10px">`;
   let jourCourant = "";
@@ -2413,6 +2456,116 @@ function vueConsos() {
   }
   if (lignes.length > 120) h += `<p class="petit">… et ${lignes.length - 120} autres.</p>`;
   return h + `</div>`;
+}
+
+/* ================== BILAN NUTRITION DE LA SEMAINE ==================
+   Compare ce qui a été mangé dans la semaine à l'assiette idéale du profil (Réglages > Objectifs du quotidien).
+   Chaque conso est rangée en protéines / féculents / légumes d'après ses aliments :
+   - un plat de l'appli : grammes de chaque ingrédient de la recette (poids cuit estimé pour le riz, les pâtes…),
+     ramenés à la part mangée (kcal de la conso ÷ kcal d'une portion) ;
+   - un produit (stock, scan) : l'aliment du catalogue le plus proche et la quantité notée.
+   Matières grasses, fromages, fruits, desserts… ne comptent pas dans l'assiette. Ce sont des estimations. */
+const GROUPES_ASSIETTE = {
+  proteine: ["blanc-poulet", "haut-cuisse-poulet", "steak-hache-5", "steak-hache-15", "escalope-dinde", "filet-mignon-porc", "jambon-blanc", "lardons",
+    "chapon", "roti-boeuf", "boeuf-bourguignon", "bavette", "magret", "gigot-agneau", "cote-porc", "saucisse-morteau", "saumon", "cabillaud",
+    "saumon-fume", "saint-jacques", "crevettes-cuites", "crevettes", "thon-naturel", "oeuf", "tofu", "fromage-blanc-0", "yaourt-grec"],
+  feculent: ["riz-basmati", "pates", "quinoa", "semoule", "vermicelles-riz", "riz-risotto", "flocons-avoine", "pomme-de-terre", "patate-douce",
+    "farine-sarrasin", "marrons", "mais", "tortilla-ble", "pain-complet", "pain-burger", "pain-de-mie", "pain-brioche", "baguette", "pate-pizza"],
+  legume: ["oignon", "tomate", "courgette", "poivron", "carotte", "brocoli", "champignons", "poireau", "salade", "concombre", "avocat", "asperges",
+    "navet", "endive", "chou-fleur", "aubergine", "potiron", "butternut", "romaine", "radis", "epinards", "haricots-verts", "petits-pois", "tomates-pelees"],
+  mixte: ["lentilles-corail", "pois-chiches", "haricots-rouges", "lentilles-vertes", "flageolets"] // légumineuses : moitié protéines, moitié féculents
+};
+const POIDS_CUIT = { "riz-basmati": 2.5, pates: 2.3, quinoa: 2.5, semoule: 2.2, "vermicelles-riz": 2.5, "riz-risotto": 2.5, "flocons-avoine": 2, "lentilles-corail": 2.3, "lentilles-vertes": 2.5 };
+const GROUPE_DE = {};
+for (const [g, l] of Object.entries(GROUPES_ASSIETTE)) l.forEach(k => { GROUPE_DE[k] = g; });
+const LIB_PARTS = { proteine: ["protéines", "🍗"], feculent: ["féculents", "🍚"], legume: ["légumes", "🥦"] };
+function ajouterPart(t, idIng, g) {
+  const gr = GROUPE_DE[idIng];
+  if (!gr || !(g > 0)) return;
+  g *= POIDS_CUIT[idIng] || 1;
+  if (gr === "mixte") { t.proteine += g / 2; t.feculent += g / 2; } else t[gr] += g;
+}
+const cacheParts = new WeakMap();
+/** Grammes de protéines / féculents / légumes dans une portion d'une recette. */
+function partsRecette(r) {
+  if (cacheParts.has(r)) return cacheParts.get(r);
+  const t = { proteine: 0, feculent: 0, legume: 0 }, portions = Number(r.portions) || 1;
+  for (const ri of r.ingredients || []) if (!ri.optionnel) ajouterPart(t, ri.id, (versGrammes(ri.quantite, ri.unite, ING(ri.id)) || 0) / portions);
+  cacheParts.set(r, t);
+  return t;
+}
+/** Grammes de chaque part dans une conso de l'historique. */
+function partsConso(c, recettesParNom) {
+  const t = { proteine: 0, feculent: 0, legume: 0 };
+  const r = recettesParNom.get(normNom(c.nom));
+  if (r) {
+    const pr = partsRecette(r), kp = nutritionPortion(r).kcal;
+    const f = typeof c.kcal === "number" && kp > 0 ? c.kcal / kp : 1;
+    for (const k in t) t[k] = pr[k] * f;
+    return t;
+  }
+  const q = String(c.detail || "").match(/^([\d.,]+)\s*(g|ml)\b/);
+  const a = q && trouverAliment(c.nom);
+  if (a) ajouterPart(t, a.cle, parseFloat(q[1].replace(",", ".")) / (POIDS_CUIT[a.cle] || 1)); // un produit est noté tel que mangé
+  return t;
+}
+/** Pourcentages entiers qui font 100 (méthode des plus forts restes). */
+function enPourcents(t) {
+  const s = PARTS_ASSIETTE.reduce((x, [k]) => x + t[k], 0) || 1;
+  const brut = PARTS_ASSIETTE.map(([k]) => [k, t[k] / s * 100]);
+  const res = Object.fromEntries(brut.map(([k, v]) => [k, Math.floor(v)]));
+  let reste = 100 - Object.values(res).reduce((a, b) => a + b, 0);
+  brut.sort((a, b) => (b[1] % 1) - (a[1] % 1)).forEach(([k]) => { if (reste > 0) { res[k]++; reste--; } });
+  return res;
+}
+/** Rubrique « Bilan de la semaine » de l'écran Mes consos. */
+function sectionBilan(p) {
+  const deb = ajoutJours(lundi(aujourdhui()), vueC.periode === "semaine" ? 7 * vueC.decalage : 0);
+  const jours = [...Array(7)].map((_, i) => dateISO(ajoutJours(deb, i))), ens = new Set(jours);
+  const titre = `🥗 Bilan de la semaine${vueC.periode === "semaine" && vueC.decalage ? `<small class="sous-titre-sec">du ${deb.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</small>` : ""}`;
+  const parNom = new Map(toutesRecettes().map(r => [normNom(r.nom), r]));
+  const t = { proteine: 0, feculent: 0, legume: 0 };
+  let nRepas = 0;
+  for (const c of etat.consos) {
+    if (c.profilId !== p.id || !ens.has(c.date)) continue;
+    const x = partsConso(c, parNom);
+    if (x.proteine + x.feculent + x.legume > 0) { nRepas++; for (const k in t) t[k] += x[k]; }
+  }
+  const cible = assietteDe(p);
+  if (nRepas < 2 || t.proteine + t.feculent + t.legume < 250)
+    return section("bilan-semaine", titre, "niv-ok", null, `<div class="carte petit" style="color:var(--encre)">Note au moins deux repas cette semaine (« J'ai cuisiné ce plat » ou ➕ Ajouter) et je comparerai ton assiette de la semaine à ton assiette idéale.</div>`);
+  const reel = enPourcents(t);
+  // Écarts avec l'assiette idéale : on parle seulement de ce qui s'écarte de plus de 7 points
+  const ecarts = PARTS_ASSIETTE.map(([k]) => [k, reel[k] - cible[k]]).sort((a, b) => a[1] - b[1]);
+  const [manque, ecM] = ecarts[0], [trop, ecT] = ecarts[ecarts.length - 1];
+  let verdict;
+  if (ecM >= -7 && ecT <= 7) verdict = "👏 Ta semaine ressemble à ton assiette idéale. Continue comme ça !";
+  else verdict = (ecM < -7 ? `${LIB_PARTS[manque][1]} Un peu court en ${LIB_PARTS[manque][0]} : ${reel[manque]} % au lieu de ${cible[manque]} %.` : "")
+    + (ecT > 7 ? ` Un peu beaucoup de ${LIB_PARTS[trop][0]} (${reel[trop]} %).` : "");
+  // Moyennes par jour noté, en % de l'objectif
+  const notes = jours.filter(d => totauxJour(p.id, d).n);
+  const chips = [["kcal", "Calories"], ["proteines", "Protéines"], ["fibres", "Fibres"]].map(([k, lib]) => {
+    const pct = notes.reduce((s, d) => { const o = objectifNut(p, k, d); return s + (o ? totauxJour(p.id, d)[k] / o * 100 : 0); }, 0) / (notes.length || 1);
+    const cl = k === "kcal" ? (pct < 90 ? "bas" : pct > 110 ? "haut" : "") : pct < 90 ? "bas" : "";
+    return `<span class="puce-bilan ${cl}">${lib} ${Math.round(pct)} %</span>`;
+  }).join("");
+  // Idées de plats riches en ce qui manque (compatibles avec les réglages, les plus faciles à faire d'abord)
+  let idees = "";
+  if (ecM < -7) {
+    const part = r => { const x = partsRecette(r), s = x.proteine + x.feculent + x.legume; return s ? x[manque] / s : 0; };
+    const choix = toutesRecettes().filter(r => platPrincipal(r) && compatible(r) && part(r) * 100 > cible[manque])
+      .map(r => ({ r, p: part(r), m: analyser(r).manquants.length })).sort((a, b) => a.m - b.m || b.p - a.p).slice(0, 3);
+    if (choix.length) idees = `<div class="petit" style="margin-top:8px">Idées pour rééquilibrer :</div>
+      <div class="puces" style="flex-wrap:wrap">${choix.map(({ r, m }) => `<button class="puce" data-action="recette" data-id="${esc(r.id)}">${esc(r.emoji || "🍽️")} ${esc(r.nom)}${m ? "" : " ✅"}</button>`).join("")}</div>`;
+  }
+  return section("bilan-semaine", titre, "niv-ok", null, `<div class="carte">
+    <div class="bilan-assiettes"><figure>${svgAssiette(reel)}<figcaption>Ta semaine</figcaption></figure>
+      <figure>${svgAssiette(cible)}<figcaption>Ton assiette idéale</figcaption></figure></div>
+    <p class="bilan-verdict">${verdict}</p>
+    <div class="petit">Moyenne par jour (${notes.length} jour${notes.length > 1 ? "s" : ""} noté${notes.length > 1 ? "s" : ""}), en % de ton objectif :</div>
+    <div class="puces-bilan">${chips}</div>${idees}
+    <p class="petit" style="margin-bottom:0">Estimation d'après ${nRepas} repas ou aliment${nRepas > 1 ? "s" : ""} noté${nRepas > 1 ? "s" : ""} (poids dans l'assiette). Matières grasses, fromages, fruits et desserts ne comptent pas.</p>
+  </div>`);
 }
 
 /* ---------- Ajout d'une consommation ---------- */
@@ -3055,7 +3208,7 @@ function dicteeClavier() {
 const CLE_PARTAGE = "cheefme_partage_v1";
 const LOCAL_SEULEMENT = ["version", "accueilVu", "astuceInstallMasquee", "rappels"];
 const DECOUPAGE = {
-  profils: "liste", inventaire: "liste", courses: "liste", historique: "liste", consos: "liste", poids: "liste", recettesPerso: "liste",
+  profils: "liste", inventaire: "liste", courses: "liste", historique: "liste", consos: "liste", poids: "liste", recettesPerso: "liste", depenses: "liste",
   journal: "cles", avis: "cles", ingredientsPerso: "cles", reglages: "cles", menu: "cles", "menu/repas": "cles"
   // toute autre donnée (invites, futures données…) : partagée en un seul bloc
 };
@@ -3443,6 +3596,275 @@ document.addEventListener("visibilitychange", () => {
   envoyerPartage();
 });
 
+/* ================== BUDGET COURSES : coût estimé de la liste et dépenses par semaine ==================
+   - Coût estimé d'un article : prix moyen au kilo de l'aliment du catalogue (prix_kg_eur, estimation) × quantité.
+     Sans quantité, on compte un « achat type » : 1 pièce (6 pour les œufs), 100 g pour les basiques, 500 g sinon.
+   - Dépenses (etat.depenses) : notées quand on range les articles cochés (estimation) ou quand on scanne
+     le ticket de caisse (montant réel). Le ticket remplace les estimations du même jour : rien n'est compté deux fois.
+   Partagées dans le foyer comme le reste (liste « depenses » dans DECOUPAGE). */
+const fmtEur = v => (Math.round(v * 100) / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+const SOURCES_DEPENSE = { ticket: "🧾", liste: "🛒", manuel: "✍️" };
+/** Fiche catalogue d'un aliment, par son id sinon par son nom exact. */
+function infoAliment(ingId, nom) {
+  if (ingId && ING(ingId)) return ING(ingId);
+  return Object.values(BASE.ingredients).find(i => normNom(i.nom) === normNom(nom)) || null;
+}
+/** Prix estimé d'un article (null si l'aliment n'a pas de prix connu). */
+function prixEstime(c) {
+  const info = infoAliment(c.ingId, c.nom);
+  if (!info || !(Number(info.prix_kg_eur) > 0)) return null;
+  const q = Number(c.quantite);
+  let g = c.quantite === "" || c.quantite == null ? null : versGrammes(q, c.unite, info);
+  if (g === null || !(g > 0)) {
+    const type = info.basique ? 100 : info.g_par_piece ? info.g_par_piece * (normNom(info.nom) === "oeuf" ? 6 : 1) : 500;
+    g = type * (q > 0 && q < 50 ? q : 1); // « 2 paquets » : deux achats types
+  }
+  return g / 1000 * info.prix_kg_eur;
+}
+function coutListe(liste) {
+  let total = 0, sansPrix = 0;
+  for (const c of liste) { const p = prixEstime(c); if (p === null) sansPrix++; else total += p; }
+  return { total, sansPrix };
+}
+const debutSemaine = (decal = 0) => dateISO(ajoutJours(lundi(aujourdhui()), 7 * decal));
+function depensesSemaine(decal = 0) {
+  const deb = debutSemaine(decal), fin = debutSemaine(decal + 1);
+  return etat.depenses.filter(d => d.date >= deb && d.date < fin);
+}
+const totalDepenses = l => l.reduce((s, d) => s + (Number(d.montant) || 0), 0);
+function noterDepense(montant, source, detail, estime) {
+  if (!(montant > 0)) return;
+  etat.depenses.push({ id: id(), date: dateISO(new Date()), montant: Math.round(montant * 100) / 100, source, detail: detail || "", estime: !!estime });
+}
+/** Rubrique repliable « Budget » en bas de la liste de courses. */
+function sectionBudget() {
+  const budget = Number(etat.reglages.budgetSemaine) || 0;
+  const cette = depensesSemaine(0), total = totalDepenses(cette);
+  const semaines = [...Array(8)].map((_, i) => {
+    const dec = i - 7, d = dateDe(debutSemaine(dec));
+    return { dec, total: totalDepenses(depensesSemaine(dec)), lib: d.getDate() + "/" + (d.getMonth() + 1) };
+  });
+  const avecAchats = semaines.filter(s => s.total > 0 && s.dec < 0);
+  const moyenne = avecAchats.length ? totalDepenses(avecAchats.map(s => ({ montant: s.total }))) / avecAchats.length : null;
+  const max = Math.max(budget, ...semaines.map(s => s.total), 1);
+  const titre = `💶 Budget<small class="sous-titre-sec">${fmtEur(total)}${budget ? " / " + fmtEur(budget) : ""} cette semaine</small>`;
+  let h = `<div class="carte">`;
+  if (budget) h += `<div class="jauge ${total > budget ? "depasse" : ""}"><i style="width:${Math.min(100, total / budget * 100).toFixed(1)}%"></i></div>
+    <div class="petit">${total <= budget ? "Il te reste <b>" + fmtEur(budget - total) + "</b> cette semaine." : "Budget dépassé de <b>" + fmtEur(total - budget) + "</b> cette semaine."}</div>`;
+  h += `<div class="barres-sem" role="img" aria-label="Dépenses des 8 dernières semaines">${semaines.map(s => `<div class="barre-sem ${s.dec === 0 ? "actuelle" : ""} ${budget && s.total > budget ? "depasse" : ""}">
+      ${s.total ? `<em>${Math.round(s.total)}</em>` : ""}<i style="height:${(s.total / max * 72).toFixed(1)}px"></i><span>${s.dec === 0 ? "Cette sem." : s.lib}</span></div>`).join("")}</div>
+    ${moyenne !== null ? `<div class="petit" style="text-align:center">Moyenne des semaines précédentes : ${fmtEur(moyenne)}</div>` : ""}`;
+  h += cette.length ? `<div style="margin-top:8px">${[...cette].sort((a, b) => b.date.localeCompare(a.date)).map(d => `
+      <div class="conso" data-action="depense" data-id="${d.id}"><div class="emo">${SOURCES_DEPENSE[d.source] || "💶"}</div>
+        <div class="info"><b>${esc(d.detail || "Courses")}</b><div class="petit">${dateDe(d.date).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "short" })}${d.estime ? " · estimation, touche pour corriger" : ""}</div></div>
+        <b>${d.estime ? "≈ " : ""}${fmtEur(d.montant)}</b></div>`).join("")}</div>`
+    : `<p class="petit">Rien de noté cette semaine. Tes achats s'ajoutent tout seuls quand tu ranges tes courses ou scannes ton ticket.</p>`;
+  h += `<div class="rangee" style="margin-top:10px;justify-content:space-between">
+      <button class="btn mini" data-action="depense">➕ Une dépense</button>
+      <label class="petit budget-reglage">Budget par semaine <input class="champ" type="number" inputmode="decimal" min="0" step="5" data-reglage="budgetSemaine" value="${budget || ""}" placeholder="aucun"> €</label>
+    </div></div>`;
+  return section("budget", titre, "niv-budget", null, h);
+}
+function ouvrirDepense(idD) {
+  const d = etat.depenses.find(x => x.id === idD) || { id: null, date: dateISO(new Date()), montant: "", detail: "", source: "manuel" };
+  ouvrirModale(`<div class="entete"><h2>${d.id ? "✏️ Dépense" : "➕ Une dépense"}</h2><button class="croix" data-action="fermer">✕</button></div>
+    <label class="lib">Montant payé (€)</label><input class="champ" id="d-montant" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(d.montant)}">
+    ${d.estime ? `<p class="petit">C'est une estimation faite avec des prix moyens : remplace-la par le vrai montant si tu l'as.</p>` : ""}
+    <label class="lib">Quoi ?</label><input class="champ" id="d-detail" value="${esc(d.detail)}" placeholder="ex. Marché, boulangerie…">
+    <label class="lib">Date</label><input class="champ" id="d-date" type="date" value="${esc(d.date)}">
+    <div class="rangee" style="margin-top:16px"><button class="btn primaire" style="flex:1" data-action="depense-valider" data-id="${d.id || ""}">💾 Enregistrer</button>
+      ${d.id ? `<button class="btn" data-action="depense-suppr" data-id="${d.id}" aria-label="Supprimer">🗑️</button>` : ""}</div>`);
+}
+function validerDepense(idD) {
+  const m = Number(String($("#d-montant").value).replace(",", "."));
+  if (!(m > 0)) { toast("Indique un montant 🙂"); return; }
+  const data = { montant: Math.round(m * 100) / 100, detail: $("#d-detail").value.trim(), date: $("#d-date").value || dateISO(new Date()), estime: false };
+  const d = etat.depenses.find(x => x.id === idD);
+  if (d) Object.assign(d, data); else etat.depenses.push({ id: id(), source: "manuel", ...data });
+  sauver(); fermerModale(); afficher(); toast("💶 Dépense enregistrée");
+}
+
+/* ---------- Ticket de caisse : une photo → les articles vont dans le stock, le montant dans le budget ----------
+   Lecture du texte sur le téléphone (Tesseract, comme la date et le tableau nutritionnel), puis :
+   - une ligne « nom … prix » = un article ; « 2 x 1,05 » ou « 0,524 kg x 2,99 » complète l'article ;
+   - les lignes TOTAL, TVA, CB, fidélité… sont ignorées, le TOTAL donne le montant payé ;
+   - chaque nom (souvent abrégé : « LT 1/2 ECR ») est rapproché du catalogue pour trouver le rayon,
+     le lieu de rangement et la quantité ; les articles de la liste de courses retrouvés en sont retirés.
+   Tout est montré dans une fenêtre de vérification avant d'être rangé. */
+const MOTS_HORS_ARTICLE = /\b(sous total|total|ttc|tva|ht|cb|carte|visa|mastercard|especes?|rendu|monnaie|paiement|payer|regle|montant|fidelite|avantages?|cagnotte|bon d achat|ticket|caisse|caissiere?|merci|siret|tel|articles?|net|solde|credit|debit|sans contact|contactless|euros?|eur|date|heure|magasin|horaires?|www|tpe|transaction|autorisation|client|points?|code|ref)\b/;
+const NON_ALIMENTAIRE = /\b(sacs?|cabas|lessive|papier|essuie|mouchoirs?|savon|shampo\w*|douche|vaisselle|eponges?|dentifrice|piles?|javel|sopalin|deodorant|couches?|litiere|croquettes|consigne|ampoule|sac)\b/;
+// Abréviations courantes des tickets et noms de produits → mots du catalogue
+const ABREV_TICKET = {
+  lt: "lait", bf: "boeuf", pdt: "pomme terre", pdter: "pomme terre", jbn: "jambon", jamb: "jambon", ff: "fromage frais",
+  yt: "yaourt", yaou: "yaourt", yrt: "yaourt", ecr: "ecreme", ecrem: "ecreme", poul: "poulet", plt: "poulet", choc: "chocolat",
+  emm: "emmental", emment: "emmental", rap: "rape", mozza: "mozzarella", mozz: "mozzarella", oeu: "oeuf", sauc: "saucisse",
+  hach: "hache", steack: "steak", stk: "steak", tom: "tomate", carot: "carotte", courg: "courgette", champi: "champignon",
+  crem: "creme", baguet: "baguette", bag: "baguette", sem: "semoule", spaghetti: "pate seche", spaghettis: "pate seche", penne: "pate seche",
+  coquillette: "pate seche", fusilli: "pate seche", tagliatelle: "pate seche", macaroni: "pate seche", farfalle: "pate seche", torsade: "pate seche",
+  basmati: "riz basmati", cabil: "cabillaud", saum: "saumon", dinde: "dinde", escal: "escalope", pdm: "pain mie",
+  pat: "pate", lard: "lardon", sal: "salade", conc: "concombre", aub: "aubergine", poiv: "poivron", bros: "brocoli",
+  pchiche: "pois chiche", lentil: "lentille", haric: "haricot", hv: "haricot vert", fromblanc: "fromage blanc", fb: "fromage blanc",
+  ble: "ble", frite: "pomme terre", patate: "pomme terre"
+};
+const MOTS_VIDES = new Set(["de", "du", "des", "la", "le", "les", "au", "aux", "et", "en", "sans", "avec", "bio", "mg", "x", "g", "kg", "ml", "cl", "l", "lt", "gr", "pc", "pcs"]);
+const motsDe = t => normNom(t).split(" ").flatMap(m => ABREV_TICKET[m] ? [m, ...ABREV_TICKET[m].split(" ")] : [m]).filter(m => m.length >= 2 && !MOTS_VIDES.has(m) && !/^\d/.test(m));
+/** Un mot du ticket (souvent abrégé) correspond-il à un mot du catalogue ? */
+function motProche(a, b) {
+  if (a === b) return true;
+  if (a.length >= 3 && b.startsWith(a)) return true;        // « emment » → « emmental »
+  if (b.length >= 4 && a.startsWith(b)) return true;        // « tomates » → « tomate »
+  return a.length >= 5 && b.length >= 5 && distance(a, b) <= 1; // une lettre mal lue
+}
+/** Aliment du catalogue le plus proche d'un nom de produit (ticket, scan…), ou null. */
+function trouverAliment(texte) {
+  const mots = motsDe(texte);
+  if (!mots.length) return null;
+  let meilleur = null;
+  for (const [cle, info] of Object.entries(BASE.ingredients)) {
+    const cles = normNom(info.nom).split(" ").filter(m => m.length >= 3 && !MOTS_VIDES.has(m));
+    if (!cles.length) continue;
+    const trouves = cles.filter(c => mots.some(m => motProche(m, c)));
+    if (!trouves.length) continue;
+    const score = trouves.length / cles.length + trouves.length * 0.01 + (trouves[0] === cles[0] ? 0.05 : 0);
+    if (!meilleur || score > meilleur.score) meilleur = { cle, info, score };
+  }
+  return meilleur && meilleur.score >= 0.5 ? meilleur : null;
+}
+/** Format écrit dans le nom : « 500G », « 1,5L », « 6X125G », « X6 ». */
+function formatProduit(texte) {
+  const t = texte.toLowerCase().replace(/(\d),(\d)/g, "$1.$2");
+  const f = {};
+  const q = t.match(/(\d+(?:\.\d+)?)\s*(kg|gr|g|cl|ml|lt|l)(?![a-z])/);
+  if (q) { const v = parseFloat(q[1]), u = q[2]; f.g = u === "kg" ? v * 1000 : ["g", "gr"].includes(u) ? v : null; f.ml = u === "l" || u === "lt" ? v * 1000 : u === "cl" ? v * 10 : u === "ml" ? v : null; }
+  const lot = t.match(/(?:^|[^\d.])(\d{1,2})\s*x\s*\d/) || t.match(/\bx\s*(\d{1,2})\b/) || t.match(/\b(\d{1,2})\s*x\b/);
+  if (lot) f.lot = Number(lot[1]);
+  if (f.lot && f.g) f.g *= f.lot;
+  if (f.lot && f.ml) f.ml *= f.lot;
+  return f;
+}
+/** Découpe le texte lu en articles { texte, prix, n, kg } + total payé. */
+function analyserTicket(texte) {
+  const articles = [];
+  let total = null, fini = false, nomEnAttente = null;
+  const rePrix = /(-?\d{1,4}[.,]\s?\d{2})\s*(?:€|e|eur)?\s*[a-z0-9*]{0,2}\s*$/i;
+  for (const brut of texte.split(/\n/)) {
+    const b = brut.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[|_~]/g, " ").replace(/\s+/g, " ").trim();
+    if (!b) continue;
+    const m = b.match(rePrix);
+    if (!m) { // nom seul : son prix est sur la ligne suivante (« 2 x 1,05   2,10 »)
+      nomEnAttente = !fini && /[a-z]{3}/.test(b) && !MOTS_HORS_ARTICLE.test(norm(b)) ? brut.trim() : null;
+      continue;
+    }
+    const prix = parseFloat(m[1].replace(/\s/g, "").replace(",", "."));
+    const avant = b.slice(0, m.index).trim(), mots = norm(avant);
+    if (/\b(total|a payer|net a payer|montant du)\b/.test(mots) && !/\bsous\b/.test(mots)) { total = Math.max(total || 0, prix); fini = true; nomEnAttente = null; continue; }
+    if (fini) continue;
+    const dernier = articles[articles.length - 1];
+    const ligneQte = avant.match(/^(\d{1,2})\s*[x×*]\s*\d+[.,]\s?\d{2}\s*(?:€|eur)?$/);
+    const lignePoids = avant.match(/(\d+[.,]\d{1,3})\s*kg\s*[x×*@]?\s*(?:\d+[.,]\d{2})?/);
+    if (ligneQte || (lignePoids && !/[a-z]{4}/.test(avant.replace(/kg|eur|x/g, "")))) {
+      const cible = nomEnAttente ? (articles.push({ texte: nomEnAttente, prix, n: 1 }), articles[articles.length - 1]) : dernier;
+      if (cible) { cible.prix = prix; if (ligneQte) cible.n = Number(ligneQte[1]); else cible.kg = parseFloat(lignePoids[1].replace(",", ".")); }
+      nomEnAttente = null; continue;
+    }
+    nomEnAttente = null;
+    if (prix < 0) { if (dernier) dernier.prix = Math.max(0, dernier.prix + prix); continue; } // remise
+    if (MOTS_HORS_ARTICLE.test(mots)) continue;
+    const enLigne = avant.match(/^(\d{1,2})\s*[x×*]\s+/); // « 2 X YAOURT NATURE »
+    const nom = avant.replace(/^\d{4,}\s+/, "").replace(/^(\d{1,2})\s*[x×*]\s+/, "").replace(/\d+[.,]\d{2}\s*(?:€|eur)?/g, "").replace(/[*#=]+/g, " ").trim();
+    if (!/[a-z]{3}/.test(nom) || !(prix > 0) || prix > 300) continue;
+    articles.push({ texte: nom, prix, n: enLigne ? Number(enLigne[1]) : 1 });
+  }
+  const somme = articles.reduce((s, a) => s + a.prix, 0);
+  return { articles, total, somme };
+}
+const majuscule = s => s.toLowerCase().replace(/(^|\s)\S/, c => c.toUpperCase());
+/** Article du ticket → produit prêt à ranger (catalogue, quantité, lieu) + article de la liste correspondant. */
+function preparerArticle(a) {
+  const t = trouverAliment(a.texte), info = t && t.info, f = formatProduit(a.texte), n = a.n || 1;
+  const p = { coche: !NON_ALIMENTAIRE.test(norm(a.texte)), prix: a.prix, ingId: t ? t.cle : null, nom: info ? info.nom : majuscule(a.texte), texte: a.texte };
+  if (a.kg) { p.quantite = Math.round(a.kg * 1000); p.unite = "g"; }
+  else if (info && normUnite(info.unite) === "piece") {
+    p.unite = "pièce";
+    p.quantite = f.lot ? f.lot * n : f.g && info.g_par_piece ? Math.max(1, Math.round(f.g / info.g_par_piece)) * n : n;
+  } else if (f.g) { p.quantite = f.g * n; p.unite = "g"; }
+  else if (f.ml) { p.quantite = f.ml * n; p.unite = "ml"; }
+  else { p.quantite = n; p.unite = info ? "paquet" : "pièce"; }
+  if (p.unite === "g" && p.quantite >= 1000 && p.quantite % 100 === 0) { p.quantite /= 1000; p.unite = "kg"; }
+  if (p.unite === "ml" && p.quantite >= 1000 && p.quantite % 100 === 0) { p.quantite /= 1000; p.unite = "L"; }
+  const n2 = norm(a.texte);
+  p.categorie = info ? RAYON_VERS_CATEGORIE[info.rayon] || "autre"
+    : /surg|glace/.test(n2) ? "surgele" : /\b(jus|eau|soda|cola|biere|vin|sirop|limonade)\b/.test(n2) ? "boissons"
+    : /\b(yaourt|fromage|lait|creme|beurre|oeuf|jambon|skyr)/.test(n2) ? "frais" : /\b(poulet|boeuf|porc|veau|dinde|saumon|poisson|viande|steak)/.test(n2) ? "viande-poisson" : "epicerie";
+  p.lieu = info && LIEUX[info.stockage] ? info.stockage : p.categorie === "surgele" ? "congelateur" : ["frais", "viande-poisson"].includes(p.categorie) ? "frigo" : "placard";
+  // Article de la liste de courses acheté
+  const c = etat.courses.find(x => (p.ingId && x.ingId === p.ingId) || memeAliment(x.nom, p.nom) || (x.nom && trouverAliment(x.nom) && t && trouverAliment(x.nom).cle === t.cle));
+  if (c) { p.courseId = c.id; if (!a.kg && !f.g && !f.ml && !f.lot && c.quantite !== "" && n === 1) { p.quantite = c.quantite; p.unite = c.unite || p.unite; } }
+  return p;
+}
+let ticketLu = null; // { produits: [...], total, totalLu }
+async function scannerTicket(fichier) {
+  ouvrirModale(`<div class="entete"><h2>🧾 Ticket de caisse</h2><button class="croix" data-action="fermer">✕</button></div>
+    <div class="carte vide" style="box-shadow:none">${DESSINS.carotte || ""}<div id="scan-statut">⏳ Lecture du ticket…</div>
+    <p class="petit">Ça prend quelques secondes, tout se passe sur ton téléphone.</p></div>`);
+  try {
+    // Ticket long et étroit : on garde assez de largeur pour lire les petits caractères
+    const texte = await lireTexte(fichier, "6", await photoVersCanvas(fichier, 1500, true));
+    const { articles, total, somme } = analyserTicket(texte);
+    ticketLu = { produits: articles.map(preparerArticle), total: total || somme, totalLu: !!total };
+    afficherTicket();
+  } catch (e) {
+    console.warn(e);
+    statut("⚠️ La lecture n'a pas marché (" + esc(e.message || e) + "). Vérifie ta connexion pour le premier usage.");
+  }
+}
+function afficherTicket() {
+  const t = ticketLu, l = t.produits, surListe = l.filter(p => p.courseId).length;
+  const photo = `<label class="btn plein">📷 Reprendre la photo<input type="file" accept="image/*" hidden data-scan="ticket"></label>`;
+  if (!l.length) {
+    ouvrirModale(`<div class="entete"><h2>🧾 Ticket de caisse</h2><button class="croix" data-action="fermer">✕</button></div>
+      <div class="alerte">🤷 Je n'ai pas réussi à lire les articles.</div>
+      <p class="petit">Pose le ticket à plat, bien éclairé, et cadre-le en entier (pour un long ticket, prends juste la liste des articles).</p>
+      ${photo}${t.total ? `<button class="btn plein" style="margin-top:8px" data-action="ticket-montant">💶 Noter seulement ${fmtEur(t.total)} dans le budget</button>` : ""}`);
+    return;
+  }
+  ouvrirModale(`<div class="entete"><h2>🧾 ${l.length} article${l.length > 1 ? "s" : ""} lu${l.length > 1 ? "s" : ""}</h2><button class="croix" data-action="fermer">✕</button></div>
+    <p class="petit" style="margin-top:0">Vérifie les noms (touche-les pour corriger) et décoche ce qui ne va pas dans le stock.${surListe ? ` <b>${surListe}</b> article${surListe > 1 ? "s" : ""} de ta liste de courses ${surListe > 1 ? "seront retirés" : "sera retiré"}.` : ""}</p>
+    <div class="ticket-liste">${l.map((p, i) => `<div class="ticket-ligne ${p.coche ? "" : "off"}">
+      <input type="checkbox" data-tk="${i}" ${p.coche ? "checked" : ""} aria-label="Ranger cet article">
+      <div class="info"><input class="nom-tk" data-tk-nom="${i}" value="${esc(p.nom)}" aria-label="Nom">
+        <div class="petit">${esc(fmtQte(p.quantite, p.unite))} · ${LIEUX[p.lieu] || ""}${p.courseId ? " · 🛒 sur ta liste" : ""}</div></div>
+      <b class="prix-tk">${fmtEur(p.prix)}</b></div>`).join("")}</div>
+    <div class="ticket-total"><label for="tk-total">Montant payé <span class="petit">(${t.totalLu ? "lu sur le ticket" : "somme des articles"})</span></label>
+      <span><input class="champ" id="tk-total" type="number" inputmode="decimal" step="0.01" min="0" value="${Math.round(t.total * 100) / 100}"> €</span></div>
+    <button class="btn vert plein" style="margin-top:12px" data-action="ticket-ranger">📥 Ranger dans le stock et noter la dépense</button>
+    <div style="margin-top:8px">${photo}</div>`);
+}
+/** Range les articles cochés du ticket, retire ceux de la liste de courses et note la dépense. */
+function rangerTicket(seulementMontant) {
+  const t = ticketLu; if (!t) return;
+  const montant = seulementMontant ? t.total : Number(String(($("#tk-total") || {}).value || t.total).replace(",", "."));
+  let n = 0;
+  if (!seulementMontant) {
+    t.produits.forEach((p, i) => {
+      const nom = (document.querySelector(`[data-tk-nom="${i}"]`) || {}).value?.trim() || p.nom;
+      if (!p.coche) return;
+      const info = nom !== p.nom ? infoAliment(null, nom) : null;
+      etat.inventaire.push({ id: id(), nom, ingId: nom !== p.nom ? (info ? Object.keys(BASE.ingredients).find(k => BASE.ingredients[k] === info) : null) : p.ingId,
+        quantite: p.quantite, unite: p.unite, categorie: p.categorie, lieu: p.lieu, peremption: "", prixAchat: p.prix });
+      if (p.courseId) etat.courses = etat.courses.filter(c => c.id !== p.courseId);
+      n++;
+    });
+  }
+  // Le vrai montant remplace les estimations notées aujourd'hui en rangeant la liste
+  const auj = dateISO(new Date());
+  etat.depenses = etat.depenses.filter(d => !(d.estime && d.source === "liste" && d.date === auj));
+  if (montant > 0) noterDepense(montant, "ticket", n ? "Ticket · " + n + " article" + (n > 1 ? "s" : "") : "Ticket de caisse");
+  ticketLu = null;
+  sauver(); fermerModale(); afficher();
+  toast(n ? `📥 ${n} article${n > 1 ? "s" : ""} rangé${n > 1 ? "s" : ""}${montant > 0 ? " · " + fmtEur(montant) + " noté" : ""}. Ajoute les dates dans 🧺 Stock` : "💶 " + fmtEur(montant) + " noté dans ton budget");
+}
+
 /* ================== ONGLET COURSES ================== */
 function ajouterCourse(c) {
   const exist = etat.courses.find(x => !x.coche && (c.ingId ? x.ingId === c.ingId : normNom(x.nom) === normNom(c.nom)) && normUnite(x.unite) === normUnite(c.unite));
@@ -3460,7 +3882,12 @@ function vueCourses() {
       <div class="petit" style="margin-top:6px">🎤 Touche le micro et dis : « 2 kilos de tomates et du lait »</div>
       <datalist id="catalogue-c">${Object.values(BASE.ingredients).map(i => `<option value="${esc(i.nom)}">`).join("")}</datalist>
     </div>`;
-  if (!etat.courses.length) return h + `<div class="carte vide">${DESSINS.carotte}Ta liste est vide.<br>Ajoute les manquants depuis une recette 🍳.</div>`;
+  const ticket = (lib, classe) => `<label class="btn plein ${classe}">🧾 ${lib}<input type="file" accept="image/*" hidden data-scan="ticket"></label>`;
+  if (!etat.courses.length) return h + `<div class="carte vide">${DESSINS.carotte}Ta liste est vide.<br>Ajoute les manquants depuis une recette 🍳.</div>
+    <div class="actions-courses">${ticket("Scanner un ticket de caisse", "")}</div>` + sectionBudget();
+  // Coût estimé de ce qu'il reste à acheter
+  const aAcheter = etat.courses.filter(c => !c.coche), cout = coutListe(aAcheter);
+  if (aAcheter.length && cout.total > 0) h += `<div class="cout-liste">💶 ≈ ${fmtEur(cout.total)} <small>estimés pour ${aAcheter.length} article${aAcheter.length > 1 ? "s" : ""}${cout.sansPrix ? ` (${cout.sansPrix} sans prix connu)` : ""} · prix moyens</small></div>`;
   const parRayon = {};
   etat.courses.forEach(c => (parRayon[c.rayon in RAYONS ? c.rayon : "autre"] ||= []).push(c));
   for (const rayon of Object.keys(RAYONS)) {
@@ -3474,10 +3901,13 @@ function vueCourses() {
       </div>`).join("") + `</div>`;
   }
   const nbCoches = etat.courses.filter(c => c.coche).length;
-  h += `<div style="display:grid;gap:10px;margin-top:6px">
-    <button class="btn vert plein" data-action="transferer" ${nbCoches ? "" : "disabled"}>📥 Ranger les ${nbCoches} article(s) cochés dans le stock</button>
-    <button class="btn plein" data-action="vider-coches" ${nbCoches ? "" : "disabled"}>🧹 Retirer les cochés sans les ranger</button></div>`;
-  return h;
+  // Après les courses : ranger les cochés (dépense estimée) ou scanner le ticket (vrais prix, articles retrouvés tout seuls)
+  h += nbCoches ? `<div class="actions-courses">
+    <button class="btn vert plein" data-action="transferer">📥 Ranger ${nbCoches > 1 ? "les " + nbCoches + " articles cochés" : "l'article coché"} dans le stock</button>
+    ${ticket("Ou scanner le ticket : vrais prix et rangement auto", "")}
+    <button class="lien" data-action="vider-coches">Retirer les cochés sans les ranger</button></div>`
+    : `<div class="actions-courses">${ticket("Scanner un ticket de caisse", "")}</div>`;
+  return h + sectionBudget();
 }
 function ajouterArticleManuel() {
   const nom = $("#c-nom").value.trim();
@@ -3500,7 +3930,10 @@ function transfererCoches() {
     });
   });
   etat.courses = etat.courses.filter(c => !c.coche);
-  sauver(); afficher(); toast("📥 " + coches.length + " article(s) rangé(s). Pense à ajouter les dates dans 🧺 Stock");
+  // Budget : dépense estimée avec les prix moyens (corrigeable dans la rubrique Budget, remplacée par un ticket scanné)
+  const cout = coutListe(coches).total;
+  noterDepense(cout, "liste", coches.length + " article" + (coches.length > 1 ? "s" : "") + " de la liste", true);
+  sauver(); afficher(); toast("📥 " + coches.length + " article(s) rangé(s)" + (cout > 0 ? " · ≈ " + fmtEur(cout) + " au budget" : "") + ". Ajoute les dates dans 🧺 Stock");
 }
 
 /* ================== ONGLET RÉGLAGES ================== */
@@ -3917,6 +4350,13 @@ document.addEventListener("click", async e => {
     case "cocher": { if (e.target.tagName === "INPUT" || el.tagName !== "INPUT") { const c = etat.courses.find(x => x.id === idEl); c.coche = !c.coche; sauver(); afficher(); } break; }
     case "suppr-article": etat.courses = etat.courses.filter(c => c.id !== idEl); sauver(); afficher(); break;
     case "transferer": transfererCoches(); break;
+    case "depense": ouvrirDepense(idEl); break;
+    case "depense-valider": validerDepense(idEl); break;
+    case "depense-suppr":
+      if (await confirmer("Supprimer cette dépense ?", "Supprimer")) { etat.depenses = etat.depenses.filter(d => d.id !== idEl); sauver(); fermerModale(); afficher(); }
+      break;
+    case "ticket-ranger": rangerTicket(); break;
+    case "ticket-montant": rangerTicket(true); break;
     case "vider-coches": etat.courses = etat.courses.filter(c => !c.coche); sauver(); afficher(); break;
     case "fin-accueil": etat.accueilVu = true; sauver(); allerA("stock"); break;
     case "ajout-profil": etat.profils.push(nouveauProfil("", "🙂", "equilibre")); sauver(); afficher(); break;
@@ -4067,6 +4507,7 @@ document.addEventListener("change", e => {
     sauver(); afficher();
   } else if (el.id === "import" && el.files[0]) importer(el.files[0]);
   else if (el.dataset.scan && el.files[0]) { scanner(el.dataset.scan, el.files[0]); el.value = ""; }
+  else if (el.dataset.tk !== undefined && ticketLu) { ticketLu.produits[el.dataset.tk].coche = el.checked; el.closest(".ticket-ligne").classList.toggle("off", !el.checked); }
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target.id === "c-nom") ajouterArticleManuel();
