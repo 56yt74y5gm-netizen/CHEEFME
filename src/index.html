@@ -1413,7 +1413,7 @@ function vueStock() {
     .filter(p => !filtres.lieu || p.lieu === filtres.lieu)
     .sort((a, b) => (joursRestants(a.peremption) ?? 9999) - (joursRestants(b.peremption) ?? 9999) || a.nom.localeCompare(b.nom));
 
-  let h = astuceInstall() + `<h2>🧺 Mon stock <span class="petit">(${etat.inventaire.length})</span>
+  let h = astuceInstall() + rappelExport() + `<h2>🧺 Mon stock <span class="petit">(${etat.inventaire.length})</span>
     <button class="btn mini jaune" style="margin-left:auto" data-action="scanner-direct">📷 Scanner</button>
     <label class="btn mini" aria-label="Scanner un ticket de caisse">🧾 Ticket<input type="file" accept="image/*" hidden data-scan="ticket"></label></h2>`;
   if (urgents.length) h += `<div class="alerte">⏰ ${urgents.length} produit${urgents.length > 1 ? "s" : ""} à utiliser vite : ${urgents.slice(0, 4).map(p => esc(p.nom)).join(", ")}${urgents.length > 4 ? "…" : ""}
@@ -3509,7 +3509,7 @@ function appliquerPartage(lot, complet) {
   }
   sauverPartage();
   if (change) { sauver(); rafraichirVue(); }
-  if (complet) envoyerPartage();
+  if (complet) { envoyerPartage(); copieDuJour(); } // copie quotidienne : voir SAUVEGARDE AUTOMATIQUE
 }
 /** Signature d'un élément pour repérer un doublon lors de la première fusion (même produit, même personne…). */
 function signatureDoublon(liste, el) {
@@ -3694,7 +3694,7 @@ async function envoyerCodeInvitation() {
 }
 function modaleRejoindrePartage(prerempli) {
   ouvrirModale(`<div class="entete"><h2>👫 Rejoindre un foyer</h2><button class="croix" data-action="fermer">✕</button></div>
-    <p class="petit" style="color:var(--encre)">Sur le téléphone qui a créé le partage : ⚙️ Réglages › <b>Inviter</b>. Scanne son QR code, ou colle le code reçu par message.</p>
+    <p class="petit" style="color:var(--encre)">Sur le téléphone qui a créé le partage : ⚙️ Réglages › <b>Inviter</b>. Scanne son QR code, ou colle le code reçu par message. Tu as réinstallé l'appli ? Colle ton <b>code de secours</b>.</p>
     <button class="btn primaire plein" data-action="partage-scanner">📷 Scanner le QR code</button>
     <textarea class="champ" id="p-code" rows="3" style="margin-top:10px;font-size:13px" placeholder="cheefme:…#…" autocapitalize="off" spellcheck="false">${esc(prerempli || "")}</textarea>
     <div class="petit" id="p-statut" style="margin:8px 0;color:var(--encre)"></div>
@@ -3711,6 +3711,7 @@ async function rejoindrePartage(texte) {
   const err = await testerBase(inv.url, inv.foyer);
   if (err) { if (!$("#p-statut")) modaleRejoindrePartage(texte); $("#p-statut").textContent = "⚠️ " + err; return; }
   brancherFoyer(inv.url, inv.foyer, true);
+  if (!etat.accueilVu) { etat.accueilVu = true; sauver(); } // retour après réinstallation : pas besoin de l'accueil
   fermerModale(); afficher(); toast("⏳ Récupération des données du foyer…");
 }
 async function quitterPartage() {
@@ -3720,7 +3721,7 @@ async function quitterPartage() {
 /** Carte des réglages. */
 function cartePartage() {
   if (!partage) return `<div class="carte"><h3 style="margin-top:0">👫 Partager avec le foyer</h3>
-    <p class="petit">Partage CHEEFME avec une autre personne : stock, courses, menu, recettes, profils et suivi se mettent à jour sur vos deux téléphones en quelques secondes, même au magasin. Les rappels de calendrier restent propres à chaque téléphone.</p>
+    <p class="petit">Partage CHEEFME avec une autre personne : stock, courses, menu, recettes, profils et suivi se mettent à jour sur vos deux téléphones en quelques secondes, même au magasin. Les rappels de calendrier restent propres à chaque téléphone. Même tout seul, ça sert de <b>sauvegarde en ligne</b>.</p>
     <div style="display:grid;gap:8px">
       <button class="btn primaire plein" data-action="partage-creer">✨ Créer le partage</button>
       <button class="btn plein" data-action="partage-rejoindre">📷 Rejoindre un foyer</button></div></div>`;
@@ -3739,6 +3740,134 @@ document.addEventListener("visibilitychange", () => {
   if (!fluxPartage || fluxPartage.readyState === 2) { fermerFlux(); connecterFlux(); }
   envoyerPartage();
 });
+
+/* ================== SAUVEGARDE AUTOMATIQUE ==================
+   But : ne rien perdre si l'appli est réinstallée (sur iPhone, supprimer le raccourci efface ses données).
+   - Avec le partage du foyer, tout est déjà copié en ligne à chaque changement. En plus, une copie complète
+     de l'état est gardée chaque jour dans la base : foyers/<foyer>/sauvegardes/<AAAA-MM-JJ> = { maj, d: "<JSON>" }
+     (7 derniers jours). Elle sert à revenir en arrière après une erreur (stock vidé par mégarde…).
+     La copie est prise une fois par jour, juste après la première synchronisation complète.
+     Ce dossier n'est pas lu par le flux en direct (qui ne suit que donnees/) : il ne coûte rien au quotidien.
+   - Après une réinstallation : Réglages › Rejoindre un foyer avec le « code de secours » (= code d'invitation),
+     ou l'autre téléphone du foyer réinvite celui-ci.
+   - Sans partage : rappel d'exporter un fichier JSON toutes les 2 semaines (bandeau en haut du stock).
+   Ces informations restent propres à chaque téléphone (clé à part, hors de etat, donc jamais partagées). */
+const CLE_SAUVEGARDE = "cheefme_sauvegarde_v1";
+const GARDER_COPIES = 7;            // nombre de copies quotidiennes gardées en ligne
+const RAPPEL_EXPORT = 14 * 864e5;   // sans partage : rappel d'export après 14 jours
+var sauvegarde = chargerSauvegarde(); // var : peut servir avant cette ligne
+// sauvegarde = { depuis: ms (1re ouverture), dernierExport: ms, reporte: ms, jour: "AAAA-MM-JJ" (copie du jour faite), derniere: ms, regles: bool (la base refuse les copies) }
+function chargerSauvegarde() {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(CLE_SAUVEGARDE)) || {}; } catch (e) { }
+  if (!s.depuis) { s.depuis = Date.now(); try { localStorage.setItem(CLE_SAUVEGARDE, JSON.stringify(s)); } catch (e) { } }
+  return s;
+}
+function sauverSauvegarde() { try { localStorage.setItem(CLE_SAUVEGARDE, JSON.stringify(sauvegarde)); } catch (e) { } }
+const adresseCopies = () => `${partage.url}/foyers/${partage.foyer}/sauvegardes`;
+/** L'état sans ce qui reste propre à ce téléphone (mêmes règles que le partage). */
+const etatACopier = () => Object.fromEntries(Object.entries(etat).filter(([k]) => !LOCAL_SEULEMENT.includes(k)));
+/** « aujourd'hui », « hier », « il y a 5 jours ». */
+function ilYa(ms) {
+  const j = Math.round((new Date(dateISO(new Date())) - new Date(dateISO(new Date(ms)))) / 864e5);
+  return j <= 0 ? "aujourd'hui" : j === 1 ? "hier" : `il y a ${j} jours`;
+}
+const dateLongue = jour => new Date(jour + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+
+/** Copie complète du jour dans la base du foyer (une fois par jour), puis on ne garde que les 7 dernières. */
+let copieEnCours = false;
+async function copieDuJour() {
+  const jour = dateISO(new Date());
+  if (!partage || partage.rejoindre || copieEnCours || sauvegarde.jour === jour || navigator.onLine === false) return;
+  copieEnCours = true;
+  const base = adresseCopies();
+  try {
+    const r = await fetch(base + ".json?shallow=true");
+    if (r.status === 401 || r.status === 403) throw "regles";
+    if (!r.ok) return;
+    const jours = Object.keys((await r.json()) || {}).sort();
+    if (!jours.includes(jour)) { // l'autre téléphone ne l'a pas déjà faite
+      const w = await fetch(`${base}/${jour}.json`, { method: "PUT", body: JSON.stringify({ maj: Date.now(), d: JSON.stringify(etatACopier()) }) });
+      if (w.status === 401 || w.status === 403) throw "regles";
+      if (!w.ok) return;
+      jours.push(jour);
+    }
+    const anciennes = jours.slice(0, Math.max(0, jours.length - GARDER_COPIES));
+    if (anciennes.length) await fetch(base + ".json", { method: "PATCH", body: JSON.stringify(Object.fromEntries(anciennes.map(j => [j, null]))) });
+    Object.assign(sauvegarde, { jour, derniere: Date.now(), regles: false }); sauverSauvegarde();
+  } catch (e) {
+    if (e === "regles" && !sauvegarde.regles) { sauvegarde.regles = true; sauverSauvegarde(); if (onglet === "reglages") rafraichirVue(); }
+  } finally { copieEnCours = false; }
+}
+/** Liste des copies en ligne, pour revenir en arrière. */
+async function modaleCopies() {
+  if (!partage) return;
+  ouvrirModale(`<div class="entete"><h2>♻️ Revenir en arrière</h2><button class="croix" data-action="fermer">✕</button></div><p class="petit" id="s-liste">⏳ Chargement des sauvegardes…</p>`);
+  let jours = [];
+  try {
+    const r = await fetch(adresseCopies() + ".json?shallow=true");
+    if (r.status === 401 || r.status === 403) { $("#s-liste").textContent = "⚠️ La base refuse les sauvegardes : recolle les règles du guide (onglet Règles, puis Publier)."; return; }
+    jours = Object.keys((await r.json()) || {}).sort().reverse();
+  } catch (e) { if ($("#s-liste")) $("#s-liste").textContent = "📴 Pas de connexion : réessaie avec internet."; return; }
+  const z = $("#s-liste"); if (!z) return;
+  if (!jours.length) { z.textContent = "Pas encore de sauvegarde : la première est faite automatiquement aujourd'hui."; return; }
+  z.outerHTML = `<p class="petit" style="color:var(--encre)">Une copie complète est gardée chaque jour (les ${GARDER_COPIES} derniers jours). Choisis le jour où tes données étaient bonnes :</p>
+    <div style="display:grid;gap:8px">${jours.map(j => `<button class="btn plein" data-action="sauvegarde-restaurer" data-jour="${esc(j)}">📅 ${esc(dateLongue(j))}</button>`).join("")}</div>`;
+}
+/** Remet les données du foyer comme le jour choisi, sur tous les téléphones du foyer. */
+async function restaurerCopie(jour) {
+  let d;
+  try {
+    const r = await fetch(`${adresseCopies()}/${jour}.json`);
+    d = JSON.parse((await r.json()).d);
+    if (!d || !Array.isArray(d.inventaire) || !d.reglages) throw new Error("format");
+  } catch (e) { toast("❌ Sauvegarde illisible ou pas de connexion"); return; }
+  if (!(await confirmer(`Remettre les données comme le <b>${esc(dateLongue(jour))}</b> (${d.inventaire.length} produits, ${(d.courses || []).length} articles de courses) ? Ce qui a changé depuis sera perdu, sur tous les téléphones du foyer.`, "Oui, revenir à ce jour"))) return;
+  // On garde ce qui est propre à ce téléphone ; partage.vu est conservé, donc sauver() envoie au foyer
+  // les différences, suppressions comprises : les autres téléphones reviennent eux aussi à ce jour.
+  const local = Object.fromEntries(LOCAL_SEULEMENT.map(k => [k, etat[k]]));
+  localStorage.setItem(CLE_DONNEES, JSON.stringify({ ...d, ...local }));
+  etat = chargerEtat(); sauver(); afficher(); toast("✅ Données remises au " + dateLongue(jour));
+}
+/** Code de secours = code d'invitation, à garder dans Notes : il suffit pour tout récupérer après une réinstallation. */
+async function garderCodeSecours() {
+  const code = codeInvitation();
+  const texte = "🔑 Code de secours CHEEFME (garde-le, ne le partage qu'avec le foyer).\nSi tu réinstalles l'appli : Réglages › Rejoindre un foyer, puis colle ce code :\n" + code;
+  if (navigator.share) { navigator.share({ title: "Code de secours CHEEFME", text: texte }).catch(() => { }); return; }
+  try { await navigator.clipboard.writeText(texte); toast("📋 Code copié : colle-le dans Notes"); } catch (e) { modaleInvitation(); }
+}
+/** Accueil après réinstallation : deux façons de tout récupérer. */
+function modaleRecuperer() {
+  ouvrirModale(`<div class="entete"><h2>🔁 Récupérer mes données</h2><button class="croix" data-action="fermer">✕</button></div>
+    <p class="petit" style="color:var(--encre)"><b>Tu partageais avec le foyer ?</b> Colle ton code de secours, ou demande à l'autre téléphone : ⚙️ Réglages › Inviter.</p>
+    <button class="btn primaire plein" data-action="partage-rejoindre">👫 Rejoindre mon foyer</button>
+    <p class="petit" style="color:var(--encre);margin-top:14px"><b>Tu avais exporté un fichier ?</b> Choisis-le (dans Fichiers, iCloud…).</p>
+    <label class="btn plein">📥 Importer un fichier<input type="file" accept="application/json,.json" id="import" hidden></label>`);
+}
+/** Sans partage : bandeau qui rappelle d'exporter de temps en temps (en haut du stock). */
+function rappelExport() {
+  if (partage || !etat.inventaire.length) return "";
+  const maintenant = Date.now(), ref = sauvegarde.dernierExport || sauvegarde.depuis;
+  if (maintenant - ref < RAPPEL_EXPORT || (sauvegarde.reporte && maintenant < sauvegarde.reporte)) return "";
+  return `<div class="carte install"><b>💾 ${sauvegarde.dernierExport ? "Dernière sauvegarde " + ilYa(sauvegarde.dernierExport) : "Tu n'as encore jamais sauvegardé"}</b>
+    <div class="petit" style="color:var(--encre);margin-top:4px">Si l'appli est supprimée ou réinstallée, tes données partent avec. Exporte un fichier (dans Fichiers ou iCloud), ou active la sauvegarde en ligne dans ⚙️ Réglages.</div>
+    <div class="rangee" style="margin-top:8px"><button class="btn mini jaune" data-action="exporter">📤 Exporter maintenant</button><button class="btn mini" data-action="sauvegarde-plus-tard">Plus tard</button></div></div>`;
+}
+/** Carte « Mes données » des réglages. */
+function carteDonnees() {
+  let etatSauv;
+  if (partage) etatSauv = `<p class="petit" style="color:var(--encre)">☁️ <b>Sauvegarde automatique active.</b> Tout est copié en ligne à chaque changement, et une copie complète est gardée chaque jour (${GARDER_COPIES} derniers jours)${sauvegarde.derniere && !sauvegarde.regles ? ` · dernière : ${ilYa(sauvegarde.derniere)}` : ""}.</p>
+    ${sauvegarde.regles ? `<p class="petit" style="color:var(--rouge, #c0392b)">⚠️ Les copies quotidiennes sont refusées par ta base : recolle les règles du guide (Firebase › Realtime Database › Règles, puis Publier).</p>` : ""}
+    <p class="petit">Si tu réinstalles l'appli : ⚙️ Réglages › <b>Rejoindre un foyer</b> avec ton code de secours, et tout revient.</p>
+    <div style="display:grid;gap:8px;margin-bottom:8px">
+      <button class="btn plein" data-action="sauvegarde-code">🔑 Garder mon code de secours (Notes…)</button>
+      <button class="btn plein" data-action="sauvegarde-liste">♻️ Revenir à une sauvegarde</button></div>`;
+  else etatSauv = `<p class="petit" style="color:var(--encre)">📱 Tout est enregistré <b>sur ce téléphone seulement</b> : si l'appli est supprimée ou réinstallée, tout est perdu. Pour une sauvegarde automatique, active <b>Partager avec le foyer</b> ci-dessus (ça marche aussi tout seul). Sinon, exporte de temps en temps.</p>
+    <p class="petit">Dernier export : ${sauvegarde.dernierExport ? ilYa(sauvegarde.dernierExport) : "jamais"}.</p>`;
+  return `<div class="carte"><h3 style="margin-top:0">💾 Mes données</h3>${etatSauv}
+    <div class="rangee"><button class="btn" data-action="exporter">📤 Exporter</button>
+    <label class="btn">📥 Importer<input type="file" accept="application/json,.json" id="import" hidden></label></div></div>`;
+}
 
 /* ================== BUDGET COURSES : coût estimé de la liste et dépenses par semaine ==================
    - Coût estimé d'un article : prix moyen au kilo de l'aliment du catalogue (prix_kg_eur, estimation) × quantité.
@@ -4160,7 +4289,8 @@ function vueReglages() {
   let h = "";
   if (!etat.accueilVu) h += `<div class="carte" style="background:var(--orange-clair)"><div style="display:flex;gap:10px;align-items:center"><span style="width:56px;flex:none">${DESSINS.toque}</span>
     <div><b>Bienvenue dans CHEEFME !</b><div class="petit" style="color:var(--encre)">Règle les personnes du foyer, ton temps et ton équipement, puis remplis ton stock.</div></div></div>
-    <button class="btn primaire plein" style="margin-top:10px" data-action="fin-accueil">C'est parti 🚀</button></div>`;
+    <button class="btn primaire plein" style="margin-top:10px" data-action="fin-accueil">C'est parti 🚀</button>
+    <button class="btn plein" style="margin-top:8px" data-action="recuperer">🔁 J'avais déjà CHEEFME : récupérer mes données</button></div>`;
   h += `<h2>⚙️ Réglages</h2>
   <div class="carte"><h3 style="margin-top:0">👥 Les personnes du foyer</h3>
     <p class="petit">Chacun a son objectif : la taille de sa portion s'adapte (×1,3 pour un profil protéiné, ×0,8 pour un profil léger…).</p>
@@ -4205,25 +4335,25 @@ function vueReglages() {
   <div class="carte"><h3 style="margin-top:0">⏰ Alerte péremption</h3>
     <select class="champ" data-reglage="joursAlerte">${[1, 2, 3, 4, 5, 7].map(j => `<option value="${j}" ${j === Number(g.joursAlerte) ? "selected" : ""}>Prévenir ${j} jour${j > 1 ? "s" : ""} avant</option>`).join("")}</select></div>
   ${cartePartage()}
-  <div class="carte"><h3 style="margin-top:0">💾 Mes données</h3>
-    <p class="petit">Tout est enregistré sur ce téléphone. Fais une sauvegarde de temps en temps, ou pour copier ton stock sur un autre téléphone.</p>
-    <div class="rangee"><button class="btn" data-action="exporter">📤 Exporter</button>
-    <label class="btn">📥 Importer<input type="file" accept="application/json,.json" id="import" hidden></label></div></div>
+  ${carteDonnees()}
   <div class="carte"><h3 style="margin-top:0">📚 Recettes</h3>
     <p class="petit">${BASE.recettes.length} recettes${(etat.recettesPerso || []).length ? " + " + etat.recettesPerso.length + " à toi" : ""} · version ${esc(BASE.version)}. Elles se mettent à jour toutes seules à chaque ouverture avec internet.</p>
     <button class="btn" data-action="maj-recettes">🔄 Vérifier maintenant</button></div>
   <p class="petit" style="text-align:center">CHEEFME v${VERSION_APPLI} · <button class="croix" style="font-size:13px;text-decoration:underline" data-action="reinitialiser">Tout effacer</button></p>`;
   return h;
 }
+/** Note la date du dernier export (rappel de sauvegarde). */
+function exportFait() { sauvegarde.dernierExport = Date.now(); sauvegarde.reporte = 0; sauverSauvegarde(); if (onglet !== "idees") rafraichirVue(); }
 function exporter() {
   const json = JSON.stringify({ appli: "CHEEFME", exporte: new Date().toISOString(), donnees: etat }, null, 2);
   const nom = "cheefme-sauvegarde-" + dateISO(new Date()) + ".json";
   const fichier = new File([json], nom, { type: "application/json" });
   // Sur iPhone, le menu de partage permet d'enregistrer dans Fichiers ou d'envoyer par message
   if (navigator.canShare && navigator.canShare({ files: [fichier] })) {
-    navigator.share({ files: [fichier], title: "Sauvegarde CHEEFME" }).catch(() => { });
+    navigator.share({ files: [fichier], title: "Sauvegarde CHEEFME" }).then(exportFait).catch(() => { });
     return;
   }
+  exportFait();
   const a = document.createElement("a");
   a.href = URL.createObjectURL(fichier); a.download = nom; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -4237,7 +4367,7 @@ async function importer(fichier) {
     localStorage.setItem(CLE_DONNEES, JSON.stringify(d));
     // Liste partagée : les articles importés s'ajoutent à la liste commune (sans en supprimer)
     if (partage) { partage.vu = {}; partage.attente = {}; fermerFlux(); }
-    etat = chargerEtat(); sauver(); afficher(); connecterFlux(); toast("✅ Sauvegarde importée");
+    etat = chargerEtat(); etat.accueilVu = true; sauver(); afficher(); connecterFlux(); toast("✅ Sauvegarde importée");
   } catch (e) { toast("❌ Ce fichier n'est pas une sauvegarde CHEEFME"); }
 }
 
@@ -4597,6 +4727,11 @@ document.addEventListener("click", async e => {
     case "partage-scanner": fermerModale(); ouvrirScanner("qr"); break;
     case "partage-valider-code": rejoindrePartage($("#p-code").value); break;
     case "partage-quitter": quitterPartage(); break;
+    case "sauvegarde-code": garderCodeSecours(); break;
+    case "sauvegarde-liste": modaleCopies(); break;
+    case "sauvegarde-restaurer": fermerModale(); restaurerCopie(el.dataset.jour); break;
+    case "sauvegarde-plus-tard": sauvegarde.reporte = Date.now() + 7 * 864e5; sauverSauvegarde(); afficher(); break;
+    case "recuperer": modaleRecuperer(); break;
     case "reinitialiser":
       if (await confirmer("Effacer <b>tout</b> ton stock, tes courses et tes réglages sur ce téléphone ?", "Tout effacer")) {
         fermerFlux(); partage = null; sauverPartage(); // on quitte le partage sans vider la liste de l'autre téléphone
