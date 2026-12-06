@@ -360,6 +360,50 @@ mark{background:var(--orange-clair);color:inherit;border-radius:4px;padding:0 1p
 #cuisine.alarme{animation:clignote 1s step-end infinite}
 @keyframes clignote{50%{background:var(--tomate-clair)}}
 #cuisine .cuisine-bas{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
+/* Mode cuisine guidé : réglage exact de l'appareil, actions minutées, consignes */
+#cuisine .etape-texte.court{font-size:clamp(19px,5.4vw,24px)}
+#cuisine .reglages{display:grid;gap:10px;margin-top:16px}
+#cuisine .reglage{background:#fff;border-radius:22px;box-shadow:var(--ombre);padding:12px 14px}
+#cuisine .reglage.prepa{display:flex;align-items:center;gap:10px;background:#FBF6F0;box-shadow:none}
+#cuisine .reg-haut{display:flex;align-items:center;gap:10px}
+#cuisine .reglage .app{width:46px;height:46px;flex:none;border-radius:16px;background:var(--peche);display:flex;align-items:center;justify-content:center;font-size:24px}
+#cuisine .reglage.prepa .app{background:#F3EADF;width:38px;height:38px;font-size:19px}
+#cuisine .corps-reg{flex:1;min-width:0;display:flex;flex-direction:column}
+#cuisine .corps-reg .petit{margin:0}
+#cuisine .ligne-reg{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#cuisine .ligne-reg .valeur{font-family:var(--titre);font-size:34px;font-weight:800;line-height:1.05;color:var(--tomate)}
+#cuisine .ligne-reg .unite{font-size:13px;font-weight:800;color:var(--gris)}
+#cuisine .duree-reg{text-align:right;display:flex;flex-direction:column}
+#cuisine .duree-reg b{font-family:var(--titre);font-size:24px;font-variant-numeric:tabular-nums}
+#cuisine .duree-reg .petit{margin:0}
+#cuisine .attendre{margin:10px 0 0;padding:8px 12px;border-radius:14px;background:var(--orange-clair);font-size:14px;font-weight:800;color:#6B4400}
+#cuisine .actions{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+#cuisine .actions li{display:flex;gap:10px;font-size:15px;align-items:baseline}
+#cuisine .actions li b{flex:none;min-width:54px;font-variant-numeric:tabular-nums;color:var(--tomate)}
+#cuisine .repere{margin:10px 0 0;font-size:14px;font-weight:700;color:#24561F;background:var(--vert-clair);border-radius:14px;padding:8px 12px}
+#cuisine .lancer{margin-top:10px;flex-wrap:nowrap;gap:8px}
+#cuisine .lancer .rond{width:auto;min-width:56px;padding:0 8px;border-radius:16px;font-size:13px}
+#cuisine .en-cours{margin:10px 0 0;font-size:13px;font-weight:900;color:var(--tomate)}
+#cuisine .note-estim{margin:2px 4px 0}
+#cuisine .minuteur .info em{font-style:normal;font-size:12px;color:#FFD9A8;font-weight:800;white-space:normal}
+#cuisine .consignes{display:grid;gap:8px}
+#cuisine .consignes:not(:empty){padding:6px 0 4px}
+#cuisine .consigne{display:flex;align-items:center;gap:10px;background:var(--bouton);color:#fff;border-radius:20px;padding:10px 10px 10px 16px;animation:sonne .5s ease-in-out 4 alternate}
+#cuisine .consigne div{flex:1;min-width:0;display:flex;flex-direction:column}
+#cuisine .consigne span{font-size:12px;font-weight:700;opacity:.85}
+#cuisine .consigne b{font-size:18px;line-height:1.25}
+#cuisine .consigne .btn{background:#fff;color:var(--encre)}
+#cuisine .deroule{margin-top:14px;background:#fff;border-radius:22px;box-shadow:var(--ombre);padding:12px 14px}
+#cuisine .deroule summary{font-weight:900;cursor:pointer}
+#cuisine .deroule ol{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+#cuisine .deroule li{display:flex;gap:8px;font-size:14px;align-items:baseline}
+#cuisine .deroule .n{flex:none;width:22px;height:22px;border-radius:8px;background:var(--peche);font-weight:900;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+#cuisine .deroule .txt{flex:1}
+#cuisine .deroule .t{flex:none;font-weight:800;color:var(--gris);font-variant-numeric:tabular-nums}
+.appareils summary{cursor:pointer;list-style-position:inside}
+.appareils .app-bloc{border-top:1.5px solid var(--trait);padding-top:10px;margin-top:10px}
+.appareils .apercu-chaleur{margin-top:8px;gap:4px}
+
 #cuisine .btn.grand{min-height:62px;font-size:18px;border-radius:20px;white-space:nowrap;padding:10px 12px}
 
 /* Moins d'animations si l'iPhone le demande (Accessibilité › Mouvement) */
@@ -506,7 +550,7 @@ mark{background:var(--orange-clair);color:inherit;border-radius:4px;padding:0 1p
    Tout est stocké localement (localStorage) sur le téléphone.
    ========================================================= */
 
-const VERSION_APPLI = "2.11.0";
+const VERSION_APPLI = "2.13.0";
 const CLE_DONNEES = "cheefme_donnees_v1";   // inventaire, courses, réglages
 const CLE_RECETTES = "cheefme_recettes_v1"; // dernière base de recettes téléchargée
 
@@ -4050,6 +4094,7 @@ function vueReglages() {
     <div><label class="lib">Le week-end</label>${selTemps("tempsWeekend", g.tempsWeekend)}</div></div></div>
   <div class="carte"><h3 style="margin-top:0">🍳 Mon équipement</h3>
     <div class="rangee">${Object.entries(EQUIPEMENTS).map(([k, v]) => `<button class="puce ${g.equipement.includes(k) ? "on" : ""}" data-action="equip" data-valeur="${k}">${v}</button>`).join("")}</div></div>
+  ${carteAppareils()}
   <div class="carte"><h3 style="margin-top:0">🥦 Alimentation</h3>
     <label class="lib">Régime</label>
     <select class="champ" data-reglage="regime"><option value="omnivore" ${g.regime === "omnivore" ? "selected" : ""}>🍖 Je mange de tout</option><option value="vegetarien" ${g.regime === "vegetarien" ? "selected" : ""}>🥕 Végétarien</option></select>
@@ -4125,6 +4170,244 @@ function toast(msg) {
 }
 
 /* =========================================================
+   MES APPAREILS : l'utilisateur décrit ses vrais appareils (échelle
+   des plaques, type de four, puissance du micro-ondes…) et le mode
+   cuisine convertit le guidage des recettes (chaleur « moyen_vif »,
+   200 °C, 800 W…) en réglage exact pour CET appareil.
+   Les durées sont arrondies à 10 s : ce sont des estimations.
+   ========================================================= */
+const TYPES_PLAQUES = {
+  induction: { nom: "Induction", inertie: 0 },          // réagit tout de suite
+  vitro: { nom: "Vitrocéramique", inertie: 30 },        // met ~30 s à refroidir
+  fonte: { nom: "Fonte (électrique)", inertie: 60 },   // met ~1 min à refroidir
+  gaz: { nom: "Gaz", inertie: 0 }
+};
+// Part de la puissance maximale pour chaque niveau de chaleur des recettes
+const CHALEURS = {
+  doux: { f: 0.3, nom: "doux", flamme: "flamme petite" },
+  moyen: { f: 0.55, nom: "moyen", flamme: "flamme moyenne" },
+  moyen_vif: { f: 0.72, nom: "moyen-vif", flamme: "flamme moyenne à grande" },
+  vif: { f: 0.88, nom: "vif", flamme: "grande flamme" },
+  max: { f: 1, nom: "maximum", flamme: "flamme à fond" }
+};
+const ORDRE_CHALEUR = Object.keys(CHALEURS);
+const APPAREILS_DEFAUT = {
+  plaques: { type: "vitro", min: 1, max: 9 },
+  four: { mode: "tournante", max: 250 },
+  airfryer: { max: 200 },
+  micro_ondes: { w: 800 },
+  calib: {}, // V2 : facteur de temps appris par appareil (1 = recette telle quelle)
+  regle: false // l'utilisateur a-t-il déjà réglé ses appareils ?
+};
+const ICONES_APP = { plaques: "🔥", four: "♨️", airfryer: "🌀", micro_ondes: "📡" };
+const NOMS_APP = { plaques: "Plaque", four: "Four", airfryer: "Airfryer", micro_ondes: "Micro-ondes" };
+
+/** Appareils de l'utilisateur, complétés par les valeurs par défaut. */
+function appareils() {
+  const a = etat.reglages.appareils || {};
+  const r = {};
+  Object.keys(APPAREILS_DEFAUT).forEach(k => {
+    const d = APPAREILS_DEFAUT[k];
+    r[k] = d && typeof d === "object" ? { ...d, ...(a[k] || {}) } : (a[k] != null ? a[k] : d);
+  });
+  return r;
+}
+/** Niveau de plaque pour une chaleur de recette : { court: "6", long: "puissance 6 sur 9" }. */
+function reglagePlaque(chaleur) {
+  const p = appareils().plaques, c = CHALEURS[chaleur] || CHALEURS.moyen;
+  if (p.type === "gaz" && !(p.max > 0)) return { court: c.flamme, long: c.flamme, nom: c.nom };
+  const min = Number(p.min) || 0, max = Math.max(min + 1, Number(p.max) || 9);
+  const n = Math.round(min + c.f * (max - min));
+  return { court: String(n), long: `puissance ${n} sur ${max}`, nom: c.nom };
+}
+/** Température à afficher pour le four (recette = four traditionnel ; chaleur tournante : −20 °C). */
+function reglageFour(temp) {
+  const f = appareils().four;
+  let t = Number(temp) - (f.mode === "tournante" ? 20 : 0);
+  t = Math.min(Number(f.max) || 250, Math.round(t / 5) * 5);
+  return { court: t + " °C", long: `${t} °C ${f.mode === "tournante" ? "chaleur tournante" : "chaleur traditionnelle"}` };
+}
+/**
+ * Programme d'une étape converti pour l'appareil de l'utilisateur :
+ * { app, reglage, duree, actions:[{t, texte, chaleur, reglage}], ... } — durées arrondies à 10 s.
+ */
+function programme(g, ajustement = 0) {
+  if (!g) return null;
+  const ap = appareils(), app = g.appareil;
+  let ratio = 1;
+  if (app === "micro_ondes") ratio = (Number(g.puissance_w) || 800) / (Number(ap.micro_ondes.w) || 800);
+  if (app && ap.calib[app]) ratio *= ap.calib[app];
+  const arr = s => Math.max(0, Math.round(s / 10) * 10);
+  const duree = Math.max(10, arr(g.duree_s * ratio) + ajustement);
+  let reglage = null;
+  if (app === "plaques") reglage = reglagePlaque(g.chaleur);
+  else if (app === "four") reglage = reglageFour(g.temp_c);
+  else if (app === "airfryer") { const t = Math.min(Number(ap.airfryer.max) || 200, g.temp_c); reglage = { court: t + " °C", long: t + " °C" }; }
+  else if (app === "micro_ondes") reglage = { court: ap.micro_ondes.w + " W", long: `${ap.micro_ondes.w} W (puissance max)` };
+  // Actions : même proportion que la durée ; sur une plaque lente à refroidir, on prévient en avance pour baisser
+  const inertie = app === "plaques" ? (TYPES_PLAQUES[ap.plaques.type] || {}).inertie || 0 : 0;
+  let courante = g.chaleur;
+  const actions = (g.actions || []).map(a => {
+    let t = Math.min(duree, arr(a.t_s * (g.duree_s ? (duree / g.duree_s) : 1)));
+    const x = { t, texte: a.texte, chaleur: a.chaleur || null };
+    if (a.chaleur && app === "plaques") {
+      x.reglage = reglagePlaque(a.chaleur);
+      const conditionnelle = /^(Ça |L'eau )/.test(a.texte); // « Ça frémit : baisse » : on attend le signe, pas l'horloge
+      if (inertie && !conditionnelle && ORDRE_CHALEUR.indexOf(a.chaleur) < ORDRE_CHALEUR.indexOf(courante) && t > 0) {
+        x.t = Math.max(0, t - inertie); x.avance = inertie; // la plaque met du temps à refroidir
+      }
+      courante = a.chaleur;
+    }
+    return x;
+  }).sort((a, b) => a.t - b.t);
+  return { ...g, app, reglage, duree, actions, ratio };
+}
+/** Texte d'une consigne : « Ça frémit : baisse le feu → puissance 3 ». */
+function texteAction(a) {
+  let t = a.texte;
+  if (a.reglage) t += ` → ${/^\d/.test(a.reglage.court) ? "puissance " + a.reglage.court : a.reglage.court}`;
+  if (a.avance) t += ` (baisse dès maintenant : ta plaque met ${a.avance} s à refroidir)`;
+  return t;
+}
+/** Guidage d'une étape de recette, toujours sous forme de liste (plusieurs minuteurs possibles). */
+function guidageEtape(r, k) {
+  const g = r.guidage && r.guidage[k];
+  return !g ? [] : Array.isArray(g) ? g : [g];
+}
+const fmtDuree = s => { s = Math.round(s); const h = Math.floor(s / 3600), mi = Math.floor(s % 3600 / 60), x = s % 60;
+  return h ? `${h} h ${String(mi).padStart(2, "0")}` : mi ? (x ? `${mi} min ${String(x).padStart(2, "0")}` : `${mi} min`) : `${x} s`; };
+
+/* ---------- Carte des réglages ---------- */
+function carteAppareils() {
+  const ap = appareils(), g = etat.reglages, p = ap.plaques;
+  const opt = (liste, val, lib = x => x) => liste.map(x => `<option value="${x}" ${String(x) === String(val) ? "selected" : ""}>${lib(x)}</option>`).join("");
+  const plage = (a, b, pas = 1) => Array.from({ length: Math.floor((b - a) / pas) + 1 }, (_, i) => a + i * pas);
+  const apercu = ORDRE_CHALEUR.map(c => `<span class="badge">${CHALEURS[c].nom} = <b>${esc(reglagePlaque(c).court)}</b></span>`).join("");
+  const a = (k) => g.equipement.includes(k);
+  return `<details class="carte appareils" data-sec="appareils" ${("appareils" in sectionsOuvertes ? sectionsOuvertes.appareils : !ap.regle) ? "open" : ""}>
+    <summary><h3 style="margin:0;display:inline">🎛️ Mes appareils de cuisson</h3></summary>
+    <p class="petit">Le mode cuisine te dit le réglage exact pour TES appareils (puissance, °C, W) et minute chaque action à 10 s près.</p>
+    ${a("plaques") ? `<div class="app-bloc"><b>🔥 Plaques</b>
+      <div class="grille2"><div><label class="lib">Type</label><select class="champ" data-appareil="plaques.type">${opt(Object.keys(TYPES_PLAQUES), p.type, k => TYPES_PLAQUES[k].nom)}</select></div>
+      <div><label class="lib">${p.type === "gaz" ? "Bouton gradué ?" : "Échelle des boutons"}</label>
+        <div class="rangee" style="flex-wrap:nowrap;gap:4px"><select class="champ" data-appareil="plaques.min">${opt([0, 1], p.min)}</select><span>à</span>
+        <select class="champ" data-appareil="plaques.max">${p.type === "gaz" ? `<option value="0" ${!(p.max > 0) ? "selected" : ""}>sans chiffres</option>` : ""}${opt(plage(3, 20), p.max)}</select></div></div></div>
+      <div class="rangee apercu-chaleur">${apercu}</div></div>` : ""}
+    ${a("four") ? `<div class="app-bloc"><b>♨️ Four</b><div class="grille2">
+      <div><label class="lib">Mode utilisé</label><select class="champ" data-appareil="four.mode"><option value="tournante" ${ap.four.mode === "tournante" ? "selected" : ""}>Chaleur tournante</option><option value="traditionnel" ${ap.four.mode !== "tournante" ? "selected" : ""}>Traditionnel (haut + bas)</option></select></div>
+      <div><label class="lib">Température max</label><select class="champ" data-appareil="four.max">${opt(plage(200, 300, 10), ap.four.max, x => x + " °C")}</select></div></div>
+      <p class="petit">Chaleur tournante : l'appli retire 20 °C aux températures des recettes.</p></div>` : ""}
+    ${a("airfryer") ? `<div class="app-bloc"><b>🌀 Airfryer</b><div class="grille2">
+      <div><label class="lib">Température max</label><select class="champ" data-appareil="airfryer.max">${opt(plage(180, 240, 5), ap.airfryer.max, x => x + " °C")}</select></div></div></div>` : ""}
+    ${a("micro_ondes") ? `<div class="app-bloc"><b>📡 Micro-ondes</b><div class="grille2">
+      <div><label class="lib">Puissance max</label><select class="champ" data-appareil="micro_ondes.w">${opt(plage(600, 1250, 50), ap.micro_ondes.w, x => x + " W")}</select></div></div>
+      <p class="petit">Les temps sont recalculés selon ta puissance (recettes prévues à 800 W).</p></div>` : ""}
+    ${Object.keys(ap.calib).some(k => ap.calib[k] && ap.calib[k] !== 1) ? `<div class="app-bloc"><b>🎯 Ajustements appris</b>
+      <p class="petit">${Object.entries(ap.calib).filter(([, v]) => v && v !== 1).map(([k, v]) => `${ICONES_APP[k]} ${NOMS_APP[k]} : temps ${v > 1 ? "+" : "−"}${Math.round(Math.abs(v - 1) * 100)} %`).join(" · ")}</p>
+      <button class="btn mini" data-action="calib-raz">Remettre à zéro</button></div>` : ""}
+    <p class="petit">⚠️ Les durées sont des estimations : la quantité, la casserole et ton appareil changent la cuisson. Fie-toi aussi au repère 👀 de chaque étape.</p>
+  </details>`;
+}
+/** Modifie un réglage d'appareil (« plaques.max »). */
+function changerAppareil(chemin, valeur) {
+  const [k, champ] = chemin.split(".");
+  const a = etat.reglages.appareils = etat.reglages.appareils || {};
+  a[k] = { ...(APPAREILS_DEFAUT[k] || {}), ...(a[k] || {}) };
+  a[k][champ] = isNaN(Number(valeur)) ? valeur : Number(valeur);
+  if (k === "plaques" && champ === "type" && valeur === "gaz") a[k].max = 0;
+  if (k === "plaques" && champ === "type" && valeur !== "gaz" && !(a[k].max > 0)) a[k].max = 9;
+  a.regle = true;
+  sauver(); afficher();
+}
+
+/* ---------- Mode cuisine : cartes de réglage, déroulé, programmes minutés ---------- */
+/** Clé d'un programme (recette, étape, n°) pour retrouver son minuteur. */
+const clePrg = (k, j) => `${cuisine.r.id}|${k}|${j}`;
+/** Carte « réglage » d'un programme de l'étape k (0 = première étape). */
+function carteReglage(g, k, j) {
+  const cle = clePrg(k, j), aj = cuisine.ajust[cle] || 0, pr = programme(g, aj);
+  const encours = cuisine.minuteurs.find(m => m.cle === cle);
+  if (pr.estimation) return `<div class="reglage prepa"><span class="app">🔪</span><div class="corps-reg">
+      <b>${pr.quoi ? esc(pr.quoi) + " · " : ""}environ ${fmtDuree(pr.duree)}</b><span class="petit">Temps de préparation indicatif</span></div>
+      ${encours ? `<span class="en-cours">⏱️ en cours</span>` : `<button class="btn mini" data-action="prg-lancer" data-cle="${cle}" data-k="${k}" data-j="${j}">⏱️ Chrono</button>`}</div>`;
+  const reg = pr.reglage ? (pr.app === "plaques" && /^\d/.test(pr.reglage.court)
+      ? `<span class="valeur">${esc(pr.reglage.court)}</span><span class="unite">puissance · ${esc(pr.reglage.nom)}</span>`
+      : `<span class="valeur">${esc(pr.reglage.court)}</span>${pr.app === "four" ? `<span class="unite">${appareils().four.mode === "tournante" ? "chaleur tournante" : "traditionnel"}</span>` : ""}`) : "";
+  const actions = pr.actions.filter(a => a.t > 0 || pr.actions.length);
+  return `<div class="reglage">
+    <div class="reg-haut"><span class="app">${ICONES_APP[pr.app] || "⏱️"}</span>
+      <div class="corps-reg"><span class="petit">${esc(NOMS_APP[pr.app] || "")}${pr.quoi ? " · " + esc(pr.quoi) : ""}</span><div class="ligne-reg">${reg}</div></div>
+      <div class="duree-reg"><b>${fmtChrono(pr.duree)}</b><span class="petit">${pr.prechauffer ? "préchauffage" : "cuisson"}</span></div></div>
+    ${pr.attendre ? `<p class="attendre">⏳ Lance le minuteur ${esc(pr.attendre)}</p>` : ""}
+    ${actions.length ? `<ol class="actions">${actions.map(a => `<li><b>${a.t ? fmtChrono(a.t) : "Départ"}</b><span>${esc(texteAction(a))}</span></li>`).join("")}</ol>` : ""}
+    ${pr.repere ? `<p class="repere">👀 Repère : ${esc(pr.repere)}</p>` : ""}
+    ${encours ? `<p class="en-cours">⏱️ Minuteur en cours, en bas de l'écran</p>`
+      : `<div class="rangee lancer">
+          <button class="rond" data-action="prg-ajuste" data-cle="${cle}" data-d="${pr.paquet ? -30 : -10}" aria-label="Moins">−${pr.paquet ? 30 : 10} s</button>
+          <button class="btn primaire" style="flex:1" data-action="prg-lancer" data-cle="${cle}" data-k="${k}" data-j="${j}">▶ Lancer ${fmtChrono(pr.duree)}</button>
+          <button class="rond" data-action="prg-ajuste" data-cle="${cle}" data-d="${pr.paquet ? 30 : 10}" aria-label="Plus">+${pr.paquet ? 30 : 10} s</button></div>
+        ${pr.paquet ? `<p class="petit">Règle la durée indiquée sur ton paquet avec − et +.</p>` : ""}`}
+  </div>`;
+}
+/** Déroulé de toute la recette (écran de mise en place). */
+function derouleRecette(r) {
+  if (!r.guidage) return "";
+  let total = 0;
+  const lignes = (r.etapes || []).map((e, k) => {
+    const gs = guidageEtape(r, k).map(g => programme(g));
+    if (!gs.length) return `<li><span class="n">${k + 1}</span><span class="txt">${esc(e.split(/[.,:]/)[0])}</span><span></span></li>`;
+    const d = Math.max(...gs.filter(g => !g.en_fond || gs.length === 1).map(g => g.duree), 0);
+    total += gs.some(g => g.en_fond && gs.length === 1) ? 0 : d;
+    return `<li><span class="n">${k + 1}</span><span class="txt">${gs.map(g => `${g.estimation ? "🔪" : ICONES_APP[g.app]} ${esc(g.quoi || (g.estimation ? "Préparation" : NOMS_APP[g.app]))}${g.reglage ? " <b>" + esc(/^\d/.test(g.reglage.court) && g.app === "plaques" ? "puiss. " + g.reglage.court : g.reglage.court) + "</b>" : ""}`).join(" + ")}</span>
+      <span class="t">${gs.map(g => fmtDuree(g.duree)).join(" / ")}</span></li>`;
+  }).join("");
+  const ap = appareils();
+  return `<details class="deroule"><summary>🗺️ Déroulé complet de la recette</summary><ol>${lignes}</ol>
+    <p class="petit">Réglages calculés pour ${ap.plaques ? `tes plaques ${esc(TYPES_PLAQUES[ap.plaques.type].nom.toLowerCase())}${ap.plaques.max > 0 ? ` ${ap.plaques.min} à ${ap.plaques.max}` : ""}` : "tes appareils"}.
+    ${ap.regle ? "" : "<b>Règle tes appareils dans ⚙️ Réglages › Mes appareils pour des valeurs exactes.</b>"}</p></details>`;
+}
+/** Lance le minuteur d'un programme : il enchaîne les consignes (remuer, baisser…) toutes seules. */
+function lancerProgramme(cle, k, j) {
+  const g = guidageEtape(cuisine.r, k)[j]; if (!g) return;
+  const pr = programme(g, cuisine.ajust[cle] || 0);
+  const reg = pr.reglage ? ` · ${pr.app === "plaques" && /^\d/.test(pr.reglage.court) ? "puiss. " + pr.reglage.court : pr.reglage.court}` : "";
+  const lib = `Étape ${k + 1} · ${pr.quoi || (pr.estimation ? "Préparation" : NOMS_APP[pr.app])}${reg}`;
+  lancerMinuteur(pr.duree, lib, { cle, actions: pr.actions.map(a => ({ ...a, fait: false })), repere: pr.repere });
+  rendreCuisine();
+}
+/** Consignes qui tombent pendant un minuteur : bip court + bandeau à valider. */
+function declencherConsignes(m, ecoule) {
+  (m.actions || []).forEach(a => {
+    if (a.fait || a.t > ecoule) return;
+    a.fait = true;
+    cuisine.consignes.push({ id: id(), texte: texteAction(a), quoi: m.lib });
+    cuisine.consignes = cuisine.consignes.slice(-2); // 2 consignes max à l'écran (la plus récente en bas)
+    bipCourt();
+  });
+}
+function bipCourt() {
+  try {
+    const ctx = cuisine && cuisine.audio; if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
+    if (!ctx) return;
+    [0, .2].forEach(t => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "triangle"; o.frequency.value = 660; o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.0001, ctx.currentTime + t); g.gain.exponentialRampToValueAtTime(0.35, ctx.currentTime + t + .02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t + .16);
+      o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + .17);
+    });
+  } catch (e) { }
+}
+function rendreConsignes() {
+  const z = $("#cuisine .consignes"); if (!z || !cuisine) return;
+  const ids = cuisine.consignes.map(c => c.id).join();
+  if (z.dataset.ids === ids) return;
+  z.dataset.ids = ids;
+  z.innerHTML = cuisine.consignes.map(c => `<div class="consigne"><div><span>${esc(c.quoi)}</span><b>👉 ${esc(c.texte)}</b></div>
+    <button class="btn mini" data-action="consigne-ok" data-id="${c.id}">Fait ✓</button></div>`).join("");
+}
+
+/* =========================================================
    MODE CUISINE : plein écran, une étape à la fois, écran qui reste
    allumé et minuteurs détectés dans le texte des étapes.
    ========================================================= */
@@ -4173,7 +4456,9 @@ function ouvrirCuisine(idR) {
   const r = toutesRecettes().find(x => String(x.id) === String(idR));
   if (!r) return;
   fermerModale();
-  cuisine = { r, i: 0, coches: new Set(), minuteurs: cuisine && cuisine.r.id === r.id ? cuisine.minuteurs : [], verrou: null, tic: null, audio: null };
+  const meme = cuisine && cuisine.r.id === r.id;
+  cuisine = { r, i: 0, coches: new Set(), minuteurs: meme ? cuisine.minuteurs : [], verrou: null, tic: null, audio: null,
+    ajust: meme ? cuisine.ajust : {}, consignes: meme ? cuisine.consignes : [] }; // ajust : ±10 s par programme ; consignes : actions à faire
   let zone = $("#cuisine");
   if (!zone) {
     zone = document.createElement("div"); zone.id = "cuisine";
@@ -4216,8 +4501,10 @@ function rendreCuisine() {
     ? `<div class="etape-num">🧺</div><h2>Prépare tes ingrédients</h2>
        <p class="petit">Pour ${String(Math.round(portionsAServir() * 10) / 10).replace(".", ",")} portion(s). Touche un ingrédient quand il est prêt.</p>
        <ul class="mise-en-place">${(r.ingredients || []).map((ri, k) => `<li class="${cuisine.coches.has(k) ? "fait" : ""}" data-action="cuisine-coche" data-k="${k}">
-         <span class="case">${cuisine.coches.has(k) ? "✓" : ""}</span><span class="nom">${esc(nomIng(ri))}${ri.optionnel ? " <i>(facultatif)</i>" : ""}</span><b>${esc(fmtQte(Number(ri.quantite) * ech, ri.unite))}</b></li>`).join("")}</ul>`
-    : `<div class="etape-num">${i}</div><p class="etape-texte">${etapeAvecMinuteurs(etapes[i - 1], i)}</p>
+         <span class="case">${cuisine.coches.has(k) ? "✓" : ""}</span><span class="nom">${esc(nomIng(ri))}${ri.optionnel ? " <i>(facultatif)</i>" : ""}</span><b>${esc(fmtQte(Number(ri.quantite) * ech, ri.unite))}</b></li>`).join("")}</ul>${derouleRecette(r)}`
+    : `<div class="etape-num">${i}</div><p class="etape-texte ${r.guidage ? "court" : ""}">${r.guidage ? esc(etapes[i - 1]) : etapeAvecMinuteurs(etapes[i - 1], i)}</p>
+       ${guidageEtape(r, i - 1).length ? `<div class="reglages">${guidageEtape(r, i - 1).map((g, j) => carteReglage(g, i - 1, j)).join("")}
+         <p class="petit note-estim">⏱️ Calculé pour tes appareils, arrondi à 10 s. C'est une estimation : fie-toi aussi au repère 👀.${ech > 1.4 ? " Tu cuisines plus que la recette : ça peut prendre un peu plus longtemps." : ""}</p></div>` : ""}
        ${i < n ? `<p class="ensuite"><span>Ensuite</span>${esc(etapes[i])}</p>` : ""}`;
   $("#cuisine").innerHTML = `
     <div class="cuisine-haut">
@@ -4227,19 +4514,21 @@ function rendreCuisine() {
     </div>
     <div class="cuisine-progres"><span style="width:${n ? i / n * 100 : 0}%"></span></div>
     <div class="cuisine-corps" data-etape="${i}">${corps}</div>
+    <div class="consignes"></div>
     <div class="minuteurs"></div>
     <div class="cuisine-bas">
       <button class="btn grand" data-action="cuisine-prec" ${i === 0 ? "disabled" : ""}>‹ Précédent</button>
       ${i < n ? `<button class="btn primaire grand" data-action="cuisine-suiv">${i === 0 ? "C'est parti ›" : "Suivant ›"}</button>`
               : `<button class="btn vert grand" data-action="cuisine-fin">✅ C'est prêt !</button>`}
     </div>`;
-  majVerrou(); ticMinuteurs(true);
+  majVerrou(); ticMinuteurs(true); rendreConsignes();
 }
 
 /* ---------- Minuteurs (basés sur l'heure de fin : justes même si l'iPhone se met en veille) ---------- */
-function lancerMinuteur(sec, lib) {
+function lancerMinuteur(sec, lib, extra) {
   debloquerSon();
-  cuisine.minuteurs.push({ id: id(), lib, total: sec, fin: Date.now() + sec * 1000, reste: null, sonne: false });
+  // extra (programme guidé) : { cle, actions: [{ t, texte, fait }], repere }
+  cuisine.minuteurs.push({ id: id(), lib, total: sec, fin: Date.now() + sec * 1000, reste: null, sonne: false, ...(extra || {}) });
   ticMinuteurs(true);
 }
 function ticMinuteurs(forcer) {
@@ -4248,21 +4537,28 @@ function ticMinuteurs(forcer) {
   let sonne = false;
   cuisine.minuteurs.forEach(m => {
     const r = m.reste != null ? m.reste : (m.fin - Date.now()) / 1000;
+    if (m.actions) declencherConsignes(m, m.total - Math.max(0, r));
     if (r <= 0 && !m.sonne && m.reste == null) { m.sonne = true; }
     if (m.sonne) sonne = true;
     m.affiche = m.sonne ? "C'est l'heure !" : fmtChrono(r);
+    const pro = (m.actions || []).find(a => !a.fait);
+    m.prochaine = !m.sonne && pro ? `Ensuite dans ${fmtChrono(pro.t - (m.total - r))} : ${texteAction(pro)}` : m.sonne && m.repere ? `👀 Vérifie : ${m.repere}` : "";
   });
+  rendreConsignes();
   if (sonne) demarrerSonnerie(); else arreterSonnerie();
   if (!zone) return;
   const ids = cuisine.minuteurs.map(m => m.id + (m.sonne ? "!" : "") + (m.reste != null ? "p" : "")).join();
   if (forcer || zone.dataset.ids !== ids) {
     zone.dataset.ids = ids;
     zone.innerHTML = cuisine.minuteurs.map(m => `<div class="minuteur ${m.sonne ? "sonne" : ""} ${m.reste != null ? "pause" : ""}">
-      <div class="info"><span>${esc(m.lib)}</span><b data-chrono="${m.id}">${m.affiche}</b></div>
+      <div class="info"><span>${esc(m.lib)}</span><b data-chrono="${m.id}">${m.affiche}</b>${m.actions ? `<em data-pro="${m.id}">${esc(m.prochaine)}</em>` : ""}</div>
       ${m.sonne ? `<button class="btn mini" data-action="cuisine-stop" data-id="${m.id}">OK</button>`
         : `<button class="rond" data-action="cuisine-pause" data-id="${m.id}" aria-label="${m.reste != null ? "Reprendre" : "Pause"}">${m.reste != null ? "▶" : "❚❚"}</button>
            <button class="rond" data-action="cuisine-stop" data-id="${m.id}" aria-label="Arrêter">✕</button>`}</div>`).join("");
-  } else cuisine.minuteurs.forEach(m => { const b = zone.querySelector(`[data-chrono="${m.id}"]`); if (b) b.textContent = m.affiche; });
+  } else cuisine.minuteurs.forEach(m => {
+    const b = zone.querySelector(`[data-chrono="${m.id}"]`); if (b) b.textContent = m.affiche;
+    const p = zone.querySelector(`[data-pro="${m.id}"]`); if (p && p.textContent !== m.prochaine) p.textContent = m.prochaine;
+  });
 }
 function pauseMinuteur(idM) {
   const m = cuisine.minuteurs.find(x => x.id === idM); if (!m) return;
@@ -4270,7 +4566,11 @@ function pauseMinuteur(idM) {
   else m.reste = Math.max(0, (m.fin - Date.now()) / 1000);
   ticMinuteurs(true);
 }
-function arreterMinuteur(idM) { cuisine.minuteurs = cuisine.minuteurs.filter(x => x.id !== idM); ticMinuteurs(true); }
+function arreterMinuteur(idM) {
+  const m = cuisine.minuteurs.find(x => x.id === idM);
+  cuisine.minuteurs = cuisine.minuteurs.filter(x => x.id !== idM);
+  if (m && m.cle) rendreCuisine(); else ticMinuteurs(true); // programme guidé : la carte repropose « Lancer »
+}
 
 /* Sonnerie : petits « bip » générés (pas de fichier son). iPhone : le son doit être
    débloqué par un toucher, d'où debloquerSon() au lancement du minuteur. Le bouton
@@ -4343,6 +4643,10 @@ document.addEventListener("click", async e => {
     case "cuisine-pause": pauseMinuteur(idEl); break;
     case "cuisine-stop": arreterMinuteur(idEl); break;
     case "cuisine-verrou": garderEcranAllume(); break;
+    case "prg-lancer": lancerProgramme(el.dataset.cle, Number(el.dataset.k), Number(el.dataset.j)); break;
+    case "prg-ajuste": cuisine.ajust[el.dataset.cle] = (cuisine.ajust[el.dataset.cle] || 0) + Number(el.dataset.d); rendreCuisine(); break;
+    case "consigne-ok": cuisine.consignes = cuisine.consignes.filter(c => c.id !== idEl); rendreConsignes(); break;
+    case "calib-raz": if (etat.reglages.appareils) { etat.reglages.appareils.calib = {}; sauver(); afficher(); toast("🎯 Ajustements remis à zéro"); } break;
     case "cuisine-fin": { const idR = fermerCuisine(); jaiCuisine(idR); break; }
     case "ajouter-manquants": ajouterManquants(idEl); break;
     case "cuisine": jaiCuisine(idEl); break;
@@ -4464,7 +4768,7 @@ document.addEventListener("click", async e => {
 document.addEventListener("toggle", e => {
   const d = e.target; if (!d.classList) return;
   if (d.classList.contains("carte-jour")) jourOuvert = d.open;
-  else if (d.classList.contains("rubrique")) {
+  else if (d.classList.contains("rubrique") || d.classList.contains("appareils")) {
     sectionsOuvertes[d.dataset.sec] = d.open;
     try { localStorage.setItem(CLE_SECTIONS, JSON.stringify(sectionsOuvertes)); } catch (err) { }
   }
@@ -4492,6 +4796,7 @@ document.addEventListener("change", e => {
   const el = e.target;
   if (el.dataset.filtreSel) { filtres[el.dataset.filtreSel] = el.value; afficher(); return; }
   if (el.dataset.assiette) { sauver(); return; } // curseur de l'assiette relâché : on enregistre
+  if (el.dataset.appareil) { changerAppareil(el.dataset.appareil, el.value); return; }
   if (el.dataset.reglage) {
     const v = el.value; etat.reglages[el.dataset.reglage] = isNaN(Number(v)) ? v : Number(v); sauver(); afficher();
   } else if (el.dataset.liste) {

@@ -2629,7 +2629,87 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 660,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse le riz, remue",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "goûte un grain : tendre mais pas collant",
+     "en_fond": true,
+     "quoi": "Riz",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 240,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 480,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 90,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 180,
+       "texte": "Ajoute le poulet",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 330,
+       "texte": "Remue, retourne les dés"
+      }
+     ],
+     "repere": "le poulet est doré, plus rosé à l'extérieur",
+     "quoi": "Revenir + dorer",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 60,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 60,
+       "texte": "Verse tomates et lait de coco, sale"
+      }
+     ],
+     "repere": "ça sent bon le curry, sans brûler",
+     "quoi": "Curry",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 600,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Ça frémit : baisse le feu",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 300,
+       "texte": "Remue en raclant le fond"
+      }
+     ],
+     "repere": "le poulet est cuit à cœur (plus rose au centre)",
+     "quoi": "Mijotage",
+     "chaleur": "moyen_vif"
+    }
+   ]
   },
   {
    "id": "pates-bolognaise",
@@ -2754,7 +2834,84 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 240,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 540,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 150,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 300,
+       "texte": "Ajoute la viande et émiette-la",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 420,
+       "texte": "Remue, émiette encore"
+      }
+     ],
+     "repere": "la viande n'est plus rouge",
+     "quoi": "Revenir + viande",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 900,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Ça frémit : baisse le feu",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 300,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 600,
+       "texte": "Remue en raclant le fond"
+      }
+     ],
+     "repere": "la sauce est épaisse, couvercle posé",
+     "quoi": "Mijotage",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 600,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Plonge les pâtes et sale",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "goûte une pâte : al dente, encore un peu ferme",
+     "en_fond": true,
+     "quoi": "Pâtes",
+     "paquet": true,
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "chili-con-carne",
@@ -2878,6 +3035,80 @@
    ],
    "evenements": [
     "halloween"
+   ],
+   "guidage": [
+    {
+     "duree_s": 240,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 540,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 150,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 300,
+       "texte": "Ajoute la viande",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 420,
+       "texte": "Remue, émiette"
+      }
+     ],
+     "repere": "la viande n'est plus rouge",
+     "quoi": "Revenir + viande",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 1200,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Ça frémit : baisse le feu",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 300,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 600,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 900,
+       "texte": "Remue en raclant le fond"
+      }
+     ],
+     "repere": "la sauce a épaissi, les haricots sont chauds",
+     "quoi": "Mijotage",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 660,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse le riz, remue",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "goûte un grain : tendre mais pas collant",
+     "quoi": "Riz",
+     "chaleur": "max"
+    }
    ]
   },
   {
@@ -2972,7 +3203,57 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "four",
+     "temp_c": 200,
+     "prechauffer": true,
+     "en_fond": true,
+     "quoi": "Préchauffage",
+     "repere": "le voyant du four s'éteint (ou le four bipe)"
+    },
+    {
+     "duree_s": 900,
+     "appareil": "four",
+     "actions": [
+      {
+       "t_s": 480,
+       "texte": "Remue les cubes"
+      }
+     ],
+     "repere": "les cubes commencent à dorer",
+     "quoi": "Patate douce",
+     "temp_c": 200
+    },
+    {
+     "duree_s": 810,
+     "appareil": "four",
+     "repere": "le saumon s'effeuille facilement et est rosé au centre",
+     "quoi": "Saumon",
+     "temp_c": 200
+    },
+    {
+     "duree_s": 480,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Plonge les haricots, sale",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "tendres mais encore un peu croquants",
+     "quoi": "Haricots verts",
+     "chaleur": "max"
+    }
+   ]
   },
   {
    "id": "poulet-airfryer-pommes-de-terre",
@@ -3067,7 +3348,45 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 300,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 600,
+     "appareil": "airfryer",
+     "actions": [
+      {
+       "t_s": 300,
+       "texte": "Secoue le panier"
+      }
+     ],
+     "repere": "les pommes de terre commencent à dorer",
+     "quoi": "Pommes de terre",
+     "temp_c": 200
+    },
+    {
+     "duree_s": 900,
+     "appareil": "airfryer",
+     "actions": [
+      {
+       "t_s": 450,
+       "texte": "Secoue le panier"
+      }
+     ],
+     "repere": "le poulet est doré, son jus est clair",
+     "quoi": "Poulet + PdT",
+     "temp_c": 200
+    }
+   ]
   },
   {
    "id": "omelette-jambon-fromage",
@@ -3154,7 +3473,41 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 330,
+     "appareil": "plaques",
+     "attendre": "quand le beurre mousse",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Le beurre mousse : verse les œufs"
+      },
+      {
+       "t_s": 60,
+       "texte": "Ramène les bords vers le centre"
+      },
+      {
+       "t_s": 180,
+       "texte": "Laisse prendre sans toucher"
+      }
+     ],
+     "repere": "le dessus est juste pris, encore baveux si tu aimes",
+     "quoi": "Omelette",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "pates-carbonara",
@@ -3236,7 +3589,57 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Plonge les pâtes et sale",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "goûte une pâte : al dente, encore un peu ferme",
+     "en_fond": true,
+     "quoi": "Pâtes",
+     "paquet": true,
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 360,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 240,
+       "texte": "Remue / retourne les morceaux"
+      }
+     ],
+     "repere": "les lardons sont dorés et croustillants",
+     "quoi": "Lardons",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "bowl-poulet-avocat",
@@ -3339,7 +3742,64 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 660,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse le riz, remue",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "goûte un grain : tendre mais pas collant",
+     "en_fond": true,
+     "quoi": "Riz",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 540,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 240,
+       "texte": "Retourne les lamelles"
+      },
+      {
+       "t_s": 360,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 480,
+       "texte": "Déglace avec la sauce soja"
+      }
+     ],
+     "repere": "le poulet est doré et laqué",
+     "quoi": "Poulet",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "wraps-poulet",
@@ -3455,7 +3915,45 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 480,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 240,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 360,
+       "texte": "Remue / retourne les morceaux"
+      }
+     ],
+     "repere": "le poulet est doré, plus rose au centre",
+     "quoi": "Poulet",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "gratin-pates-jambon",
@@ -3548,7 +4046,53 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    [
+     {
+      "duree_s": 600,
+      "appareil": "four",
+      "temp_c": 200,
+      "prechauffer": true,
+      "en_fond": true,
+      "quoi": "Préchauffage",
+      "repere": "le voyant du four s'éteint (ou le four bipe)"
+     },
+     {
+      "duree_s": 480,
+      "appareil": "plaques",
+      "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+      "actions": [
+       {
+        "t_s": 0,
+        "texte": "Plonge les pâtes et sale",
+        "chaleur": "moyen_vif"
+       },
+       {
+        "t_s": 60,
+        "texte": "Remue pour que ça n'attache pas"
+       }
+      ],
+      "repere": "goûte une pâte : al dente, encore un peu ferme",
+      "en_fond": true,
+      "quoi": "Pâtes",
+      "paquet": true,
+      "chaleur": "max"
+     }
+    ],
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 900,
+     "appareil": "four",
+     "repere": "le fromage est gratiné et doré",
+     "quoi": "Gratin",
+     "temp_c": 200
+    }
+   ]
   },
   {
    "id": "hachis-parmentier",
@@ -3642,7 +4186,66 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 1200,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Plonge les pommes de terre, sale",
+       "chaleur": "moyen_vif"
+      }
+     ],
+     "repere": "la pointe d'un couteau rentre sans résistance",
+     "en_fond": true,
+     "quoi": "Pommes de terre",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 480,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 180,
+       "texte": "Ajoute la viande",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 300,
+       "texte": "Émiette et remue"
+      }
+     ],
+     "repere": "la viande n'est plus rouge",
+     "quoi": "Viande",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    [
+     {
+      "duree_s": 600,
+      "appareil": "four",
+      "temp_c": 200,
+      "prechauffer": true,
+      "en_fond": true,
+      "quoi": "Préchauffage",
+      "repere": "le voyant du four s'éteint (ou le four bipe)"
+     },
+     {
+      "duree_s": 900,
+      "appareil": "four",
+      "repere": "le fromage est doré",
+      "quoi": "Hachis",
+      "temp_c": 200
+     }
+    ]
+   ]
   },
   {
    "id": "porridge-proteine",
@@ -3729,7 +4332,32 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 150,
+     "appareil": "micro_ondes",
+     "actions": [
+      {
+       "t_s": 80,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "épais et crémeux, ça a juste bouilli",
+     "quoi": "Porridge",
+     "puissance_w": 800
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "oeufs-brouilles-avocat",
@@ -3809,7 +4437,42 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Pain grillé"
+    },
+    {
+     "duree_s": 240,
+     "appareil": "plaques",
+     "attendre": "quand le beurre est fondu",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse les œufs, remue sans arrêter"
+      },
+      {
+       "t_s": 120,
+       "texte": "Ça prend : continue de remuer"
+      },
+      {
+       "t_s": 210,
+       "texte": "Coupe le feu, finis en remuant"
+      }
+     ],
+     "repere": "crémeux et encore brillants : arrête avant qu'ils soient secs",
+     "quoi": "Œufs brouillés",
+     "chaleur": "doux"
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "riz-cantonais",
@@ -3904,7 +4567,82 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 660,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse le riz, remue",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "goûte un grain : tendre mais pas collant",
+     "en_fond": true,
+     "quoi": "Riz",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 150,
+     "appareil": "plaques",
+     "attendre": "quand la poêle est chaude",
+     "actions": [
+      {
+       "t_s": 90,
+       "texte": "Retourne l'omelette"
+      }
+     ],
+     "repere": "fine et juste prise",
+     "quoi": "Omelette fine",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 300,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 150,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 300,
+       "texte": "Ajoute jambon et riz",
+       "chaleur": "vif"
+      }
+     ],
+     "repere": "les petits pois sont chauds",
+     "quoi": "Revenir",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 180,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse la sauce soja"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue sans arrêter"
+      },
+      {
+       "t_s": 150,
+       "texte": "Ajoute l'omelette"
+      }
+     ],
+     "repere": "le riz est chaud et bien enrobé",
+     "quoi": "Sauter",
+     "chaleur": "vif"
+    }
+   ]
   },
   {
    "id": "quesadillas-poulet",
@@ -4006,7 +4744,53 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 480,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 240,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 360,
+       "texte": "Remue / retourne les morceaux"
+      }
+     ],
+     "repere": "bien doré de tous les côtés",
+     "quoi": "Poulet poivron",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 240,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Retourne"
+      }
+     ],
+     "repere": "doré et le fromage fond",
+     "quoi": "Quesadilla",
+     "chaleur": "moyen"
+    }
+   ]
   },
   {
    "id": "dinde-creme-champignons",
@@ -4106,7 +4890,72 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 660,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse le riz, remue",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "goûte un grain : tendre mais pas collant",
+     "en_fond": true,
+     "quoi": "Riz",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 300,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 240,
+       "texte": "Remue / retourne les morceaux"
+      }
+     ],
+     "repere": "dorée, puis réserve-la",
+     "quoi": "Dinde",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 480,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 240,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "les champignons ont rendu leur eau et dorent",
+     "quoi": "Champignons",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 180,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 90,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "la crème nappe la cuillère",
+     "quoi": "Sauce",
+     "chaleur": "moyen"
+    }
+   ]
   },
   {
    "id": "filet-mignon-moutarde",
@@ -4199,7 +5048,43 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "four",
+     "temp_c": 200,
+     "prechauffer": true,
+     "en_fond": true,
+     "quoi": "Préchauffage",
+     "repere": "le voyant du four s'éteint (ou le four bipe)"
+    },
+    {
+     "duree_s": 600,
+     "appareil": "four",
+     "repere": "les pommes de terre commencent à dorer",
+     "quoi": "Pommes de terre",
+     "temp_c": 200
+    },
+    {
+     "duree_s": 1500,
+     "appareil": "four",
+     "actions": [
+      {
+       "t_s": 720,
+       "texte": "Remue les pommes de terre"
+      }
+     ],
+     "repere": "le filet est juste rosé au centre (65 °C à cœur)",
+     "quoi": "Filet mignon",
+     "temp_c": 200
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "shakshuka",
@@ -4321,7 +5206,66 @@
     "ete",
     "automne"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 300,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 150,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "le poivron est tendre",
+     "quoi": "Revenir",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 600,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Ça frémit : baisse le feu",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 180,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 360,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 540,
+       "texte": "Remue en raclant le fond"
+      }
+     ],
+     "repere": "la sauce a réduit et épaissi",
+     "quoi": "Mijotage",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 330,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Casse les œufs dans les puits et couvre"
+      }
+     ],
+     "repere": "le blanc est pris, le jaune encore coulant",
+     "quoi": "Œufs",
+     "chaleur": "doux"
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "pates-thon-tomate",
@@ -4431,7 +5375,75 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Plonge les pâtes et sale",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "goûte une pâte : al dente, encore un peu ferme",
+     "en_fond": true,
+     "quoi": "Pâtes",
+     "paquet": true,
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 780,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 90,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 180,
+       "texte": "Ajoute tomates, herbes et sel",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 300,
+       "texte": "Ça frémit : baisse",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 540,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "la sauce a réduit",
+     "quoi": "Sauce",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 120,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Ajoute le thon émietté"
+      }
+     ],
+     "repere": "le thon est chaud",
+     "quoi": "Thon",
+     "chaleur": "doux"
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "crevettes-ail-riz",
@@ -4531,7 +5543,60 @@
     "ete",
     "automne"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 660,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse le riz, remue",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "goûte un grain : tendre mais pas collant",
+     "en_fond": true,
+     "quoi": "Riz",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 300,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 150,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "la courgette est tendre et dorée",
+     "quoi": "Courgette",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 210,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 100,
+       "texte": "Retourne les crevettes"
+      }
+     ],
+     "repere": "les crevettes sont roses et opaques",
+     "quoi": "Crevettes",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "pancakes-proteines",
@@ -4636,6 +5701,34 @@
    ],
    "evenements": [
     "chandeleur"
+   ],
+   "guidage": [
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": "plaques",
+     "repere": "une goutte d'eau grésille dans la poêle",
+     "quoi": "Chauffer la poêle",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 240,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Des bulles se forment : retourne"
+      }
+     ],
+     "repere": "dorés des deux côtés, gonflés",
+     "quoi": "Pancakes (par fournée)",
+     "chaleur": "moyen"
+    },
+    null
    ]
   },
   {
@@ -4745,7 +5838,47 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 480,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 720,
+     "appareil": "airfryer",
+     "actions": [
+      {
+       "t_s": 360,
+       "texte": "Secoue le panier"
+      }
+     ],
+     "repere": "dorées, le cœur n'est plus rose",
+     "quoi": "Boulettes",
+     "temp_c": 190
+    },
+    {
+     "duree_s": 300,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse l'eau sur la semoule et couvre (hors du feu)",
+       "chaleur": "doux"
+      }
+     ],
+     "repere": "la semoule a absorbé l'eau : égraine à la fourchette",
+     "quoi": "Semoule",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "dhal-lentilles-corail",
@@ -4859,7 +5992,80 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 180,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 90,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 150,
+       "texte": "Ajoute le curry, remue"
+      }
+     ],
+     "repere": "l'oignon est translucide",
+     "quoi": "Revenir",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 1200,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Ça frémit : baisse le feu",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 240,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 480,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 720,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 960,
+       "texte": "Remue en raclant le fond"
+      }
+     ],
+     "repere": "les lentilles se défont, c'est crémeux",
+     "quoi": "Mijotage",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 660,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse le riz, remue",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "goûte un grain : tendre mais pas collant",
+     "quoi": "Riz",
+     "chaleur": "max"
+    }
+   ]
   },
   {
    "id": "frittata-pommes-de-terre",
@@ -4955,7 +6161,55 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "four",
+     "temp_c": 180,
+     "prechauffer": true,
+     "en_fond": true,
+     "quoi": "Préchauffage",
+     "repere": "le voyant du four s'éteint (ou le four bipe)"
+    },
+    {
+     "duree_s": 900,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 180,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 360,
+       "texte": "Retourne les rondelles"
+      },
+      {
+       "t_s": 540,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 720,
+       "texte": "Retourne"
+      }
+     ],
+     "repere": "les rondelles sont tendres et dorées",
+     "quoi": "Pommes de terre",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 720,
+     "appareil": "four",
+     "repere": "le centre est pris : il ne tremble plus",
+     "quoi": "Frittata",
+     "temp_c": 180
+    }
+   ]
   },
   {
    "id": "burger-maison-frites-patate-douce",
@@ -5074,6 +6328,47 @@
    ],
    "evenements": [
     "barbecue_ete"
+   ],
+   "guidage": [
+    {
+     "duree_s": 1080,
+     "appareil": "airfryer",
+     "actions": [
+      {
+       "t_s": 360,
+       "texte": "Secoue le panier"
+      },
+      {
+       "t_s": 720,
+       "texte": "Secoue le panier"
+      }
+     ],
+     "repere": "les frites sont dorées et croustillantes",
+     "quoi": "Frites",
+     "temp_c": 200
+    },
+    {
+     "duree_s": 420,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 210,
+       "texte": "Retourne les steaks"
+      },
+      {
+       "t_s": 360,
+       "texte": "Pose le fromage et couvre"
+      }
+     ],
+     "repere": "doré, à point au cœur",
+     "quoi": "Steaks",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    }
    ]
   },
   {
@@ -5183,7 +6478,70 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 300,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse l'eau sur les vermicelles (hors du feu)"
+      }
+     ],
+     "repere": "les vermicelles sont souples",
+     "quoi": "Vermicelles",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 360,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 240,
+       "texte": "Remue / retourne les morceaux"
+      }
+     ],
+     "repere": "le tofu est doré sur plusieurs faces",
+     "quoi": "Tofu",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 300,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 90,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 180,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "le brocoli est vert vif et encore croquant",
+     "quoi": "Légumes",
+     "chaleur": "vif"
+    },
+    {
+     "duree_s": 120,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 60,
+       "texte": "Mélange bien"
+      }
+     ],
+     "repere": "tout est bien enrobé",
+     "quoi": "Mélanger",
+     "chaleur": "moyen_vif"
+    }
+   ]
   },
   {
    "id": "quiche-lorraine",
@@ -5285,7 +6643,53 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "four",
+     "temp_c": 190,
+     "prechauffer": true,
+     "en_fond": true,
+     "quoi": "Préchauffage",
+     "repere": "le voyant du four s'éteint (ou le four bipe)"
+    },
+    {
+     "duree_s": 360,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 240,
+       "texte": "Remue / retourne les morceaux"
+      }
+     ],
+     "repere": "les lardons sont dorés",
+     "quoi": "Lardons",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 2100,
+     "appareil": "four",
+     "actions": [
+      {
+       "t_s": 1500,
+       "texte": "Regarde la couleur : si ça dore trop, couvre d'alu"
+      }
+     ],
+     "repere": "le dessus est doré et le centre ne tremble plus",
+     "quoi": "Quiche",
+     "temp_c": 190
+    }
+   ]
   },
   {
    "id": "pates-pesto-poulet",
@@ -5379,7 +6783,57 @@
     "printemps",
     "ete"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Plonge les pâtes et sale",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "goûte une pâte : al dente, encore un peu ferme",
+     "en_fond": true,
+     "quoi": "Pâtes",
+     "paquet": true,
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 480,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 240,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 360,
+       "texte": "Remue / retourne les morceaux"
+      }
+     ],
+     "repere": "le poulet est doré, plus rose au centre",
+     "quoi": "Poulet",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    null
+   ]
   },
   {
    "id": "mug-cake-chocolat",
@@ -5466,7 +6920,28 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 30,
+     "appareil": "micro_ondes",
+     "repere": "le chocolat est presque fondu : mélange, il finit de fondre",
+     "quoi": "Fondre",
+     "puissance_w": 800
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 70,
+     "appareil": "micro_ondes",
+     "repere": "le dessus est pris, le cœur reste fondant",
+     "quoi": "Mug cake",
+     "puissance_w": 800
+    }
+   ]
   },
   {
    "id": "cabillaud-papillote",
@@ -5566,7 +7041,44 @@
     "ete",
     "automne"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    [
+     {
+      "duree_s": 600,
+      "appareil": "four",
+      "temp_c": 200,
+      "prechauffer": true,
+      "en_fond": true,
+      "quoi": "Préchauffage",
+      "repere": "le voyant du four s'éteint (ou le four bipe)"
+     },
+     {
+      "duree_s": 300,
+      "appareil": "micro_ondes",
+      "repere": "les rondelles sont presque tendres",
+      "quoi": "Précuisson PdT",
+      "puissance_w": 800
+     }
+    ],
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 1200,
+     "appareil": "four",
+     "repere": "le poisson est blanc et s'effeuille",
+     "quoi": "Papillotes",
+     "temp_c": 200
+    }
+   ]
   },
   {
    "id": "salade-poulet-crudites",
@@ -5673,7 +7185,37 @@
     "printemps",
     "ete"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 540,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 270,
+       "texte": "Retourne le poulet"
+      }
+     ],
+     "repere": "doré, le jus est clair quand tu piques",
+     "quoi": "Poulet",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 300,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "soupe-poireaux-pommes-de-terre",
@@ -5761,7 +7303,55 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 480,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 300,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 150,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "les poireaux sont fondants",
+     "quoi": "Poireaux",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 1200,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Ça frémit : baisse le feu",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 420,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 840,
+       "texte": "Remue en raclant le fond"
+      }
+     ],
+     "repere": "les pommes de terre s'écrasent facilement",
+     "quoi": "Soupe",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Mixer"
+    }
+   ]
   },
   {
    "id": "veloute-carottes-cumin",
@@ -5855,7 +7445,55 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 480,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 300,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 150,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "ça sent le cumin, l'oignon est translucide",
+     "quoi": "Revenir",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 1200,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Ça frémit : baisse le feu",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 420,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 840,
+       "texte": "Remue en raclant le fond"
+      }
+     ],
+     "repere": "les carottes s'écrasent facilement",
+     "quoi": "Velouté",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Mixer"
+    }
+   ]
   },
   {
    "id": "poelee-crevettes-courgettes",
@@ -5954,7 +7592,56 @@
    "saisons": [
     "ete"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 720,
+     "appareil": "plaques",
+     "attendre": "quand l'eau (2 volumes) bout avec le quinoa",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "L'eau bout : baisse et couvre",
+       "chaleur": "doux"
+      }
+     ],
+     "repere": "le quinoa a absorbé l'eau, un petit germe blanc apparaît",
+     "en_fond": true,
+     "quoi": "Quinoa",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 360,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 180,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "les courgettes sont dorées",
+     "quoi": "Courgettes",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 210,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 100,
+       "texte": "Retourne les crevettes"
+      }
+     ],
+     "repere": "les crevettes sont roses",
+     "quoi": "Crevettes",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "salade-thon-pois-chiches",
@@ -6058,7 +7745,24 @@
     "printemps",
     "ete"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 300,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "omelette-epinards-feta",
@@ -6137,7 +7841,40 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 300,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 150,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "l'eau des épinards s'est évaporée",
+     "quoi": "Épinards",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 270,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 60,
+       "texte": "Ramène les bords vers le centre"
+      }
+     ],
+     "repere": "le dessus est juste pris",
+     "quoi": "Omelette",
+     "chaleur": "moyen"
+    }
+   ]
   },
   {
    "id": "ratatouille-oeufs",
@@ -6243,7 +7980,62 @@
    "saisons": [
     "ete"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 480,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 480,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 240,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "les légumes sont tendres",
+     "quoi": "Légumes",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 900,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Ça frémit : baisse le feu",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 300,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 600,
+       "texte": "Remue en raclant le fond"
+      }
+     ],
+     "repere": "les légumes sont fondants",
+     "quoi": "Mijotage",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 300,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Casse les œufs et couvre"
+      }
+     ],
+     "repere": "le blanc est pris, le jaune coulant",
+     "quoi": "Œufs",
+     "chaleur": "doux"
+    }
+   ]
   },
   {
    "id": "taboule-quinoa-feta",
@@ -6344,6 +8136,34 @@
    ],
    "evenements": [
     "barbecue_ete"
+   ],
+   "guidage": [
+    {
+     "duree_s": 720,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout avec le quinoa",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "L'eau bout : baisse et couvre",
+       "chaleur": "doux"
+      }
+     ],
+     "repere": "le quinoa est tendre, un germe blanc apparaît",
+     "en_fond": true,
+     "quoi": "Quinoa",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 360,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    }
    ]
   },
   {
@@ -6444,7 +8264,72 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 660,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse le riz, remue",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "goûte un grain : tendre mais pas collant",
+     "en_fond": true,
+     "quoi": "Riz",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 360,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 240,
+       "texte": "Remue / retourne les morceaux"
+      }
+     ],
+     "repere": "bien doré de tous les côtés",
+     "quoi": "Poulet",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 300,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Ajoute 3 c. à soupe d'eau et couvre"
+      }
+     ],
+     "repere": "le brocoli est vert vif et tendre",
+     "quoi": "Brocoli",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 120,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 60,
+       "texte": "Mélange"
+      }
+     ],
+     "repere": "la sauce est laquée",
+     "quoi": "Laquer",
+     "chaleur": "moyen_vif"
+    }
+   ]
   },
   {
    "id": "saumon-micro-ondes",
@@ -6529,7 +8414,40 @@
     "printemps",
     "ete"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 420,
+     "appareil": "micro_ondes",
+     "actions": [
+      {
+       "t_s": 210,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "les pommes de terre sont presque tendres",
+     "quoi": "Légumes",
+     "puissance_w": 800
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 270,
+     "appareil": "micro_ondes",
+     "actions": [
+      {
+       "t_s": 270,
+       "texte": "Laisse reposer 1 min, couvert"
+      }
+     ],
+     "repere": "le saumon est rosé et s'effeuille",
+     "quoi": "Saumon",
+     "puissance_w": 800
+    }
+   ]
   },
   {
    "id": "courgettes-farcies",
@@ -6622,7 +8540,55 @@
    "saisons": [
     "ete"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    [
+     {
+      "duree_s": 600,
+      "appareil": "four",
+      "temp_c": 200,
+      "prechauffer": true,
+      "en_fond": true,
+      "quoi": "Préchauffage",
+      "repere": "le voyant du four s'éteint (ou le four bipe)"
+     },
+     {
+      "duree_s": 360,
+      "appareil": null,
+      "estimation": true
+     }
+    ],
+    {
+     "duree_s": 360,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Remue, émiette la viande",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 240,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "la viande n'est plus rouge",
+     "quoi": "Farce",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 1500,
+     "appareil": "four",
+     "repere": "les courgettes sont tendres, la mozzarella dorée",
+     "quoi": "Courgettes farcies",
+     "temp_c": 200
+    }
+   ]
   },
   {
    "id": "bowl-fromage-blanc-framboises",
@@ -6692,7 +8658,19 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "poulet-tandoori-airfryer",
@@ -6803,6 +8781,37 @@
    ],
    "evenements": [
     "barbecue_ete"
+   ],
+   "guidage": [
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 600,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Marinade"
+    },
+    {
+     "duree_s": 840,
+     "appareil": "airfryer",
+     "actions": [
+      {
+       "t_s": 420,
+       "texte": "Retourne les morceaux"
+      }
+     ],
+     "repere": "doré, le jus est clair quand tu piques",
+     "quoi": "Poulet",
+     "temp_c": 190
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    }
    ]
   },
   {
@@ -6895,7 +8904,56 @@
    "saisons": [
     "ete"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 480,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Plonge les haricots, sale",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "tendres mais un peu croquants",
+     "en_fond": true,
+     "quoi": "Haricots verts",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 420,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 210,
+       "texte": "Retourne"
+      }
+     ],
+     "repere": "bien doré des deux côtés",
+     "quoi": "Escalopes",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 120,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 60,
+       "texte": "Mélange"
+      }
+     ],
+     "repere": "tout est chaud",
+     "quoi": "Mélanger",
+     "chaleur": "moyen"
+    },
+    null
+   ]
   },
   {
    "id": "soupe-lentilles-carottes",
@@ -6988,7 +9046,49 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 300,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 150,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "ça sent le cumin, l'oignon est translucide",
+     "quoi": "Revenir",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 1200,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Ça frémit : baisse le feu",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 420,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 840,
+       "texte": "Remue en raclant le fond"
+      }
+     ],
+     "repere": "les lentilles sont fondantes",
+     "quoi": "Soupe",
+     "chaleur": "max"
+    }
+   ]
   },
   {
    "id": "pommes-cuites-cannelle",
@@ -7059,7 +9159,28 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 240,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 270,
+     "appareil": "micro_ondes",
+     "actions": [
+      {
+       "t_s": 140,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "les pommes sont fondantes",
+     "quoi": "Pommes",
+     "puissance_w": 800
+    },
+    null
+   ]
   },
   {
    "id": "wrap-leger-dinde",
@@ -7167,7 +9288,32 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 420,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 210,
+       "texte": "Retourne"
+      }
+     ],
+     "repere": "dorée, plus rose au centre",
+     "quoi": "Dinde",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "chapon-roti-marrons",
@@ -7271,6 +9417,62 @@
    "evenements": [
     "noel",
     "nouvel_an"
+   ],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "four",
+     "temp_c": 180,
+     "prechauffer": true,
+     "en_fond": true,
+     "quoi": "Préchauffage",
+     "repere": "le voyant du four s'éteint (ou le four bipe)"
+    },
+    {
+     "duree_s": 300,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 9000,
+     "appareil": "four",
+     "actions": [
+      {
+       "t_s": 1800,
+       "texte": "Arrose avec le jus"
+      },
+      {
+       "t_s": 3600,
+       "texte": "Arrose avec le jus"
+      },
+      {
+       "t_s": 5400,
+       "texte": "Arrose avec le jus"
+      },
+      {
+       "t_s": 6300,
+       "texte": "Ajoute pommes de terre et oignon autour"
+      },
+      {
+       "t_s": 7200,
+       "texte": "Arrose avec le jus"
+      },
+      {
+       "t_s": 8100,
+       "texte": "Ajoute les marrons"
+      }
+     ],
+     "repere": "le jus qui coule de la cuisse est clair (environ 45 min par kg)",
+     "quoi": "Chapon",
+     "temp_c": 180
+    },
+    null,
+    {
+     "duree_s": 600,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Repos"
+    }
    ]
   },
   {
@@ -7374,6 +9576,87 @@
    "evenements": [
     "noel",
     "nouvel_an"
+   ],
+   "guidage": [
+    [
+     {
+      "duree_s": 600,
+      "appareil": "four",
+      "temp_c": 210,
+      "prechauffer": true,
+      "en_fond": true,
+      "quoi": "Préchauffage",
+      "repere": "le voyant du four s'éteint (ou le four bipe)"
+     },
+     {
+      "duree_s": 1200,
+      "appareil": "four",
+      "actions": [
+       {
+        "t_s": 600,
+        "texte": "Remue les pommes de terre"
+       }
+      ],
+      "repere": "les pommes de terre dorent",
+      "quoi": "Pommes de terre",
+      "temp_c": 210
+     }
+    ],
+    {
+     "duree_s": 240,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 60,
+       "texte": "Tourne le rôti"
+      },
+      {
+       "t_s": 120,
+       "texte": "Tourne"
+      },
+      {
+       "t_s": 180,
+       "texte": "Tourne"
+      }
+     ],
+     "repere": "doré sur toutes ses faces",
+     "quoi": "Saisir le rôti",
+     "chaleur": "vif"
+    },
+    {
+     "duree_s": 1350,
+     "appareil": "four",
+     "repere": "rosé : 55 °C à cœur avec un thermomètre",
+     "quoi": "Rôti",
+     "temp_c": 210
+    },
+    [
+     {
+      "duree_s": 600,
+      "appareil": null,
+      "estimation": true,
+      "quoi": "Repos"
+     },
+     {
+      "duree_s": 480,
+      "appareil": "plaques",
+      "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+      "actions": [
+       {
+        "t_s": 0,
+        "texte": "Plonge les haricots, sale",
+        "chaleur": "moyen_vif"
+       },
+       {
+        "t_s": 60,
+        "texte": "Remue pour que ça n'attache pas"
+       }
+      ],
+      "repere": "tendres mais un peu croquants",
+      "quoi": "Haricots verts",
+      "chaleur": "max"
+     }
+    ]
    ]
   },
   {
@@ -7469,6 +9752,65 @@
    ],
    "evenements": [
     "noel"
+   ],
+   "guidage": [
+    [
+     {
+      "duree_s": 600,
+      "appareil": "four",
+      "temp_c": 160,
+      "prechauffer": true,
+      "en_fond": true,
+      "quoi": "Préchauffage",
+      "repere": "le voyant du four s'éteint (ou le four bipe)"
+     },
+     {
+      "duree_s": 180,
+      "appareil": null,
+      "estimation": true
+     }
+    ],
+    {
+     "duree_s": 600,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 600,
+     "appareil": "plaques",
+     "attendre": "quand le lait frémit (petites bulles au bord)",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Ça frémit : baisse",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 300,
+       "texte": "Remue délicatement par le fond"
+      },
+      {
+       "t_s": 480,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "la crème a épaissi un peu",
+     "quoi": "Frémir",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 4050,
+     "appareil": "four",
+     "actions": [
+      {
+       "t_s": 2700,
+       "texte": "Regarde : s'il dore trop vite, couvre d'alu"
+      }
+     ],
+     "repere": "le dessus est doré, un couteau rentre sans résistance",
+     "quoi": "Gratin",
+     "temp_c": 160
+    }
    ]
   },
   {
@@ -7550,6 +9892,23 @@
    "evenements": [
     "noel",
     "nouvel_an"
+   ],
+   "guidage": [
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    }
    ]
   },
   {
@@ -7638,6 +9997,49 @@
    ],
    "evenements": [
     "noel"
+   ],
+   "guidage": [
+    {
+     "duree_s": 180,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 90,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "l'oignon devient translucide, sans brunir",
+     "quoi": "Revenir",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 1200,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Ça frémit : baisse le feu",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 420,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 840,
+       "texte": "Remue en raclant le fond"
+      }
+     ],
+     "repere": "les marrons s'écrasent facilement",
+     "quoi": "Velouté",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Mixer"
+    }
    ]
   },
   {
@@ -7735,6 +10137,68 @@
     "noel",
     "nouvel_an",
     "saint_valentin"
+   ],
+   "guidage": [
+    {
+     "duree_s": 660,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse le riz, remue",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "goûte un grain : tendre mais pas collant",
+     "en_fond": true,
+     "quoi": "Riz",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 900,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 300,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 600,
+       "texte": "Remue, ajoute un peu d'eau si ça attache"
+      },
+      {
+       "t_s": 840,
+       "texte": "Ajoute la crème et le sel"
+      }
+     ],
+     "repere": "les poireaux sont fondants, sans colorer",
+     "quoi": "Fondue de poireaux",
+     "chaleur": "doux"
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 180,
+     "appareil": "plaques",
+     "attendre": "quand le beurre est très chaud et mousse",
+     "actions": [
+      {
+       "t_s": 90,
+       "texte": "Retourne les noix"
+      }
+     ],
+     "repere": "dorées dehors, nacrées au centre",
+     "quoi": "Saint-Jacques",
+     "chaleur": "vif"
+    }
    ]
   },
   {
@@ -7833,6 +10297,75 @@
     "noel",
     "nouvel_an",
     "saint_valentin"
+   ],
+   "guidage": [
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 480,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 180,
+       "texte": "Retire la graisse fondue (garde-en 2 cuillères)"
+      },
+      {
+       "t_s": 360,
+       "texte": "Retire encore la graisse"
+      }
+     ],
+     "repere": "la peau est dorée et croustillante",
+     "quoi": "Magret côté peau",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 240,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 240,
+       "texte": "Sors-le et couvre d'alu : repos 5 min"
+      }
+     ],
+     "repere": "rosé au centre",
+     "quoi": "Magret côté chair",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 900,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 180,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 360,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 540,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 720,
+       "texte": "Remue / retourne les morceaux"
+      }
+     ],
+     "repere": "dorées et tendres",
+     "quoi": "Pommes sautées",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 60,
+     "appareil": "plaques",
+     "repere": "le miel bulle et nappe",
+     "quoi": "Déglacer",
+     "chaleur": "moyen"
+    }
    ]
   },
   {
@@ -7928,6 +10461,48 @@
    ],
    "evenements": [
     "noel"
+   ],
+   "guidage": [
+    [
+     {
+      "duree_s": 600,
+      "appareil": "four",
+      "temp_c": 200,
+      "prechauffer": true,
+      "en_fond": true,
+      "quoi": "Préchauffage",
+      "repere": "le voyant du four s'éteint (ou le four bipe)"
+     },
+     {
+      "duree_s": 300,
+      "appareil": null,
+      "estimation": true,
+      "quoi": "Fouetter"
+     }
+    ],
+    {
+     "duree_s": 540,
+     "appareil": "four",
+     "repere": "le biscuit est souple et juste doré",
+     "quoi": "Biscuit",
+     "temp_c": 200
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 1800,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Ganache"
+    },
+    {
+     "duree_s": 900,
+     "appareil": null,
+     "estimation": true
+    }
    ]
   },
   {
@@ -8002,6 +10577,26 @@
    "evenements": [
     "noel",
     "nouvel_an"
+   ],
+   "guidage": [
+    {
+     "duree_s": 60,
+     "appareil": "micro_ondes",
+     "repere": "la crème est chaude, sans bouillir",
+     "quoi": "Crème",
+     "puissance_w": 800
+    },
+    {
+     "duree_s": 7200,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Au frigo"
+    },
+    {
+     "duree_s": 900,
+     "appareil": null,
+     "estimation": true
+    }
    ]
   },
   {
@@ -8099,6 +10694,28 @@
    "evenements": [
     "noel",
     "nouvel_an"
+   ],
+   "guidage": [
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 240,
+     "appareil": null,
+     "estimation": true
+    }
    ]
   },
   {
@@ -8179,6 +10796,40 @@
    ],
    "evenements": [
     "epiphanie"
+   ],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "four",
+     "temp_c": 200,
+     "prechauffer": true,
+     "en_fond": true,
+     "quoi": "Préchauffage",
+     "repere": "le voyant du four s'éteint (ou le four bipe)"
+    },
+    {
+     "duree_s": 240,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 300,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 1800,
+     "appareil": "four",
+     "actions": [
+      {
+       "t_s": 1200,
+       "texte": "Regarde : si elle dore trop, couvre d'alu"
+      }
+     ],
+     "repere": "bien dorée et gonflée",
+     "quoi": "Galette",
+     "temp_c": 200
+    }
    ]
   },
   {
@@ -8261,6 +10912,44 @@
    ],
    "evenements": [
     "saint_valentin"
+   ],
+   "guidage": [
+    [
+     {
+      "duree_s": 600,
+      "appareil": "four",
+      "temp_c": 200,
+      "prechauffer": true,
+      "en_fond": true,
+      "quoi": "Préchauffage",
+      "repere": "le voyant du four s'éteint (ou le four bipe)"
+     },
+     {
+      "duree_s": 60,
+      "appareil": "micro_ondes",
+      "actions": [
+       {
+        "t_s": 30,
+        "texte": "Remue"
+       }
+      ],
+      "repere": "chocolat fondu et lisse",
+      "quoi": "Fondre",
+      "puissance_w": 800
+     }
+    ],
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 660,
+     "appareil": "four",
+     "repere": "les bords sont pris, le centre tremble encore",
+     "quoi": "Fondants",
+     "temp_c": 200
+    }
    ]
   },
   {
@@ -8351,6 +11040,33 @@
    ],
    "evenements": [
     "chandeleur"
+   ],
+   "guidage": [
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 300,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": "plaques",
+     "attendre": "quand la poêle est bien chaude",
+     "actions": [
+      {
+       "t_s": 60,
+       "texte": "Les bords se décollent : retourne"
+      }
+     ],
+     "repere": "dorée des deux côtés (par crêpe : relance le minuteur)",
+     "quoi": "Crêpe",
+     "chaleur": "moyen_vif"
+    },
+    null
    ]
   },
   {
@@ -8448,6 +11164,39 @@
    ],
    "evenements": [
     "chandeleur"
+   ],
+   "guidage": [
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": "plaques",
+     "attendre": "quand la poêle est bien chaude et beurrée",
+     "repere": "les bords dorent et se décollent",
+     "quoi": "Galette",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 180,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Retourne, casse l'œuf, ajoute jambon et fromage"
+      }
+     ],
+     "repere": "le blanc est pris",
+     "quoi": "Garnir",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    }
    ]
   },
   {
@@ -8551,6 +11300,63 @@
    ],
    "evenements": [
     "paques"
+   ],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "four",
+     "temp_c": 200,
+     "prechauffer": true,
+     "en_fond": true,
+     "quoi": "Préchauffage",
+     "repere": "le voyant du four s'éteint (ou le four bipe)"
+    },
+    {
+     "duree_s": 300,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 2700,
+     "appareil": "four",
+     "actions": [
+      {
+       "t_s": 900,
+       "texte": "Arrose avec le jus"
+      },
+      {
+       "t_s": 1800,
+       "texte": "Arrose avec le jus"
+      }
+     ],
+     "repere": "rosé : 58 °C à cœur (calculé pour 1,5 kg : 15 min par 500 g)",
+     "quoi": "Gigot",
+     "temp_c": 200
+    },
+    {
+     "duree_s": 780,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 180,
+       "texte": "Ajoute les flageolets et un peu de jus",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 480,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "les flageolets sont bien chauds",
+     "quoi": "Flageolets",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 600,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Repos"
+    }
    ]
   },
   {
@@ -8639,6 +11445,43 @@
    ],
    "evenements": [
     "paques"
+   ],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Plonge les œufs délicatement (cuillère)",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 600,
+       "texte": "Plonge-les dans l'eau froide"
+      }
+     ],
+     "repere": "jaune bien pris",
+     "en_fond": true,
+     "quoi": "Œufs durs",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 300,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    }
    ]
   },
   {
@@ -8725,6 +11568,49 @@
    ],
    "evenements": [
     "paques"
+   ],
+   "guidage": [
+    {
+     "duree_s": 420,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Plonge les asperges, sale",
+       "chaleur": "moyen_vif"
+      }
+     ],
+     "repere": "la pointe d'un couteau rentre facilement",
+     "en_fond": true,
+     "quoi": "Asperges",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 360,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Plonge les œufs délicatement (cuillère)",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 360,
+       "texte": "Plonge-les dans l'eau froide"
+      }
+     ],
+     "repere": "blanc pris, jaune coulant",
+     "en_fond": true,
+     "quoi": "Œufs mollets",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    }
    ]
   },
   {
@@ -8817,7 +11703,77 @@
    "saisons": [
     "printemps"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 300,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 180,
+       "texte": "Verse le riz"
+      },
+      {
+       "t_s": 240,
+       "texte": "Remue : le riz devient nacré"
+      }
+     ],
+     "repere": "le riz est translucide sur les bords",
+     "quoi": "Nacrer",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 1080,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "1re louche de bouillon"
+      },
+      {
+       "t_s": 180,
+       "texte": "Louche suivante, remue"
+      },
+      {
+       "t_s": 360,
+       "texte": "Louche, remue"
+      },
+      {
+       "t_s": 540,
+       "texte": "Ajoute les petits pois + louche"
+      },
+      {
+       "t_s": 720,
+       "texte": "Louche, remue"
+      },
+      {
+       "t_s": 900,
+       "texte": "Goûte : dernière louche si besoin"
+      }
+     ],
+     "repere": "crémeux, le grain est tendre avec un cœur juste ferme",
+     "quoi": "Risotto",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 60,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Coupe le feu, ajoute parmesan et jambon"
+      }
+     ],
+     "repere": "bien crémeux",
+     "quoi": "Finir",
+     "chaleur": "doux"
+    }
+   ]
   },
   {
    "id": "fraises-fromage-blanc",
@@ -8885,7 +11841,19 @@
     "printemps",
     "ete"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 240,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "brochettes-poulet-marinees",
@@ -9000,6 +11968,55 @@
    ],
    "evenements": [
     "barbecue_ete"
+   ],
+   "guidage": [
+    {
+     "duree_s": 1800,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Marinade"
+    },
+    {
+     "duree_s": 360,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 810,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 200,
+       "texte": "Tourne les brochettes"
+      },
+      {
+       "t_s": 400,
+       "texte": "Tourne"
+      },
+      {
+       "t_s": 600,
+       "texte": "Tourne"
+      }
+     ],
+     "repere": "dorées, le poulet n'est plus rose",
+     "quoi": "Brochettes",
+     "chaleur": "vif"
+    },
+    {
+     "duree_s": 300,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse l'eau sur la semoule et couvre (hors du feu)",
+       "chaleur": "doux"
+      }
+     ],
+     "repere": "la semoule a absorbé l'eau : égraine à la fourchette",
+     "quoi": "Semoule",
+     "chaleur": "max"
+    }
    ]
   },
   {
@@ -9107,6 +12124,42 @@
    ],
    "evenements": [
     "barbecue_ete"
+   ],
+   "guidage": [
+    {
+     "duree_s": 1200,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Plonge les pommes de terre, sale",
+       "chaleur": "moyen_vif"
+      }
+     ],
+     "repere": "un couteau rentre sans résistance",
+     "en_fond": true,
+     "quoi": "Pommes de terre",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 300,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 660,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 330,
+       "texte": "Retourne"
+      }
+     ],
+     "repere": "dorées, le jus est clair",
+     "quoi": "Côtes de porc",
+     "chaleur": "moyen_vif"
+    }
    ]
   },
   {
@@ -9221,6 +12274,38 @@
    ],
    "evenements": [
     "barbecue_ete"
+   ],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Plonge les pâtes et sale",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "goûte une pâte : al dente, encore un peu ferme",
+     "quoi": "Pâtes",
+     "paquet": true,
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 360,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    }
    ]
   },
   {
@@ -9319,7 +12404,26 @@
    "saisons": [
     "ete"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 300,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Mixer"
+    },
+    {
+     "duree_s": 3600,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Au frais"
+    }
+   ]
   },
   {
    "id": "tomates-mozzarella",
@@ -9395,6 +12499,18 @@
    ],
    "evenements": [
     "barbecue_ete"
+   ],
+   "guidage": [
+    {
+     "duree_s": 240,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    }
    ]
   },
   {
@@ -9507,7 +12623,61 @@
    "saisons": [
     "ete"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    [
+     {
+      "duree_s": 600,
+      "appareil": "plaques",
+      "attendre": "quand l'eau bout",
+      "actions": [
+       {
+        "t_s": 0,
+        "texte": "Plonge les œufs délicatement (cuillère)",
+        "chaleur": "moyen_vif"
+       },
+       {
+        "t_s": 600,
+        "texte": "Plonge-les dans l'eau froide"
+       }
+      ],
+      "repere": "jaune bien pris",
+      "en_fond": true,
+      "quoi": "Œufs durs",
+      "chaleur": "max"
+     },
+     {
+      "duree_s": 480,
+      "appareil": "plaques",
+      "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+      "actions": [
+       {
+        "t_s": 0,
+        "texte": "Plonge les haricots, sale",
+        "chaleur": "moyen_vif"
+       },
+       {
+        "t_s": 60,
+        "texte": "Remue pour que ça n'attache pas"
+       }
+      ],
+      "repere": "tendres mais un peu croquants",
+      "en_fond": true,
+      "quoi": "Haricots verts",
+      "chaleur": "max"
+     }
+    ],
+    {
+     "duree_s": 300,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "tian-legumes",
@@ -9613,7 +12783,50 @@
    "saisons": [
     "ete"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    [
+     {
+      "duree_s": 600,
+      "appareil": "four",
+      "temp_c": 180,
+      "prechauffer": true,
+      "en_fond": true,
+      "quoi": "Préchauffage",
+      "repere": "le voyant du four s'éteint (ou le four bipe)"
+     },
+     {
+      "duree_s": 180,
+      "appareil": null,
+      "estimation": true
+     }
+    ],
+    {
+     "duree_s": 600,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 2400,
+     "appareil": "four",
+     "actions": [
+      {
+       "t_s": 1200,
+       "texte": "Regarde : si ça sèche, ajoute un filet d'huile"
+      }
+     ],
+     "repere": "les légumes sont fondants et dorés sur les bords",
+     "quoi": "Tian",
+     "temp_c": 180
+    },
+    {
+     "duree_s": 300,
+     "appareil": "four",
+     "repere": "le parmesan est fondu et doré",
+     "quoi": "Gratiner",
+     "temp_c": 180
+    }
+   ]
   },
   {
    "id": "salade-pasteque-feta",
@@ -9704,6 +12917,23 @@
    ],
    "evenements": [
     "barbecue_ete"
+   ],
+   "guidage": [
+    {
+     "duree_s": 240,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    }
    ]
   },
   {
@@ -9792,6 +13022,42 @@
    ],
    "evenements": [
     "halloween"
+   ],
+   "guidage": [
+    {
+     "duree_s": 480,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 1380,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 180,
+       "texte": "Ajoute légumes, cube et eau",
+       "chaleur": "max"
+      },
+      {
+       "t_s": 480,
+       "texte": "Ça bout : baisse",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 900,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "le potiron s'écrase facilement",
+     "quoi": "Velouté",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Mixer"
+    }
    ]
   },
   {
@@ -9891,7 +13157,89 @@
    "saisons": [
     "automne"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 360,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 240,
+       "texte": "Remue / retourne les morceaux"
+      }
+     ],
+     "repere": "dorés, puis réserve-les",
+     "quoi": "Champignons",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 300,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 180,
+       "texte": "Verse le riz"
+      },
+      {
+       "t_s": 240,
+       "texte": "Remue : le riz devient nacré"
+      }
+     ],
+     "repere": "le riz est translucide sur les bords",
+     "quoi": "Nacrer",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 1080,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "1re louche de bouillon"
+      },
+      {
+       "t_s": 180,
+       "texte": "Louche, remue"
+      },
+      {
+       "t_s": 360,
+       "texte": "Louche, remue"
+      },
+      {
+       "t_s": 540,
+       "texte": "Louche, remue"
+      },
+      {
+       "t_s": 720,
+       "texte": "Louche, remue"
+      },
+      {
+       "t_s": 900,
+       "texte": "Goûte : dernière louche si besoin"
+      }
+     ],
+     "repere": "crémeux, le grain est tendre avec un cœur juste ferme",
+     "quoi": "Risotto",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 60,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Coupe le feu, ajoute champignons, parmesan, persil"
+      }
+     ],
+     "repere": "bien crémeux",
+     "quoi": "Finir",
+     "chaleur": "doux"
+    }
+   ]
   },
   {
    "id": "gratin-butternut",
@@ -9978,6 +13326,36 @@
    ],
    "evenements": [
     "halloween"
+   ],
+   "guidage": [
+    [
+     {
+      "duree_s": 600,
+      "appareil": "four",
+      "temp_c": 190,
+      "prechauffer": true,
+      "en_fond": true,
+      "quoi": "Préchauffage",
+      "repere": "le voyant du four s'éteint (ou le four bipe)"
+     },
+     {
+      "duree_s": 600,
+      "appareil": null,
+      "estimation": true
+     }
+    ],
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 2100,
+     "appareil": "four",
+     "repere": "la butternut est tendre, le dessus doré",
+     "quoi": "Gratin",
+     "temp_c": 190
+    }
    ]
   },
   {
@@ -10057,7 +13435,42 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    [
+     {
+      "duree_s": 600,
+      "appareil": "four",
+      "temp_c": 190,
+      "prechauffer": true,
+      "en_fond": true,
+      "quoi": "Préchauffage",
+      "repere": "le voyant du four s'éteint (ou le four bipe)"
+     },
+     {
+      "duree_s": 180,
+      "appareil": null,
+      "estimation": true
+     }
+    ],
+    {
+     "duree_s": 480,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 300,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 2100,
+     "appareil": "four",
+     "repere": "la pâte est dorée, les pommes caramélisent sur les bords",
+     "quoi": "Tarte",
+     "temp_c": 190
+    }
+   ]
   },
   {
    "id": "poelee-champignons-oeufs",
@@ -10148,7 +13561,51 @@
    "saisons": [
     "automne"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 150,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 300,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 450,
+       "texte": "Remue / retourne les morceaux"
+      }
+     ],
+     "repere": "les champignons ont rendu leur eau et sont dorés",
+     "quoi": "Champignons",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 120,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 60,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "l'ail sent bon, sans brunir",
+     "quoi": "Ail",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 240,
+     "appareil": "plaques",
+     "attendre": "quand le beurre ou l'huile est chaud",
+     "repere": "le blanc est pris, le jaune coulant",
+     "quoi": "Œufs au plat",
+     "chaleur": "moyen"
+    }
+   ]
   },
   {
    "id": "patate-douce-farcie-micro-ondes",
@@ -10242,6 +13699,33 @@
    ],
    "evenements": [
     "halloween"
+   ],
+   "guidage": [
+    {
+     "duree_s": 540,
+     "appareil": "micro_ondes",
+     "actions": [
+      {
+       "t_s": 270,
+       "texte": "Retourne les patates"
+      }
+     ],
+     "repere": "un couteau rentre sans résistance",
+     "quoi": "Patates douces",
+     "puissance_w": 800
+    },
+    {
+     "duree_s": 60,
+     "appareil": "micro_ondes",
+     "repere": "c'est chaud",
+     "quoi": "Haricots maïs",
+     "puissance_w": 800
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    }
    ]
   },
   {
@@ -10356,7 +13840,98 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 180,
+       "texte": "Retourne les cubes"
+      },
+      {
+       "t_s": 300,
+       "texte": "Réserve, mets la fournée suivante"
+      },
+      {
+       "t_s": 480,
+       "texte": "Retourne"
+      }
+     ],
+     "repere": "les cubes sont bien bruns",
+     "quoi": "Dorer la viande",
+     "chaleur": "vif"
+    },
+    {
+     "duree_s": 540,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 180,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 360,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 480,
+       "texte": "Ajoute la farine, remue"
+      }
+     ],
+     "repere": "les oignons sont dorés",
+     "quoi": "Revenir",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 9000,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Ça frémit : baisse le feu",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 1200,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 2400,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 3600,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 4800,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 6000,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 7200,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 7200,
+       "texte": "Ajoute les champignons"
+      },
+      {
+       "t_s": 8400,
+       "texte": "Remue en raclant le fond"
+      }
+     ],
+     "repere": "la viande se défait à la fourchette",
+     "quoi": "Bourguignon",
+     "chaleur": "moyen_vif"
+    },
+    null
+   ]
   },
   {
    "id": "pot-au-feu",
@@ -10462,7 +14037,66 @@
    "saisons": [
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "plaques",
+     "attendre": "quand ça commence à bouillir",
+     "actions": [
+      {
+       "t_s": 300,
+       "texte": "Écume la mousse"
+      },
+      {
+       "t_s": 540,
+       "texte": "Écume encore"
+      }
+     ],
+     "repere": "le bouillon est clair",
+     "quoi": "Écumer",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 7200,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 1800,
+       "texte": "Vérifie que ça frémit à peine"
+      },
+      {
+       "t_s": 3600,
+       "texte": "Écume si besoin"
+      },
+      {
+       "t_s": 5400,
+       "texte": "Vérifie le frémissement"
+      }
+     ],
+     "repere": "ça frémit doucement, couvercle posé",
+     "quoi": "Pot-au-feu",
+     "chaleur": "doux"
+    },
+    {
+     "duree_s": 2700,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Ajoute carottes, navets, poireaux"
+      },
+      {
+       "t_s": 1200,
+       "texte": "Ajoute les pommes de terre"
+      }
+     ],
+     "repere": "les légumes sont tendres",
+     "quoi": "Légumes",
+     "chaleur": "doux"
+    },
+    null
+   ]
   },
   {
    "id": "tartiflette",
@@ -10548,7 +14182,69 @@
    "saisons": [
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 1200,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Plonge les pommes de terre, sale",
+       "chaleur": "moyen_vif"
+      }
+     ],
+     "repere": "un couteau rentre sans résistance",
+     "en_fond": true,
+     "quoi": "Pommes de terre",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 600,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 180,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 360,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 480,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "les oignons sont dorés, les lardons croustillants",
+     "quoi": "Lardons oignons",
+     "chaleur": "moyen"
+    },
+    [
+     {
+      "duree_s": 600,
+      "appareil": "four",
+      "temp_c": 200,
+      "prechauffer": true,
+      "en_fond": true,
+      "quoi": "Préchauffage",
+      "repere": "le voyant du four s'éteint (ou le four bipe)"
+     },
+     {
+      "duree_s": 180,
+      "appareil": null,
+      "estimation": true
+     }
+    ],
+    {
+     "duree_s": 1200,
+     "appareil": "four",
+     "repere": "le reblochon est fondu et doré",
+     "quoi": "Tartiflette",
+     "temp_c": 200
+    }
+   ]
   },
   {
    "id": "endives-jambon",
@@ -10649,7 +14345,69 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 900,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Plonge les endives, sale",
+       "chaleur": "moyen_vif"
+      }
+     ],
+     "repere": "un couteau rentre facilement",
+     "en_fond": true,
+     "quoi": "Endives",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 360,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 60,
+       "texte": "Ajoute la farine, fouette 1 min"
+      },
+      {
+       "t_s": 120,
+       "texte": "Verse le lait petit à petit en fouettant"
+      },
+      {
+       "t_s": 240,
+       "texte": "Fouette sans arrêter, ça épaissit"
+      }
+     ],
+     "repere": "la sauce nappe le dos d'une cuillère",
+     "quoi": "Béchamel",
+     "chaleur": "moyen"
+    },
+    [
+     {
+      "duree_s": 600,
+      "appareil": "four",
+      "temp_c": 200,
+      "prechauffer": true,
+      "en_fond": true,
+      "quoi": "Préchauffage",
+      "repere": "le voyant du four s'éteint (ou le four bipe)"
+     },
+     {
+      "duree_s": 240,
+      "appareil": null,
+      "estimation": true
+     }
+    ],
+    {
+     "duree_s": 1200,
+     "appareil": "four",
+     "repere": "le dessus est gratiné et doré",
+     "quoi": "Gratin",
+     "temp_c": 200
+    }
+   ]
   },
   {
    "id": "morteau-lentilles",
@@ -10728,7 +14486,65 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 1800,
+     "appareil": "plaques",
+     "attendre": "quand l'eau frémit",
+     "actions": [
+      {
+       "t_s": 180,
+       "texte": "Ça frémit : baisse",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 900,
+       "texte": "Vérifie que ça ne bout pas fort"
+      }
+     ],
+     "repere": "l'eau frémit sans bouillir (la peau ne doit pas éclater)",
+     "en_fond": true,
+     "quoi": "Saucisse",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 240,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 1500,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Ça frémit : baisse le feu",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 480,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 960,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 1440,
+       "texte": "Remue en raclant le fond"
+      }
+     ],
+     "repere": "les lentilles sont tendres",
+     "quoi": "Lentilles",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "gratin-chou-fleur",
@@ -10822,7 +14638,69 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Plonge le chou-fleur, sale",
+       "chaleur": "moyen_vif"
+      }
+     ],
+     "repere": "un couteau rentre facilement",
+     "en_fond": true,
+     "quoi": "Chou-fleur",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 360,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 60,
+       "texte": "Ajoute la farine, fouette 1 min"
+      },
+      {
+       "t_s": 120,
+       "texte": "Verse le lait petit à petit en fouettant"
+      },
+      {
+       "t_s": 240,
+       "texte": "Fouette sans arrêter, ça épaissit"
+      }
+     ],
+     "repere": "la sauce nappe le dos d'une cuillère",
+     "quoi": "Béchamel",
+     "chaleur": "moyen"
+    },
+    [
+     {
+      "duree_s": 600,
+      "appareil": "four",
+      "temp_c": 200,
+      "prechauffer": true,
+      "en_fond": true,
+      "quoi": "Préchauffage",
+      "repere": "le voyant du four s'éteint (ou le four bipe)"
+     },
+     {
+      "duree_s": 180,
+      "appareil": null,
+      "estimation": true
+     }
+    ],
+    {
+     "duree_s": 1200,
+     "appareil": "four",
+     "repere": "le dessus est gratiné et doré",
+     "quoi": "Gratin",
+     "temp_c": 200
+    }
+   ]
   },
   {
    "id": "poireaux-vinaigrette",
@@ -10914,7 +14792,57 @@
     "hiver",
     "printemps"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    [
+     {
+      "duree_s": 810,
+      "appareil": "plaques",
+      "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+      "actions": [
+       {
+        "t_s": 0,
+        "texte": "Plonge les poireaux, sale",
+        "chaleur": "moyen_vif"
+       }
+      ],
+      "repere": "un couteau rentre facilement",
+      "en_fond": true,
+      "quoi": "Poireaux",
+      "chaleur": "max"
+     },
+     {
+      "duree_s": 600,
+      "appareil": "plaques",
+      "attendre": "quand l'eau bout",
+      "actions": [
+       {
+        "t_s": 0,
+        "texte": "Plonge les œufs délicatement (cuillère)",
+        "chaleur": "moyen_vif"
+       },
+       {
+        "t_s": 600,
+        "texte": "Plonge-les dans l'eau froide"
+       }
+      ],
+      "repere": "jaune bien pris",
+      "en_fond": true,
+      "quoi": "Œuf dur",
+      "chaleur": "max"
+     }
+    ],
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "lasagnes-boeuf",
@@ -11038,7 +14966,94 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 1560,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Ajoute la viande",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 240,
+       "texte": "Émiette, remue"
+      },
+      {
+       "t_s": 360,
+       "texte": "Ajoute tomates, herbes, sel"
+      },
+      {
+       "t_s": 480,
+       "texte": "Ça frémit : baisse",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 840,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 1200,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "la sauce est épaisse",
+     "quoi": "Bolognaise",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 360,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 60,
+       "texte": "Ajoute la farine, fouette 1 min"
+      },
+      {
+       "t_s": 120,
+       "texte": "Verse le lait petit à petit en fouettant"
+      },
+      {
+       "t_s": 240,
+       "texte": "Fouette sans arrêter, ça épaissit"
+      }
+     ],
+     "repere": "la sauce nappe le dos d'une cuillère",
+     "quoi": "Béchamel",
+     "chaleur": "moyen"
+    },
+    [
+     {
+      "duree_s": 600,
+      "appareil": "four",
+      "temp_c": 180,
+      "prechauffer": true,
+      "en_fond": true,
+      "quoi": "Préchauffage",
+      "repere": "le voyant du four s'éteint (ou le four bipe)"
+     },
+     {
+      "duree_s": 600,
+      "appareil": null,
+      "estimation": true
+     }
+    ],
+    {
+     "duree_s": 2400,
+     "appareil": "four",
+     "actions": [
+      {
+       "t_s": 1800,
+       "texte": "Regarde : si ça dore trop, couvre d'alu"
+      }
+     ],
+     "repere": "le dessus est doré, un couteau rentre facilement",
+     "quoi": "Lasagnes",
+     "temp_c": 180
+    }
+   ]
   },
   {
    "id": "couscous-poulet",
@@ -11175,7 +15190,84 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 480,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Retourne les morceaux"
+      },
+      {
+       "t_s": 240,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 360,
+       "texte": "Retourne"
+      }
+     ],
+     "repere": "le poulet est doré",
+     "quoi": "Dorer",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 1800,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Ça frémit : baisse le feu",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 600,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 1200,
+       "texte": "Remue en raclant le fond"
+      }
+     ],
+     "repere": "les carottes sont presque tendres",
+     "quoi": "Bouillon",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 900,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Ajoute courgettes et pois chiches"
+      },
+      {
+       "t_s": 480,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "les courgettes sont tendres",
+     "quoi": "Courgettes",
+     "chaleur": "doux"
+    },
+    {
+     "duree_s": 300,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse l'eau sur la semoule et couvre (hors du feu)",
+       "chaleur": "doux"
+      }
+     ],
+     "repere": "la semoule a absorbé l'eau : égraine à la fourchette",
+     "quoi": "Semoule",
+     "chaleur": "max"
+    }
+   ]
   },
   {
    "id": "poulet-basquaise",
@@ -11282,7 +15374,92 @@
     "ete",
     "automne"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 480,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 240,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 360,
+       "texte": "Remue / retourne les morceaux"
+      }
+     ],
+     "repere": "le poulet est doré, réserve-le",
+     "quoi": "Dorer le poulet",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 600,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 300,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "les poivrons sont tendres",
+     "quoi": "Poivrons",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 1500,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Ça frémit : baisse le feu",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 300,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 600,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 900,
+       "texte": "Remue en raclant le fond"
+      },
+      {
+       "t_s": 1200,
+       "texte": "Remue en raclant le fond"
+      }
+     ],
+     "repere": "le poulet est cuit, la sauce a réduit",
+     "quoi": "Basquaise",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 660,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse le riz, remue",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "goûte un grain : tendre mais pas collant",
+     "quoi": "Riz",
+     "chaleur": "max"
+    }
+   ]
   },
   {
    "id": "croque-monsieur-airfryer",
@@ -11362,7 +15539,32 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 450,
+     "appareil": "airfryer",
+     "actions": [
+      {
+       "t_s": 220,
+       "texte": "Retourne les croques"
+      }
+     ],
+     "repere": "dorés et le fromage coule",
+     "quoi": "Croques",
+     "temp_c": 190
+    }
+   ]
   },
   {
    "id": "poke-bowl-saumon",
@@ -11471,7 +15673,45 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 660,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse le riz, remue",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 60,
+       "texte": "Remue pour que ça n'attache pas"
+      }
+     ],
+     "repere": "goûte un grain : tendre mais pas collant",
+     "en_fond": true,
+     "quoi": "Riz",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 600,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Marinade"
+    },
+    {
+     "duree_s": 300,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "fajitas-boeuf",
@@ -11587,7 +15827,62 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 240,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 360,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 240,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "les légumes sont saisis mais encore croquants",
+     "quoi": "Légumes",
+     "chaleur": "vif"
+    },
+    {
+     "duree_s": 150,
+     "appareil": "plaques",
+     "attendre": "quand la poêle fume légèrement",
+     "actions": [
+      {
+       "t_s": 70,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 140,
+       "texte": "Remets les légumes"
+      }
+     ],
+     "repere": "la viande est saisie, encore rosée",
+     "quoi": "Bœuf",
+     "chaleur": "vif"
+    },
+    {
+     "duree_s": 60,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 30,
+       "texte": "Retourne la tortilla"
+      }
+     ],
+     "repere": "souples et chaudes",
+     "quoi": "Tortillas",
+     "chaleur": "moyen"
+    }
+   ]
   },
   {
    "id": "saumon-teriyaki-airfryer",
@@ -11675,7 +15970,65 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    [
+     {
+      "duree_s": 660,
+      "appareil": "plaques",
+      "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+      "actions": [
+       {
+        "t_s": 0,
+        "texte": "Verse le riz, remue",
+        "chaleur": "moyen_vif"
+       },
+       {
+        "t_s": 60,
+        "texte": "Remue pour que ça n'attache pas"
+       }
+      ],
+      "repere": "goûte un grain : tendre mais pas collant",
+      "en_fond": true,
+      "quoi": "Riz",
+      "chaleur": "max"
+     },
+     {
+      "duree_s": 360,
+      "appareil": "plaques",
+      "attendre": "quand l'eau bout à gros bouillons (couvercle pour aller plus vite)",
+      "actions": [
+       {
+        "t_s": 0,
+        "texte": "Plonge le brocoli",
+        "chaleur": "moyen_vif"
+       }
+      ],
+      "repere": "vert vif et tendre",
+      "en_fond": true,
+      "quoi": "Brocoli",
+      "chaleur": "max"
+     }
+    ],
+    {
+     "duree_s": 570,
+     "appareil": "airfryer",
+     "actions": [
+      {
+       "t_s": 280,
+       "texte": "Badigeonne encore de sauce"
+      }
+     ],
+     "repere": "laqué, rosé au centre",
+     "quoi": "Saumon",
+     "temp_c": 190
+    }
+   ]
   },
   {
    "id": "poulet-pane-airfryer",
@@ -11783,7 +16136,44 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 1080,
+     "appareil": "airfryer",
+     "actions": [
+      {
+       "t_s": 360,
+       "texte": "Secoue le panier"
+      },
+      {
+       "t_s": 720,
+       "texte": "Secoue le panier"
+      }
+     ],
+     "repere": "les frites sont dorées",
+     "quoi": "Frites",
+     "temp_c": 200
+    },
+    {
+     "duree_s": 480,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 660,
+     "appareil": "airfryer",
+     "actions": [
+      {
+       "t_s": 330,
+       "texte": "Retourne les aiguillettes"
+      }
+     ],
+     "repere": "panure dorée, le poulet n'est plus rose",
+     "quoi": "Poulet pané",
+     "temp_c": 200
+    }
+   ]
   },
   {
    "id": "falafels-airfryer",
@@ -11914,7 +16304,38 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Mixer"
+    },
+    {
+     "duree_s": 360,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 780,
+     "appareil": "airfryer",
+     "actions": [
+      {
+       "t_s": 390,
+       "texte": "Retourne les falafels"
+      }
+     ],
+     "repere": "bien dorés et croustillants",
+     "quoi": "Falafels",
+     "temp_c": 190
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "pizza-maison",
@@ -12009,7 +16430,35 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "four",
+     "temp_c": 240,
+     "prechauffer": true,
+     "en_fond": true,
+     "quoi": "Préchauffage",
+     "repere": "le voyant du four s'éteint (ou le four bipe)"
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 810,
+     "appareil": "four",
+     "repere": "la pâte est dorée dessous, le fromage bulle",
+     "quoi": "Pizza",
+     "temp_c": 240
+    }
+   ]
   },
   {
    "id": "salade-cesar-legere",
@@ -12125,7 +16574,53 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 540,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 270,
+       "texte": "Retourne le poulet"
+      }
+     ],
+     "repere": "doré, le jus est clair",
+     "quoi": "Poulet",
+     "chaleur": "moyen_vif"
+    },
+    {
+     "duree_s": 240,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 60,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 120,
+       "texte": "Remue / retourne les morceaux"
+      },
+      {
+       "t_s": 180,
+       "texte": "Remue / retourne les morceaux"
+      }
+     ],
+     "repere": "les croûtons sont dorés",
+     "quoi": "Croûtons",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "overnight-oats",
@@ -12203,7 +16698,20 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    null,
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "oeufs-cocotte-micro-ondes",
@@ -12283,7 +16791,28 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 60,
+     "appareil": "micro_ondes",
+     "repere": "les épinards sont décongelés",
+     "quoi": "Épinards",
+     "puissance_w": 800
+    },
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 50,
+     "appareil": "micro_ondes",
+     "repere": "le blanc est pris, le jaune encore coulant (par ramequin)",
+     "quoi": "Œuf cocotte",
+     "puissance_w": 800
+    }
+   ]
   },
   {
    "id": "pain-perdu",
@@ -12370,7 +16899,32 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 240,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 120,
+       "texte": "Retourne"
+      }
+     ],
+     "repere": "doré des deux côtés",
+     "quoi": "Pain perdu",
+     "chaleur": "moyen"
+    }
+   ]
   },
   {
    "id": "smoothie-bowl-fruits-rouges",
@@ -12442,7 +16996,20 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Mixer"
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "tartines-oeuf-saumon",
@@ -12524,6 +17091,37 @@
    ],
    "evenements": [
     "nouvel_an"
+   ],
+   "guidage": [
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Pain grillé"
+    },
+    {
+     "duree_s": 240,
+     "appareil": "plaques",
+     "attendre": "quand le beurre est fondu",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Verse les œufs, remue sans arrêter"
+      },
+      {
+       "t_s": 210,
+       "texte": "Coupe le feu, finis en remuant"
+      }
+     ],
+     "repere": "crémeux et encore brillants",
+     "quoi": "Œufs brouillés",
+     "chaleur": "doux"
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    }
    ]
   },
   {
@@ -12603,7 +17201,20 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Mixer"
+    }
+   ]
   },
   {
    "id": "energy-balls",
@@ -12683,7 +17294,25 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Mixer"
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 480,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "pois-chiches-grilles-airfryer",
@@ -12763,7 +17392,36 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 900,
+     "appareil": "airfryer",
+     "actions": [
+      {
+       "t_s": 300,
+       "texte": "Secoue le panier"
+      },
+      {
+       "t_s": 600,
+       "texte": "Secoue le panier"
+      }
+     ],
+     "repere": "dorés et croquants",
+     "quoi": "Pois chiches",
+     "temp_c": 200
+    }
+   ]
   },
   {
    "id": "houmous-batonnets",
@@ -12863,7 +17521,20 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 180,
+     "appareil": null,
+     "estimation": true,
+     "quoi": "Mixer"
+    },
+    {
+     "duree_s": 240,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "fromage-blanc-noix-miel",
@@ -12926,7 +17597,19 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "compote-pommes",
@@ -12983,7 +17666,41 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 360,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 900,
+     "appareil": "plaques",
+     "actions": [
+      {
+       "t_s": 180,
+       "texte": "Ça frémit : baisse et couvre",
+       "chaleur": "doux"
+      },
+      {
+       "t_s": 480,
+       "texte": "Remue"
+      },
+      {
+       "t_s": 720,
+       "texte": "Remue"
+      }
+     ],
+     "repere": "les pommes s'écrasent à la fourchette",
+     "quoi": "Compote",
+     "chaleur": "moyen"
+    },
+    {
+     "duree_s": 120,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   },
   {
    "id": "oeufs-durs-crudites",
@@ -13063,7 +17780,39 @@
     "automne",
     "hiver"
    ],
-   "evenements": []
+   "evenements": [],
+   "guidage": [
+    {
+     "duree_s": 600,
+     "appareil": "plaques",
+     "attendre": "quand l'eau bout",
+     "actions": [
+      {
+       "t_s": 0,
+       "texte": "Plonge les œufs délicatement (cuillère)",
+       "chaleur": "moyen_vif"
+      },
+      {
+       "t_s": 600,
+       "texte": "Plonge-les dans l'eau froide"
+      }
+     ],
+     "repere": "jaune bien pris",
+     "en_fond": true,
+     "quoi": "Œufs durs",
+     "chaleur": "max"
+    },
+    {
+     "duree_s": 240,
+     "appareil": null,
+     "estimation": true
+    },
+    {
+     "duree_s": 60,
+     "appareil": null,
+     "estimation": true
+    }
+   ]
   }
  ]
 }
