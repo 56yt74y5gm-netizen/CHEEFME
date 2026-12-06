@@ -3440,7 +3440,7 @@
        "texte": "Remue, retourne les dés"
       }
      ],
-     "repere": "le poulet est doré, plus rosé à l'extérieur",
+     "repere": "le poulet est doré, il n'est plus rosé à l'extérieur",
      "quoi": "Revenir + dorer",
      "chaleur": "moyen"
     },
@@ -3471,7 +3471,7 @@
        "texte": "Remue en raclant le fond"
       }
      ],
-     "repere": "le poulet est cuit à cœur (plus rose au centre)",
+     "repere": "le poulet est cuit à cœur (il n'est plus rose au centre)",
      "quoi": "Mijotage",
      "chaleur": "moyen_vif"
     }
@@ -4700,7 +4700,7 @@
        "texte": "Remue / retourne les morceaux"
       }
      ],
-     "repere": "le poulet est doré, plus rose au centre",
+     "repere": "le poulet est doré, il n'est plus rose au centre",
      "quoi": "Poulet",
      "chaleur": "moyen_vif"
     },
@@ -7589,7 +7589,7 @@
        "texte": "Remue / retourne les morceaux"
       }
      ],
-     "repere": "le poulet est doré, plus rose au centre",
+     "repere": "le poulet est doré, il n'est plus rose au centre",
      "quoi": "Poulet",
      "chaleur": "moyen_vif"
     },
@@ -10065,7 +10065,7 @@
        "texte": "Retourne"
       }
      ],
-     "repere": "dorée, plus rose au centre",
+     "repere": "dorée, elle n'est plus rose au centre",
      "quoi": "Dinde",
      "chaleur": "moyen_vif"
     },
@@ -19846,7 +19846,7 @@
        "texte": "Remue"
       }
      ],
-     "repere": "doré, plus rose au centre",
+     "repere": "doré, il n'est plus rose au centre",
      "quoi": "Poulet",
      "chaleur": "moyen_vif"
     },
@@ -20281,7 +20281,7 @@
        "texte": "Remue / retourne les morceaux"
       }
      ],
-     "repere": "doré, plus rose au centre",
+     "repere": "doré, il n'est plus rose au centre",
      "quoi": "Poulet",
      "chaleur": "moyen_vif"
     },
