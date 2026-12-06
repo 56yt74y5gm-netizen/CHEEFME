@@ -393,6 +393,12 @@ mark{background:var(--orange-clair);color:inherit;border-radius:4px;padding:0 1p
 #cuisine .consigne span{font-size:12px;font-weight:700;opacity:.85}
 #cuisine .consigne b{font-size:18px;line-height:1.25}
 #cuisine .consigne .btn{background:#fff;color:var(--encre)}
+#cuisine .calibrage{margin-top:14px;background:var(--vert-clair);border-radius:22px;padding:12px 14px}
+#cuisine .calibrage .petit{margin:2px 0 8px}
+#cuisine .calib-ligne{display:grid;gap:6px;margin-top:8px}
+#cuisine .calib-ligne>span{font-weight:900}
+#cuisine .calib-ligne .rangee{gap:6px;flex-wrap:nowrap}
+#cuisine .calib-ligne .puce{flex:1;justify-content:center}
 #cuisine .deroule{margin-top:14px;background:#fff;border-radius:22px;box-shadow:var(--ombre);padding:12px 14px}
 #cuisine .deroule summary{font-weight:900;cursor:pointer}
 #cuisine .deroule ol{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
@@ -550,7 +556,7 @@ mark{background:var(--orange-clair);color:inherit;border-radius:4px;padding:0 1p
    Tout est stocké localement (localStorage) sur le téléphone.
    ========================================================= */
 
-const VERSION_APPLI = "2.14.0";
+const VERSION_APPLI = "2.15.0";
 const CLE_DONNEES = "cheefme_donnees_v1";   // inventaire, courses, réglages
 const CLE_RECETTES = "cheefme_recettes_v1"; // dernière base de recettes téléchargée
 
@@ -4510,7 +4516,7 @@ function programme(g, ajustement = 0) {
   const ap = appareils(), app = g.appareil;
   let ratio = 1;
   if (app === "micro_ondes") ratio = (Number(g.puissance_w) || 800) / (Number(ap.micro_ondes.w) || 800);
-  if (app && ap.calib[app]) ratio *= ap.calib[app];
+  if (app && ap.calib[app] && !g.prechauffer) ratio *= ap.calib[app]; // V2 : ajustement appris (pas sur le préchauffage)
   const arr = s => Math.max(0, Math.round(s / 10) * 10);
   const duree = Math.max(10, arr(g.duree_s * ratio) + ajustement);
   let reglage = null;
@@ -4592,6 +4598,39 @@ function changerAppareil(chemin, valeur) {
   if (k === "plaques" && champ === "type" && valeur !== "gaz" && !(a[k].max > 0)) a[k].max = 9;
   a.regle = true;
   sauver(); afficher();
+}
+
+/* ---------- V2 : calibrage. Après le plat, « pas assez / parfait / trop cuit » par appareil
+   ajuste un facteur de temps (±8 % / −7 % par avis, borné entre 0,75 et 1,35). ---------- */
+const CALIB_PAS = { pas_assez: 1.08, parfait: 1, trop: 0.93 };
+/** Appareils utilisés par une recette (hors préparation). */
+function appareilsRecette(r) {
+  const s = new Set();
+  (r.guidage || []).forEach(g => (Array.isArray(g) ? g : g ? [g] : []).forEach(x => { if (x.appareil && !x.prechauffer) s.add(x.appareil); }));
+  return [...s];
+}
+function blocCalibrage(r) {
+  const apps = appareilsRecette(r); if (!apps.length) return "";
+  const lib = { pas_assez: "🥶 Pas assez", parfait: "👌 Parfait", trop: "🔥 Trop" };
+  return `<div class="calibrage"><b>🎯 Comment était la cuisson ?</b>
+    <p class="petit">Ton avis ajuste les temps de cet appareil pour les prochaines recettes.</p>
+    ${apps.map(a => `<div class="calib-ligne"><span>${ICONES_APP[a]} ${NOMS_APP[a]}</span><div class="rangee">${Object.keys(CALIB_PAS).map(v =>
+      `<button class="puce ${cuisine.avisCuisson[a] === v ? "on" : ""}" data-action="calib" data-app="${a}" data-valeur="${v}">${lib[v]}</button>`).join("")}</div></div>`).join("")}</div>`;
+}
+/** Enregistre un avis : on annule d'abord l'avis précédent du même plat pour cet appareil. */
+function noterCuisson(app, avis) {
+  const a = etat.reglages.appareils = etat.reglages.appareils || {};
+  a.calib = a.calib || {};
+  let f = a.calib[app] || 1;
+  const avant = cuisine.avisCuisson[app];
+  if (avant) f /= CALIB_PAS[avant];
+  f = Math.min(1.35, Math.max(0.75, f * CALIB_PAS[avis]));
+  a.calib[app] = Math.round(f * 100) / 100;
+  cuisine.avisCuisson[app] = avis;
+  sauver(); rendreCuisine();
+  const pct = Math.round((a.calib[app] - 1) * 100);
+  toast(avis === "parfait" ? `👌 Noté, on garde ces temps (${NOMS_APP[app]} ${pct > 0 ? "+" : ""}${pct} %)`
+    : `🎯 Noté : ${NOMS_APP[app].toLowerCase()} ${pct > 0 ? "+" : ""}${pct} % de temps la prochaine fois`);
 }
 
 /* ---------- Mode cuisine : cartes de réglage, déroulé, programmes minutés ---------- */
@@ -4732,7 +4771,7 @@ function ouvrirCuisine(idR) {
   fermerModale();
   const meme = cuisine && cuisine.r.id === r.id;
   cuisine = { r, i: 0, coches: new Set(), minuteurs: meme ? cuisine.minuteurs : [], verrou: null, tic: null, audio: null,
-    ajust: meme ? cuisine.ajust : {}, consignes: meme ? cuisine.consignes : [] }; // ajust : ±10 s par programme ; consignes : actions à faire
+    ajust: meme ? cuisine.ajust : {}, consignes: meme ? cuisine.consignes : [], avisCuisson: meme ? cuisine.avisCuisson : {} }; // ajust : ±10 s par programme ; consignes : actions à faire
   let zone = $("#cuisine");
   if (!zone) {
     zone = document.createElement("div"); zone.id = "cuisine";
@@ -4779,6 +4818,7 @@ function rendreCuisine() {
     : `<div class="etape-num">${i}</div><p class="etape-texte ${r.guidage ? "court" : ""}">${r.guidage ? esc(etapes[i - 1]) : etapeAvecMinuteurs(etapes[i - 1], i)}</p>
        ${guidageEtape(r, i - 1).length ? `<div class="reglages">${guidageEtape(r, i - 1).map((g, j) => carteReglage(g, i - 1, j)).join("")}
          <p class="petit note-estim">⏱️ Calculé pour tes appareils, arrondi à 10 s. C'est une estimation : fie-toi aussi au repère 👀.${ech > 1.4 ? " Tu cuisines plus que la recette : ça peut prendre un peu plus longtemps." : ""}</p></div>` : ""}
+       ${i === n && r.guidage ? blocCalibrage(r) : ""}
        ${i < n ? `<p class="ensuite"><span>Ensuite</span>${esc(etapes[i])}</p>` : ""}`;
   $("#cuisine").innerHTML = `
     <div class="cuisine-haut">
@@ -4919,6 +4959,7 @@ document.addEventListener("click", async e => {
     case "cuisine-verrou": garderEcranAllume(); break;
     case "prg-lancer": lancerProgramme(el.dataset.cle, Number(el.dataset.k), Number(el.dataset.j)); break;
     case "prg-ajuste": cuisine.ajust[el.dataset.cle] = (cuisine.ajust[el.dataset.cle] || 0) + Number(el.dataset.d); rendreCuisine(); break;
+    case "calib": noterCuisson(el.dataset.app, el.dataset.valeur); break;
     case "consigne-ok": cuisine.consignes = cuisine.consignes.filter(c => c.id !== idEl); rendreConsignes(); break;
     case "calib-raz": if (etat.reglages.appareils) { etat.reglages.appareils.calib = {}; sauver(); afficher(); toast("🎯 Ajustements remis à zéro"); } break;
     case "cuisine-fin": { const idR = fermerCuisine(); jaiCuisine(idR); break; }
